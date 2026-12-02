@@ -30,6 +30,58 @@ item stops confirmatory interpretation: preserve it and its hash, disclose the
 defect, and propose a separately versioned benchmark before further claims. Do
 not silently fix, drop or replace test rows. Human sign-off is still pending.
 
+AI-assisted review record (2026-12-02)
+The participant reports that the Phase 3A AI-assisted scientific review is
+complete: all 49 sampled expected answers agree with independent assessment,
+covering 39 numerical answers and 10 invalid-assumption classifications. This
+records the participant-supplied review outcome; it is not a new assessment or
+a model performance result. Agreement on the sample does not validate every
+dataset item or establish empirical biochemical accuracy.
+
+Human scientific approval: pending explicit confirmation. AI-assisted review
+does not constitute human approval. The generated review packet and its blank
+human assessment fields remain unchanged; its original unreviewed status records
+packet creation. This dated protocol entry records the subsequent AI-assisted
+assessment separately. Keep reviewed holdout answers and review notes outside
+training inputs. The sole training dataset remains the existing Phase 2B SFT
+export; no review packet, holdout export or annotation is added to that pipeline.
+
+Review artifact provenance
+The participant supplied review/ai_assisted_review.csv as a downloaded ChatGPT-
+assisted scientific assessment. Its 49 unique identifiers, original expected
+answers, split labels, domains and families match the generated review sample.
+Its 39 numerical answers and 10 invalid-assumption classifications pass the
+existing verifier. This consistency check is not a new independent scientific
+assessment. All rows retain pending human assessment status.
+
+review/ai_assisted_review.provenance.json records the received-file and Git LF
+hashes, source sample hashes, checks and unknown assessment metadata. The CSV's
+CRLF-to-LF repository normalization changes no cell content. ChatGPT's specific
+model, session reference and assessment date were not supplied. The assessment
+is attributed to ChatGPT assistance, separately from Codex development assistance
+and human scientific approval. Training recipes explicitly name only their
+frozen train_sft.jsonl exports; their configuration validator rejects review,
+held-out, directory and wildcard inputs. Review material remains audit-only.
+Run configuration validation before every launch. These protections cover the
+supported recipes; manually bypassing validation or editing training inputs is
+outside this protocol.
+
+Scientific interpretation limits
+  - Formal molecular-formula arithmetic does not necessarily establish chemical
+    plausibility, molecular stability or the existence of a realizable structure.
+  - Eight-significant-digit output formatting supports numerical comparison;
+    it does not imply that experimental measurements have that precision.
+  - Absolute tolerance may be relatively permissive for small probabilities.
+    A passing answer can therefore have a substantial relative error near zero.
+    Preserve the frozen tolerances and verifier behavior; disclose this limit.
+  - The legacy regression unit convention has minor semantic limitations.
+    Unit correctness under that convention is not a complete semantic assessment
+    of the quantity represented by an answer.
+  - Idealized biochemical models apply under their stated assumptions and must
+    not be presented as universal physiological predictions.
+  - Three inference seeds on one adapter do not establish independent training
+    reproducibility. Their interpretation is specified under Paired evaluation.
+
 Training controls
 Use Qwen/Qwen3-4B-Instruct-2507 revision
 cdbee75f17c01a7cc42f958dc650907174af0554, Halo and whitehalo 1.3.0,
@@ -91,6 +143,21 @@ unexpected downloads, disk exhaustion, unhealthy GPU or incompatible image.
 Do not silently lower precision, alter sequence length or change batch controls to
 continue. Amend the protocol and rerun affected conditions after review. No GRPO
 run is part of this pilot.
+
+Phase 3B smoke-test readiness
+Status: awaiting confirmation of sponsored compute and explicit human scientific
+approval. Obtain authorization for GPU execution before running any remote
+command. Record the provider, available H100/H200 allocation, time allowance and
+durable artifact location once sponsorship is confirmed; none is assumed here.
+
+After those confirmations, use the existing remote.py smoke plan with a unique
+run name on the approved host. Verify the pinned image and cached model revision,
+frozen hashes, schema, available memory and persistent storage first. Run only the
+planned two optimizer steps with offline downloads disabled, logging retained
+and checkpoint saving disabled. Check finite loss, nonempty supervised tokens,
+absence of unexpected truncation and successful artifact persistence. Stop after
+the smoke run and inspect its exit status and logs before authorizing full SFT.
+The smoke run establishes execution readiness, not scientific improvement.
 
 Persistent execution and artifacts
 remote.py only prints a plan. It pins Hopper 1.3.0 and GPU index 0, disables implicit

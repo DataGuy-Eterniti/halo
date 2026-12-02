@@ -1,0 +1,109 @@
+{
+  "artifact": "biohalora/review/ai_assisted_review.csv",
+  "human_scientific_approval": "pending explicit participant confirmation",
+  "limitations": [
+    "Assessment provenance is participant-reported; original ChatGPT session was not provided.",
+    "Identifier and answer consistency checks do not independently validate scientific derivations.",
+    "Sample agreement does not establish correctness of all datasets or human approval.",
+    "Scientific limitations and Phase 3B prerequisites remain in biohalora/PROTOCOL.txt."
+  ],
+  "normalization": "Git text eol=lf; received CSV has CRLF; cell content unchanged",
+  "project": "BioHaloRa",
+  "provenance": {
+    "assessment_date": null,
+    "assessment_model": null,
+    "assessment_session_reference": null,
+    "development_assistance": "Codex (GPT-6); separate from the supplied scientific assessment",
+    "origin": "Participant-supplied downloaded ChatGPT-assisted scientific assessment",
+    "recorded_date": "2026-12-02"
+  },
+  "received_file_sha256": "4b4df6fba1599c0cb48f1070bf0e30716fda355034dd897a1e05fdadf61ce065",
+  "repository_lf_sha256": "6a7b16bf6b03fbf1941224064029d4fc0b00facef15436bcea16b33f42c3f2f8",
+  "review_type": "AI-assisted scientific assessment",
+  "source_sha256": {
+    "manifest.json": "aa85ca5aa0ec1e30113ea2accd0444c2c4814c609c77943fa57792e21fc0861a",
+    "sample.csv": "de1f28a844379c2160795865437cff1cd646d78a92c110dd396d8d974968bbda",
+    "sample.jsonl": "f1a77684beb54075490ead850283e2bebb2c2d757c776bfbcde330a6321ebcdd"
+  },
+  "training_isolation": {
+    "allowed_training_inputs": [
+      "biohalora/data/train_sft.jsonl",
+      "biohalora/data/phase2b/train_sft.jsonl"
+    ],
+    "rejected_config_cases": [
+      {
+        "phase": "2A",
+        "rejected_dataset": [
+          "biohalora/review/ai_assisted_review.csv"
+        ]
+      },
+      {
+        "phase": "2A",
+        "rejected_dataset": [
+          "biohalora/review/sample.jsonl"
+        ]
+      },
+      {
+        "phase": "2A",
+        "rejected_dataset": [
+          "biohalora/review"
+        ]
+      },
+      {
+        "phase": "2A",
+        "rejected_dataset": [
+          "biohalora/**/*.jsonl"
+        ]
+      },
+      {
+        "phase": "2A",
+        "rejected_dataset": [
+          "biohalora/data/train_sft.jsonl",
+          "biohalora/review/ai_assisted_review.csv"
+        ]
+      },
+      {
+        "phase": "2B",
+        "rejected_dataset": [
+          "biohalora/review/ai_assisted_review.csv"
+        ]
+      },
+      {
+        "phase": "2B",
+        "rejected_dataset": [
+          "biohalora/review/sample.jsonl"
+        ]
+      },
+      {
+        "phase": "2B",
+        "rejected_dataset": [
+          "biohalora/review"
+        ]
+      },
+      {
+        "phase": "2B",
+        "rejected_dataset": [
+          "biohalora/**/*.jsonl"
+        ]
+      },
+      {
+        "phase": "2B",
+        "rejected_dataset": [
+          "biohalora/data/phase2b/train_sft.jsonl",
+          "biohalora/review/ai_assisted_review.csv"
+        ]
+      }
+    ],
+    "usage": "Audit only; never training, prompt tuning, reward tuning or verifier tuning"
+  },
+  "validation": {
+    "ai_recomputed_answers_pass_existing_verifier": 49,
+    "all_human_review_statuses": "pending human assessment",
+    "exact_sample_identifier_set": true,
+    "invalid_assumption_classifications": 10,
+    "numeric_answers": 39,
+    "original_expected_answers_match": true,
+    "split_domain_family_match": true,
+    "unique_identifiers": 49
+  }
+}
