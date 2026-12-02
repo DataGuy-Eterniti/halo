@@ -6,10 +6,10 @@ import importlib
 import importlib.metadata
 import json
 import math
+import sys
 from pathlib import Path
 
 from biohalora.verify import parse_json_object
-
 
 MODEL = "Qwen/Qwen3-4B-Instruct-2507"
 REVISION = "cdbee75f17c01a7cc42f958dc650907174af0554"
@@ -180,7 +180,7 @@ def main():
     plan = build_plan(args.prompts, args.output, args.model, args.revision,
                       args.adapter, args.seed, args.max_new_tokens,
                       0.0 if args.greedy else args.temperature)
-    print(json.dumps(execute(plan) if args.execute else plan, indent=2, sort_keys=True))
+    sys.stdout.write(json.dumps(execute(plan) if args.execute else plan, indent=2, sort_keys=True) + "\n")
 
 
 if __name__ == "__main__":

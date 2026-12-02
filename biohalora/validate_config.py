@@ -7,10 +7,10 @@ import importlib
 import json
 import math
 import re
+import sys
 import types
 import typing
 from pathlib import Path, PurePosixPath
-
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CONFIG = ROOT / "biohalora/configs/sft_lora.yaml"
@@ -165,7 +165,7 @@ def main():
     report = validate_config(config, phase=args.phase)
     if args.halo_schema:
         report = validate_halo_schema(config)
-    print(json.dumps(report, sort_keys=True))
+    sys.stdout.write(json.dumps(report, sort_keys=True) + "\n")
 
 
 if __name__ == "__main__":

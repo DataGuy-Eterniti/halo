@@ -1,16 +1,16 @@
 """BioHaloRa dataset figures and provenance-checked measured experiment plots."""
 
 import argparse
-from collections import Counter
 import csv
-from datetime import datetime
 import hashlib
 import importlib.metadata
 import io
 import json
-from pathlib import Path
 import statistics
 import sys
+from collections import Counter
+from datetime import datetime
+from pathlib import Path
 
 try:
     import matplotlib
@@ -22,7 +22,6 @@ except ImportError:
 from biohalora.compare import compare_runs, read_jsonl
 from biohalora.experiment import EVALUATIONS, SEEDS
 from biohalora.verify import parse_json_object
-
 
 ROOT = Path(__file__).resolve().parents[1]
 SPLITS = {
@@ -259,7 +258,7 @@ def load_telemetry(training_state=None, gpu_csv=None, run_metadata=None):
         if not loss or any(type(step) is not int or step < 0 or type(value) not in (int, float)
                            or not -float("inf") < value < float("inf") or value < 0 for step, value in loss):
             raise ValueError("Training loss must contain finite nonnegative observations and integer steps")
-        if any(a[0] >= b[0] for a, b in zip(loss, loss[1:])):
+        if any(a[0] >= b[0] for a, b in zip(loss, loss[1:], strict=False)):
             raise ValueError("Training steps must increase; split resumed runs into separate artifacts")
         sources["trainer_state"] = digest(training_state)
     if gpu_csv is not None:
@@ -389,7 +388,7 @@ def main():
     parser.add_argument("--run-metadata", type=Path)
     args = parser.parse_args()
     manifest = generate(args.output, args.experiment_root, args.training_state, args.gpu_csv, args.run_metadata)
-    print(json.dumps({"figures": len(manifest["figures"]), "unavailable": manifest["unavailable"]}))
+    sys.stdout.write(json.dumps({"figures": len(manifest["figures"]), "unavailable": manifest["unavailable"]}) + "\n")
 
 
 if __name__ == "__main__":

@@ -1,11 +1,11 @@
 """BioHaloRa inference planning and remote command isolation checks."""
 
 import json
-from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from biohalora.infer import MODEL, REVISION, build_plan, example_seed, execute, read_prompts
@@ -46,9 +46,9 @@ class RuntimeTests(unittest.TestCase):
     def test_wrong_halo_version_stops_before_model_import(self):
         plan = build_plan(self.prompts, self.output)
         with patch("biohalora.infer.importlib.metadata.version", return_value="1.4.0"), \
-                patch("biohalora.infer.importlib.import_module", side_effect=AssertionError("Heavy import")):
-            with self.assertRaisesRegex(RuntimeError, "requires Halo 1.3.0"):
-                execute(plan)
+                patch("biohalora.infer.importlib.import_module", side_effect=AssertionError("Heavy import")), \
+                self.assertRaisesRegex(RuntimeError, "requires Halo 1.3.0"):
+            execute(plan)
 
     def test_invalid_generation_and_remote_models_refused(self):
         for kwargs in ({"temperature": float("nan")}, {"temperature": -1},

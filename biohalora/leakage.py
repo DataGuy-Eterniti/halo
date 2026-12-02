@@ -12,7 +12,7 @@ def normalized_question(prompt):
 
 def _shingles(text):
     words = text.split()
-    return set(zip(words, words[1:], words[2:]))
+    return set(zip(words, words[1:], words[2:], strict=False))
 
 
 def audit_splits(splits, threshold=0.65):

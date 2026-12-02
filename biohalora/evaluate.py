@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import sys
 from pathlib import Path
 
 from biohalora.verify import parse_json_object, verify_answer
@@ -104,7 +105,7 @@ def main():
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
-    print(json.dumps(report["overall"], sort_keys=True))
+    sys.stdout.write(json.dumps(report["overall"], sort_keys=True) + "\n")
 
 
 if __name__ == "__main__":

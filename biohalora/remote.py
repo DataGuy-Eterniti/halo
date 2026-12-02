@@ -4,8 +4,8 @@ import argparse
 import json
 import re
 import shlex
+import sys
 from pathlib import PurePosixPath
-
 
 IMAGE = "public.ecr.aws/whitecircle/halo:hopper-1.3.0"
 
@@ -74,7 +74,7 @@ def main():
     parser.add_argument("--train", action="store_true", help="Print a full training command")
     parser.add_argument("--run-name", help="Unique directory name under scratch/biohalora")
     args = parser.parse_args()
-    print(json.dumps(build_commands(args.scratch, args.hardware, not args.train, args.run_name), indent=2))
+    sys.stdout.write(json.dumps(build_commands(args.scratch, args.hardware, not args.train, args.run_name), indent=2) + "\n")
 
 
 if __name__ == "__main__":

@@ -4,7 +4,6 @@ import math
 import re
 from fractions import Fraction
 
-
 ELEMENTS = frozenset({"H", "C", "N", "O", "P", "S", "Na", "K", "Mg", "Ca", "Cl", "Fe", "Zn"})
 
 

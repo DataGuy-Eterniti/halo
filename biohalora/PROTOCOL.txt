@@ -112,6 +112,15 @@ establish statistical significance, generalization across training seeds, or a
 population confidence interval. A future training-replication study requires
 three separately trained adapters and a separately approved budget/protocol.
 
+Rule clarification checked 2026-12-02: the official ft manifest specifies three
+seeds for eval_command on the base and trained model, and separately records the
+training seed under finetune.command/result.seed. No explicit requirement for
+three independently trained adapters was found in the current Terms or manifest.
+This supports the planned inference repeats without a claim of training-seed
+reproducibility. Recheck organizer updates before submission. Sources:
+https://raw.githubusercontent.com/whitecircle/halo/competition/competition/submission.yaml
+https://whitecircle.com/halo/competition/terms.md
+
 Metrics and decision criteria
 Score every row, including missing/malformed responses, with the existing
 deterministic verifier. Report overall, domain, difficulty and domain-by-difficulty
@@ -145,15 +154,19 @@ continue. Amend the protocol and rerun affected conditions after review. No GRPO
 run is part of this pilot.
 
 Phase 3B smoke-test readiness
-Status: awaiting confirmation of sponsored compute and explicit human scientific
-approval. Obtain authorization for GPU execution before running any remote
-command. Record the provider, available H100/H200 allocation, time allowance and
-durable artifact location once sponsorship is confirmed; none is assumed here.
+Status: sponsored allocations reported as HF $150 and White Circle $500, with
+$965 original allocations across providers. Eterniti authentication and Jobs
+listing access are verified; the participant's billing page reports $172 credit.
+The account owner confirmed credit eligibility, included storage and billing
+safeguards and approved CPU provisioning/preflight within $0.06. Job-start
+permission and private-bucket persistence remain runtime checks. Explicit human
+scientific approval and GPU execution approval remain pending. HF_JOBS.txt records the one-H200 plan and separate CPU preparation
+and storage cost envelope; the existing four-GPU-hour ceiling remains unchanged.
 
-After those confirmations, use the existing remote.py smoke plan with a unique
-run name on the approved host. Verify the pinned image and cached model revision,
+After those confirmations, use hf_jobs_commands.sh for HF Jobs, or the existing
+remote.py plan on an approved host, with a unique run name. Verify image and model,
 frozen hashes, schema, available memory and persistent storage first. Run only the
-planned two optimizer steps with offline downloads disabled, logging retained
+planned two optimizer steps with network downloads disabled, logging retained
 and checkpoint saving disabled. Check finite loss, nonempty supervised tokens,
 absence of unexpected truncation and successful artifact persistence. Stop after
 the smoke run and inspect its exit status and logs before authorizing full SFT.
@@ -176,8 +189,8 @@ From the repository root, these CPU commands print plans and check frozen inputs
   python -m biohalora.experiment --adapter /mnt/halo/biohalora/sft-001/checkpoint-REPLACE --output-root /mnt/halo/biohalora/evaluation/run-001
 
 The host must already have approved cached weights, whitehalo 1.3.0 and its pinned
-image. Schema import, Ruff, Halo conventions, GPU smoke and actual persistence
-remain unvalidated remote checks. Store evaluation outputs under
+image. Project Ruff passes locally; schema import, image Ruff/conventions, GPU
+smoke and actual persistence remain unvalidated remote checks. Store outputs under
 the same persistent mount used by whitehalo. Record source commit and any diff,
 config, all manifests, image digest, versions, trainer state, complete raw
 predictions/metadata, comparisons and machine telemetry. Performance figures may

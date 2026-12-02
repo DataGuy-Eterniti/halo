@@ -2,8 +2,8 @@
 
 import argparse
 import shlex
+import sys
 from pathlib import PurePosixPath
-
 
 EVALUATIONS = {
     "frozen": ("biohalora/data/eval.jsonl", "biohalora/data/eval_prompts.jsonl"),
@@ -47,7 +47,7 @@ def main():
     parser.add_argument("--adapter", required=True)
     parser.add_argument("--output-root", required=True)
     args = parser.parse_args()
-    print(build_script(args.adapter, args.output_root), end="")
+    sys.stdout.write(build_script(args.adapter, args.output_root))
 
 
 if __name__ == "__main__":

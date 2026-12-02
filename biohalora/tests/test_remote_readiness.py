@@ -1,9 +1,9 @@
 """BioHaloRa remote plan contracts without launching a process or importing Halo."""
 
 import ast
-from pathlib import Path
 import shlex
 import unittest
+from pathlib import Path
 
 from biohalora.remote import IMAGE, build_commands
 

@@ -5,6 +5,7 @@ import hashlib
 import json
 import math
 import random
+import sys
 from pathlib import Path
 
 DEFAULT_SEED = 20261202
@@ -219,7 +220,7 @@ def main():
     parser.add_argument("--seed", type=int, default=DEFAULT_SEED)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(write_dataset(args.output_dir, args.seed, args.check), sort_keys=True))
+    sys.stdout.write(json.dumps(write_dataset(args.output_dir, args.seed, args.check), sort_keys=True) + "\n")
 
 
 if __name__ == "__main__":

@@ -1,16 +1,16 @@
 """BioHaloRa plot integrity checks; synthetic performance fixtures stay temporary."""
 
 import json
-from pathlib import Path
 import shutil
 import tempfile
 import unittest
-from unittest.mock import patch
 import xml.etree.ElementTree as ET
+from pathlib import Path
+from unittest.mock import patch
 
+from biohalora import visualize as viz
 from biohalora.compare import PAIR_FIELDS, compare_runs
 from biohalora.experiment import SEEDS
-from biohalora import visualize as viz
 
 
 class VisualizationTests(unittest.TestCase):

@@ -1,0 +1,207 @@
+BioHaloRa Phase 3B preflight remediation (2026-12-02)
+
+Status and pins
+The Eterniti account owner explicitly confirmed eligible credits, active PRO,
+included private storage and billing safeguards on 2026-12-02. Private bucket
+creation, isolated uploads, remote model download and the two CPU jobs are
+approved within $0.06 total compute and the included 1 TB storage allowance.
+Personal expenditure, credit purchase, automatic recharge and GPU execution
+are not authorized. Human scientific approval remains pending for training.
+The original frozen source baseline is:
+  7de490def9614f7e8e313b1c1530712a48915f93
+Execution payloads use --source-commit with the exact new private commit after
+push. Every source file, dataset, config and helper is exported from that Git
+commit. The payload manifest and job environment pin its full SHA. Legacy local
+remediated exports are archival preparation artifacts and are not uploaded.
+
+Official guide: https://whitecircle.com/halo/docs/huggingface-jobs
+Verified stable tag: public.ecr.aws/whitecircle/halo:hopper-1.3.0
+Immutable image (unchanged):
+  public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5
+Manifest/config verification established Halo 1.3.0, image revision 14a6ce319,
+linux/amd64. No image layers were pulled. Runtime asserts stable Halo 1.3.0.
+
+Resolved source checks
+Project CLI print calls now write the same output through sys.stdout. No Ruff
+rules are disabled. Full project lint uses repository-pinned Ruff 0.9.10; import
+ordering, intentional unequal-length zip and test context style are corrected.
+The scoped upstream T201 check on halo/cli.py, halo/configs and
+scripts/training/sft.py found no violations. No upstream blocker was identified
+in that scope; this is not a claim that every upstream file was linted. Installed
+image schema, Ruff and conventions remain mandatory remote CPU checks.
+
+Private inputs and access
+Account Eterniti was verified authenticated, Pro, prepaid/canPay, with Jobs and
+Bucket listing access. The participant's Billing page reports $172 credits,
+$20 expiring December 30, 2026, and 1 TB included private storage. The account owner's explicit confirmation resolves credit and storage eligibility.
+Job write access and bucket writes/persistence are execution checks. H200 access
+is outside this CPU authorization.
+Use the saved interactive authentication, never inline tokens or GitHub secrets.
+Keep access limited to the participant; use least-privilege Bucket/Jobs scopes
+where supported. No sharing or public fallback. Jobs receive mount access through
+HF; no personal HF token is passed into the container environment.
+
+The train payload has eight allowlisted source/data/config files: only the
+2,000-row training export supplies examples. Code dependencies contain no held-out
+answers. The eval payload has fourteen files, including three frozen answer and
+prompt pairs. Both omit review artifacts. Train jobs never mount the eval bucket.
+Inputs mount read-only; manifests reject missing, changed and extra files. Do not
+edit input buckets between preflight and execution or upload the whole checkout.
+
+Exact preparation commands (repository root; Bash/Git Bash, Python 3.12)
+After the approved private commit/push, export its exact contents locally:
+  export BIOHALORA_COMMIT=$(git rev-parse HEAD)
+  export BIOHALORA_PAYLOAD_ROOT=biohalora/outputs/hf_jobs/committed
+  python -m biohalora.hf_jobs prepare --kind train --source-commit "$BIOHALORA_COMMIT" --directory "$BIOHALORA_PAYLOAD_ROOT/train"
+  python -m biohalora.hf_jobs prepare --kind eval --source-commit "$BIOHALORA_COMMIT" --directory "$BIOHALORA_PAYLOAD_ROOT/eval"
+  python -m biohalora.storage prepare-probe
+  python -m biohalora.cache
+Exports refuse existing destinations; retain them as immutable run inputs.
+The last command only prints the cache plan. No weights are downloaded locally.
+
+ONLY after explicit approval for private buckets/uploads:
+  export HF_NAMESPACE=Eterniti
+  hf buckets create Eterniti/biohalora-train-inputs --private
+  hf buckets create Eterniti/biohalora-eval-inputs --private
+  hf buckets create Eterniti/biohalora-runs --private
+  python -m biohalora.storage check-private
+For existing buckets, inspect instead of creating. The helper refuses wrong
+owners or public visibility. Preview transfers without uploading:
+  hf buckets sync biohalora/outputs/hf_jobs/committed/train hf://buckets/Eterniti/biohalora-train-inputs --dry-run
+  hf buckets sync biohalora/outputs/hf_jobs/committed/eval hf://buckets/Eterniti/biohalora-eval-inputs --dry-run
+  hf buckets sync biohalora/outputs/hf_jobs/storage-probe hf://buckets/Eterniti/biohalora-runs/preflight-001 --dry-run
+After reviewing these lists and receiving upload approval, repeat those three
+sync commands without --dry-run. Then independently read the small probe via API:
+  python -m biohalora.storage verify-probe
+This compares exact contents/SHA-256 outside the mount cache. It proves persistence
+of the probe only, not future checkpoints. Never fetch model weights locally.
+
+Remote cache and CPU preflight (separate resource/download approval required)
+Model: Qwen/Qwen3-4B-Instruct-2507
+Revision: cdbee75f17c01a7cc42f958dc650907174af0554
+cache.py embeds the public revision inventory: thirteen files, three weight
+shards, 8,060,917,568 total bytes. It verifies size/content hashes (LFS SHA-256;
+Git blob SHA-1 for small files), complete shard-index references and tensor size.
+Provisioning stages one file on ephemeral disk, verifies it, then copies regular
+files into /outputs/hf/hub/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/REVISION.
+It refuses symlinks, unexpected files, corrupt existing files and insufficient
+space. It downloads only pinned public URLs, without a token. No retry loop.
+Cache capacity checks are filesystem checks, not enforcement of the account quota.
+
+Dry runs submit nothing; the wrapper defaults to --dry-run:
+  export HF_NAMESPACE=Eterniti
+  BIOHALORA_RUN=cache-001 bash biohalora/hf_jobs_commands.sh provision --dry-run
+  BIOHALORA_RUN=preflight-001 bash biohalora/hf_jobs_commands.sh preflight --dry-run
+Only after CPU resource, download, private-storage and budget approval:
+  export BIOHALORA_RESOURCE_APPROVAL=confirmed
+  export BIOHALORA_DOWNLOAD_APPROVAL=confirmed
+  export BIOHALORA_ACCOUNT_STORAGE_BUDGET_VERIFIED=confirmed
+  BIOHALORA_RUN=cache-001 bash biohalora/hf_jobs_commands.sh provision --detach
+Wait for successful termination; retain the returned job ID and inspect logs.
+Read records written through the mount independently through the Bucket API:
+  python -m biohalora.storage verify-run --run cache-001 --stage provision --manifest biohalora/outputs/hf_jobs/committed/train/manifest.json
+Then start the separate fresh-mount verification job:
+  BIOHALORA_RUN=preflight-001 bash biohalora/hf_jobs_commands.sh preflight --detach
+After successful termination:
+  python -m biohalora.storage verify-run --run preflight-001 --stage preflight --manifest biohalora/outputs/hf_jobs/committed/train/manifest.json
+Both use cpu-upgrade (8 vCPU, 32 GB RAM, 50 GB ephemeral disk) and the same image.
+Provision has HF timeout 5400s / process 5100s; preflight 1800s / process 1500s.
+The jobs run strict Ruff, Halo schema and image CPU conventions. The second job
+hashes the entire cache after remount. Its success record must match the exact
+train payload before any GPU training. Large-image fit and CPU compatibility of
+the image's convention suite remain runtime checks; failure stops, never bypasses.
+
+GPU smoke and lifecycle
+One H200: 141 GB VRAM, 23 vCPU, 256 GB RAM, 3 TB ephemeral disk. Prepared smoke:
+  BIOHALORA_RUN=smoke-001 bash biohalora/hf_jobs_commands.sh smoke --dry-run
+Only after explicit human scientific approval AND separate GPU execution approval:
+  export BIOHALORA_HUMAN_APPROVAL=confirmed
+  export BIOHALORA_EXECUTION_APPROVAL=confirmed
+  export BIOHALORA_PREFLIGHT=preflight-001
+  BIOHALORA_RUN=smoke-001 bash biohalora/hf_jobs_commands.sh smoke --detach
+Setting a gate variable does not confer approval. Human approval is still pending.
+The smoke runs two SFT steps, no checkpoint saving, no reporting/upload, pinned
+offline cache, unchanged BF16 LoRA controls. Timeout: HF 900s, command 600s plus
+20s TERM-to-KILL grace. Cache download and CPU conventions are outside this window;
+fresh GPU cache verification and model loading remain inside it. HF job timeout
+includes image/startup/mount preparation. A preceding CPU image pull does NOT
+reserve a warm H200 host. Cold image pull cannot be excluded or guaranteed to fit.
+
+After smoke termination, verify persisted logs/status and inspect scientific
+training checks (finite loss, supervised tokens and truncation) before full SFT:
+  python -m biohalora.storage verify-run --run smoke-001 --stage smoke --manifest biohalora/outputs/hf_jobs/committed/train/manifest.json
+Later stages are prepared only and each needs approval:
+  BIOHALORA_RUN=sft-001 bash biohalora/hf_jobs_commands.sh train --dry-run
+  BIOHALORA_RUN=eval-001 BIOHALORA_ADAPTER=/outputs/runs/sft-001/checkpoints/checkpoint-REPLACE bash biohalora/hf_jobs_commands.sh eval --dry-run
+Train HF/process limits are 3600s/3300s; eval 7200s/6900s. Checkpoint-REPLACE must
+be the actual persisted final adapter. Train starts from base, never smoke state.
+
+Single attempts, monitoring and failure recovery
+Installed huggingface_hub 1.33.0 has no --attempts parameter. HF documents one
+attempt by default; the wrapper makes one submission call, without schedules or
+resubmission. Do not invent an unsupported flag. Inspect the returned job's
+attempts/status; actual backend behavior is untested because nothing was launched.
+  hf jobs inspect JOB_ID --namespace Eterniti
+  hf jobs logs JOB_ID --namespace Eterniti
+  hf jobs stats JOB_ID --namespace Eterniti
+  hf jobs cancel JOB_ID --namespace Eterniti
+After cancellation, inspect until terminal; do not assume a cancel request already
+ended billing. Include every attempt/startup/failure in the manual budget ledger.
+If a network response is lost during submission, inspect Jobs before retrying;
+a second command could otherwise create a duplicate billable job.
+
+Outputs live under private /outputs/runs/RUN_ID; cache under /outputs/hf. New run
+IDs are required; scripts refuse existing run directories. Logs are tee'd to the
+bucket; normal exit closes writers, waits for tee and records status. API readback
+checks successful exit, exact input manifest, nonempty logs and completion record.
+Hard kills/provider loss can truncate unclosed files. A sentinel alone does not
+prove checkpoint completeness. Before evaluation, independently list expected
+adapter/checkpoint files and compare sizes/hashes on a fresh mount. Xet object
+hashes are not SHA-256. Missing artifacts block advancement; never publish a
+partial result. Corrupt partial cache copies stop provisioning and need explicit
+repair approval; intact verified files can be reused in a separately approved
+attempt. No automatic cleanup, checkpoint resumption or retries are prepared.
+
+Additional cost envelope, separate from the existing $20 GPU ceiling
+At current rates, CPU preparation is at most 90 + 30 minutes at $0.03/hour =
+$0.06 total, including CPU startup and any recovery within those two hours.
+H200 is $5/hour: smoke <=$1.25; SFT <=$5; evaluation <=$10; recovery <=$3.75,
+all within FOUR GPU hours/$20. These are budget estimates, not measured runtimes.
+
+Propose <=100 GB additional private storage and one billing period of retention,
+with a review no later than December 31, 2026. This is an operator budget limit,
+not a provider-enforced quota. Verify combined account usage/headroom before
+uploading or starting training. At least 8.061 GB is the pinned base cache; reserve
+remaining headroom for adapter/optimizer checkpoints, logs and temporary copies.
+With sufficient included 1 TB PRO allowance, additional storage is $0. Otherwise
+private overage is billed in 1 TB increments at $18/TB/month: reserve $18, not
+$1.80 for 100 GB. Conditional one-period maximum additional storage+CPU estimate:
+$18.06; expected $0.06 if allowance applies. Combined with GPU ceiling: $38.06
+conservatively, before tax and the existing subscription. Private-storage overage
+may charge the payment method; do not assume sponsored compute credits cover it.
+Two billed periods require up to $36.06 additional; indefinite retention has no
+finite maximum. Confirm the actual storage renewal date before approval. Decide
+retention/approved export or deletion before another period; never auto-delete
+scientific artifacts. The owner confirmed account coverage for this execution. Keep all new storage
+inside the included allowance; the earlier $18 overage scenario is not authorized
+for this run. Review retention before the next billing period. No exposed ports or paid image builds are used.
+
+Seed rule and interpretation
+The current official ft manifest says eval_command scores base and trained model
+with three seeds; finetune.command separately records the training seed. No
+explicit three-independent-training requirement was found in the current Terms
+or ft manifest. Three inference seeds on one adapter measure sampling variation,
+not independent training reproducibility. Preserve this limitation in PROTOCOL.txt.
+Organizer changes override this reading; do not claim unperformed replications.
+
+Sources checked 2026-12-02
+  https://huggingface.co/docs/hub/jobs-pricing
+  https://huggingface.co/docs/hub/jobs-configuration
+  https://huggingface.co/docs/hub/billing#pay-as-you-go-private-storage
+  https://huggingface.co/storage
+  https://github.com/huggingface/hf-mount#consistency-model
+  https://raw.githubusercontent.com/whitecircle/halo/competition/competition/submission.yaml
+  https://whitecircle.com/halo/competition/terms.md
+Codex (GPT-6) assisted this preparation as a development tool. Human authorship,
+competition acknowledgment/base_commit, review isolation and scientific limits
+are preserved. No performance result or human scientific approval is claimed.

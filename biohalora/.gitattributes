@@ -3,6 +3,7 @@ data/*.json text eol=lf
 data/phase2b/*.jsonl text eol=lf
 data/phase2b/*.json text eol=lf
 *.py text eol=lf
+hf_jobs*.sh text eol=lf
 figures/*.svg text eol=lf
 figures/*.json text eol=lf
 review/*.csv text eol=lf

@@ -10,7 +10,6 @@ from pathlib import Path
 from biohalora.compare import read_jsonl
 from biohalora.review import REVIEW_FIELDS, SOURCES, build_packet, select_sample, write_packet
 
-
 DATA = Path(__file__).resolve().parents[1] / "data"
 
 

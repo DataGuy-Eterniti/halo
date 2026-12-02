@@ -5,11 +5,11 @@ import csv
 import hashlib
 import io
 import json
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
 from biohalora.compare import read_jsonl
-
 
 SEED = 20261202
 SOURCES = {
@@ -130,7 +130,7 @@ def main():
     parser.add_argument("--output-dir", type=Path, default=Path("biohalora/review"))
     args = parser.parse_args()
     manifest = write_packet(args.output_dir)
-    print(json.dumps({key: manifest[key] for key in ("project", "count", "split_counts", "review_status")}, sort_keys=True))
+    sys.stdout.write(json.dumps({key: manifest[key] for key in ("project", "count", "split_counts", "review_status")}, sort_keys=True) + "\n")
 
 
 if __name__ == "__main__":

@@ -3,13 +3,13 @@
 import argparse
 import hashlib
 import json
+import sys
 from pathlib import Path
 
 from biohalora.generate import write_dataset
 from biohalora.leakage import audit_splits
 from biohalora.regression import generate_regression
 from biohalora.science import generate_science
-
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -71,7 +71,7 @@ def main():
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     result = prepare(args.output_dir, args.seed, args.check)
-    print(json.dumps(result["leakage_audit"], sort_keys=True))
+    sys.stdout.write(json.dumps(result["leakage_audit"], sort_keys=True) + "\n")
 
 
 if __name__ == "__main__":

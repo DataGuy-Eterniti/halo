@@ -3,8 +3,8 @@
 import json
 import math
 
-from biohalora.chemistry import check_reaction, parse_formula as parse_formula
-
+from biohalora.chemistry import check_reaction
+from biohalora.chemistry import parse_formula as parse_formula
 
 UNITS = {
     "1": ("dimensionless", 1.0), "pH": ("pH", 1.0),
