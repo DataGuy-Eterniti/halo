@@ -7,6 +7,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from biohalora.conventions import BASE_COMMIT, verify_archive
+
 COMMIT = "7de490def9614f7e8e313b1c1530712a48915f93"
 IMAGE = "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5"
 ROOT = Path(__file__).resolve().parents[1]
@@ -14,6 +16,7 @@ TRAIN_FILES = (
     "biohalora/__init__.py", "biohalora/validate_config.py",
     "biohalora/configs/sft_lora_phase2b.yaml", "biohalora/data/phase2b/train_sft.jsonl",
     "biohalora/cache.py", "biohalora/infer.py", "biohalora/verify.py", "biohalora/chemistry.py",
+    "biohalora/conventions.py",
 )
 EVAL_FILES = (
     "biohalora/__init__.py", "biohalora/infer.py", "biohalora/verify.py", "biohalora/chemistry.py",
@@ -21,7 +24,7 @@ EVAL_FILES = (
     "biohalora/data/eval.jsonl", "biohalora/data/eval_prompts.jsonl",
     "biohalora/data/phase2b/challenge.jsonl", "biohalora/data/phase2b/challenge_prompts.jsonl",
     "biohalora/data/phase2b/regression.jsonl", "biohalora/data/phase2b/regression_prompts.jsonl",
-    "biohalora/cache.py",
+    "biohalora/cache.py", "biohalora/conventions.py",
 )
 
 
@@ -40,6 +43,11 @@ def pinned(path, commit=COMMIT):
     return subprocess.check_output(["git", "show", f"{commit}:{path}"], cwd=ROOT)
 
 
+def validation_archive():
+    """Export the untouched official source tree needed by the full convention suite."""
+    return subprocess.check_output(["git", "archive", "--format=tar.gz", BASE_COMMIT], cwd=ROOT)
+
+
 def prepare(output, kind, source_commit=None):
     """Export one exact commit when specified, otherwise the baseline plus identified local overlays."""
     output = Path(output)
@@ -54,7 +62,7 @@ def prepare(output, kind, source_commit=None):
         if source_commit is not None:
             original = content = pinned(name, source_commit)
         else:
-            original = None if name == "biohalora/cache.py" else pinned(name)
+            original = None if name in {"biohalora/cache.py", "biohalora/conventions.py"} else pinned(name)
             content = (ROOT / name).read_bytes().replace(b"\r\n", b"\n") if name.endswith(".py") else original
         files["source/" + name] = content
         if content != original:
@@ -69,9 +77,12 @@ def prepare(output, kind, source_commit=None):
     for target, source in (("payload.py", "biohalora/hf_jobs.py"), ("run.sh", "biohalora/hf_jobs_run.sh")):
         files[target] = (pinned(source, source_commit) if source_commit is not None
                          else (ROOT / source).read_bytes().replace(b"\r\n", b"\n"))
+    if kind == "train":
+        files["validation/halo-base.tar.gz"] = validation_archive()
     manifest = {
         "project": "BioHaloRa", "source_commit": source_commit or COMMIT, "kind": kind, "image": IMAGE,
         "source_overrides": overrides,
+        "validation_base_commit": BASE_COMMIT if kind == "train" else None,
         "preparation_helpers": ("All payload files, including payload.py and run.sh, are exported from source_commit"
                                 if source_commit is not None else
                                 "source_overrides, payload.py and run.sh are local Phase 3B remediation, identified by hash, not part of source_commit"),
@@ -83,6 +94,8 @@ def prepare(output, kind, source_commit=None):
         target = output / name
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(content)
+    if kind == "train":
+        verify_archive(output / "validation/halo-base.tar.gz")
     return sha(files["manifest.json"])
 
 
@@ -97,6 +110,10 @@ def verify(directory, expected_hash, kind, source_commit=COMMIT):
     if manifest["source_commit"] != source_commit or manifest["kind"] != kind or manifest["image"] != IMAGE:
         raise ValueError("Wrong source commit, payload kind or image pin")
     expected = {"source/" + name for name in (TRAIN_FILES if kind == "train" else EVAL_FILES)} | {"payload.py", "run.sh"}
+    if kind == "train":
+        if manifest.get("validation_base_commit") != BASE_COMMIT:
+            raise ValueError("Wrong official validation base commit")
+        expected.add("validation/halo-base.tar.gz")
     actual = {p.relative_to(directory).as_posix() for p in directory.rglob("*") if p.is_file()}
     if set(manifest["files"]) != expected or actual != expected | {"manifest.json"}:
         raise ValueError("Payload contains missing or unapproved files")
@@ -104,6 +121,8 @@ def verify(directory, expected_hash, kind, source_commit=COMMIT):
         path = directory / name
         if path.is_symlink() or sha(path.read_bytes()) != digest:
             raise ValueError("Changed or symlinked payload file: " + name)
+    if kind == "train":
+        verify_archive(directory / "validation/halo-base.tar.gz")
     return manifest
 
 

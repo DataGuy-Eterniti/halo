@@ -20,7 +20,7 @@ class HfPayloadTests(unittest.TestCase):
         digest = prepare(target, 'train')
         manifest = verify(target, digest, 'train')
         self.assertEqual(manifest['source_commit'], COMMIT)
-        self.assertEqual(len(TRAIN_FILES), 8)
+        self.assertEqual(len(TRAIN_FILES), 9)
         for path in TRAIN_FILES:
             content = (target/'source'/path).read_bytes()
             if path.endswith('.py'):
@@ -28,6 +28,8 @@ class HfPayloadTests(unittest.TestCase):
             else:
                 self.assertEqual(content, pinned(path))
         self.assertIn('biohalora/validate_config.py', manifest['source_overrides'])
+        self.assertEqual(manifest['validation_base_commit'], 'e4048dd7cbbfbc71dacf58281fa0f9063675af9f')
+        self.assertIn('validation/halo-base.tar.gz', manifest['files'])
         self.assertFalse(any('review' in path or 'eval' in path or 'challenge' in path for path in manifest['files']))
         rows = (target/'source/biohalora/data/phase2b/train_sft.jsonl').read_text().splitlines()
         self.assertEqual(len(rows), 2000)

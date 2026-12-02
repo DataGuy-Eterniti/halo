@@ -58,10 +58,13 @@
     "additional_cpu_and_storage_max_usd_one_period": 18.06,
     "additional_expected_usd_with_included_storage_headroom": 0.06,
     "storage_and_retention_approval": "Included 1 TB allowance only; no paid storage overage authorized for this execution",
-    "provision_job_timeout_seconds": 5400,
+    "provision_job_timeout_seconds": 5340,
     "preflight_job_timeout_seconds": 1800,
     "personal_expenditure_authorized_usd": 0,
-    "storage_overage_authorized_usd": 0
+    "storage_overage_authorized_usd": 0,
+    "prior_attempt_reserved_usd": 0.0005,
+    "corrected_provision_max_usd": 0.0445,
+    "preflight_max_usd": 0.015
   },
   "gates": {
     "human_scientific_approval": "pending",
@@ -134,5 +137,15 @@
     ],
     "scope": "CPU/fixtures/dry runs only; no remote resources or model weights"
   },
-  "source_commit_role": "Frozen Phase 3A baseline; executed source_commit is resolved from the new private commit into each payload manifest"
+  "source_commit_role": "Frozen Phase 3A baseline; executed source_commit is resolved from the new private commit into each payload manifest",
+  "official_conventions": {
+    "base_commit": "e4048dd7cbbfbc71dacf58281fa0f9063675af9f",
+    "archive_sha256": "2aa0e4b7d9635312d5c44362d8cc33a988c0917036cdc6a15972de4b3d9b7ce1",
+    "archive_bytes": 24911455,
+    "test_modules": 74,
+    "scope": "Full untouched official source snapshot; installed image dependencies; separate installed-image Halo schema check",
+    "collection_required": "exit zero and positive count",
+    "tests_required": "exit zero and positive non-skipped JUnit cases; no failures or errors",
+    "archive_committed": false
+  }
 }

@@ -63,7 +63,7 @@ df -h /outputs
 free -h
 ruff check --config /workspace/pyproject.toml /inputs/source/biohalora /inputs/payload.py
 if [ "$BIOHALORA_MODE" = provision ] || [ "$BIOHALORA_MODE" = preflight ]; then
-  pytest -m cpu tests/cpu/conventions
+  python -m biohalora.conventions --archive /inputs/validation/halo-base.tar.gz --output-dir "$run"
 fi
 if [ "$kind" = train ]; then
   python - <<'PY'

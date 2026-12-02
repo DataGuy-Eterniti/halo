@@ -5,7 +5,7 @@ set -euo pipefail
 mode=${1:-smoke}
 submission=${2:---dry-run}
 case "$mode" in
-  provision) kind=train; flavor=cpu-upgrade; job_timeout=5400s; process_timeout=5100s ;;
+  provision) kind=train; flavor=cpu-upgrade; job_timeout=5340s; process_timeout=5040s ;;
   preflight) kind=train; flavor=cpu-upgrade; job_timeout=1800s; process_timeout=1500s ;;
   smoke) kind=train; flavor=h200; job_timeout=900s; process_timeout=600s ;;
   train) kind=train; flavor=h200; job_timeout=3600s; process_timeout=3300s ;;
@@ -27,7 +27,7 @@ case "$submission" in
   *) exit 2 ;;
 esac
 : "${BIOHALORA_RUN:?set a new run name for this attempt}"
-payload="${BIOHALORA_PAYLOAD_ROOT:-biohalora/outputs/hf_jobs/committed}/$kind"
+payload="${BIOHALORA_PAYLOAD_ROOT:-biohalora/outputs/hf_jobs/cache-002-inputs}/$kind"
 digest=$(python -c 'import hashlib,sys; print(hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest())' "$payload/manifest.json")
 source_commit=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["source_commit"])' "$payload/manifest.json")
 python -m biohalora.hf_jobs verify --directory "$payload" --kind "$kind" --manifest-sha256 "$digest" --source-commit "$source_commit"
