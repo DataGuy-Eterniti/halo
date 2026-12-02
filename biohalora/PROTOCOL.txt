@@ -1,0 +1,122 @@
+BioHaloRa experimental protocol
+Post-training small language models for verifiable biochemical reasoning.
+
+Hypothesis
+Scientifically validated supervision and deterministic answer verification can
+improve biochemical reasoning in small language models while preserving general
+reasoning. These synthetic tests support only claims within their stated scope.
+This protocol specifies intended experiments; no model result has been measured.
+
+Frozen inputs and review
+Use the 2,000 training rows in data/phase2b/train_sft.jsonl, without augmentation.
+The Phase 2A 200-row training set remains archival and is not concatenated to it.
+Verify every data and prompt SHA-256 against data/manifest.json and
+data/phase2b/manifest.json before training and evaluation. Keep both manifests
+unchanged. The scored datasets are:
+
+  Frozen science: 100 rows, data/eval.jsonl
+    e2f301fdc5996a47f760ae82c471bbebbed416c701145c817ac6bbd0c027008c
+  Scientific challenge: 200 rows, data/phase2b/challenge.jsonl
+    fef31f579eed7c0b3e59d748734e949c6d83dfe80f173c646f8f678ab7006d4e
+  General reasoning: 100 rows, data/phase2b/regression.jsonl
+    73a5c555601f46a19ea1965c37bcc19584554d05e0e3acb5a712e55c6d1013b7
+
+Before model evaluation, a human scientific reviewer inspects the deterministic
+stratified review sample, independently recalculates answers, and records units,
+assumptions, conservation, tolerances, ambiguity and disposition. Separate review
+notes from source examples. Review of held-out items is a validity audit, never a
+source of training examples or hyperparameter decisions. A defect in a frozen
+item stops confirmatory interpretation: preserve it and its hash, disclose the
+defect, and propose a separately versioned benchmark before further claims. Do
+not silently fix, drop or replace test rows. Human sign-off is still pending.
+
+Training controls
+Use Qwen/Qwen3-4B-Instruct-2507 revision
+cdbee75f17c01a7cc42f958dc650907174af0554, Halo and whitehalo 1.3.0,
+and the official Hopper image pinned in remote.py. Use one H100 or H200 on
+x86_64 Linux; record exact GPU model, memory, driver and container digest.
+Follow configs/sft_lora_phase2b.yaml: BF16 LoRA rank 64, alpha 128, the seven
+configured projection modules, completion-only supervision, learning rate 1e-4,
+cosine schedule, one warm-up step, one epoch, batch 1, accumulation 16,
+max length 2048, gradient checkpointing, and no packing. Training seed is
+20261202. Use a new persistent output directory; do not resume a smoke checkpoint.
+Retain the final epoch adapter, optimizer state, trainer_state.json and logs.
+Do not select checkpoints or tune controls on any of the three held-out sets.
+Check tokenized coverage and supervised tokens during the approved smoke run;
+unexpected truncation or empty supervision blocks the full experiment.
+
+Paired evaluation
+The experiment.py plan evaluates the same final adapter and its unadapted base
+on identical prompts, with seeds 20261202, 20261203 and 20261204. Fix temperature
+0.7, top-p 1, top-k 0, repetition penalty 1 and 128 generated tokens. The existing
+inference runner records per-item RNG seeds, hashes, adapter identity and runtime
+versions. Pair on the same GPU type, attention backend, libraries and settings.
+The plan includes 18 inference runs and 2,400 responses across both conditions.
+
+The three inference repeats share ONE trained adapter and measure sampling
+variation. Report all seed points, the arithmetic mean, sample standard
+deviation and paired LoRA-minus-base deltas. These descriptive summaries do not
+establish statistical significance, generalization across training seeds, or a
+population confidence interval. A future training-replication study requires
+three separately trained adapters and a separately approved budget/protocol.
+
+Metrics and decision criteria
+Score every row, including missing/malformed responses, with the existing
+deterministic verifier. Report overall, domain, difficulty and domain-by-difficulty
+accuracy; unit correctness among numeric tasks; malformed-answer rate; invalid-
+assumption rejection accuracy; and per-example verifier reasons. Phase 2A items
+without difficulty labels stay unclassified. Unit correctness measures dimensional
+compatibility independently of numerical accuracy. Report failures and all seeds.
+
+Predeclare a narrow pilot success only when all conditions hold:
+  - Mean scientific challenge accuracy improves by at least 5 percentage points.
+  - Mean frozen science accuracy does not decline.
+  - No scientific domain loses more than 5 percentage points on either science set.
+  - Mean general-reasoning accuracy loses at most 2 percentage points.
+  - Mean malformed-answer rate does not increase on either scientific set.
+These prospective thresholds are descriptive. Failure to meet one is reported
+as such. Passing the narrow general probes does not establish preservation of
+broad general reasoning or biological expertise.
+
+Stopping conditions and proposed budget
+Propose a maximum of 4 single-GPU hours on either H100 or H200: 0.25 hour for
+smoke/preflight, 1 hour for training, 2 hours for paired evaluation and 0.75 hour
+for recovery. The allocation limits time per stage; runtime and prices are unmeasured.
+No compute is authorized by this protocol. Obtain approval before provisioning,
+downloads or execution. Confirm price separately; do not infer a dollar budget.
+Stop at any per-stage ceiling and report incomplete coverage; do not cherry-pick
+completed seeds. Stop immediately for hash mismatch, leakage, scientific-review
+failure, failed schema, missing supervised tokens, OOM, non-finite loss/gradients,
+unexpected downloads, disk exhaustion, unhealthy GPU or incompatible image.
+Do not silently lower precision, alter sequence length or change batch controls to
+continue. Amend the protocol and rerun affected conditions after review. No GRPO
+run is part of this pilot.
+
+Persistent execution and artifacts
+remote.py only prints a plan. It pins Hopper 1.3.0 and GPU index 0, disables implicit
+env-file loading and HF downloads, and routes checkpoints, console logs and caches
+to the explicit scratch mount. Review its preflight commands: readlink, findmnt,
+df, free, nvidia-smi and whitehalo doctor. A path named /mnt is not proof of durable
+storage. Check that the resolved device has sufficient free space and survives
+container and provider-instance termination; arrange an approved durable backup.
+The generated run command refuses existing output directories or console logs.
+Use a distinct run name for each attempt. Record every attempt and exit status.
+
+From the repository root, these CPU commands print plans and check frozen inputs:
+  python -m biohalora.prepare --check
+  python -m biohalora.remote --hardware H100 --scratch /mnt/halo --run-name smoke-001
+  python -m biohalora.remote --hardware H200 --scratch /mnt/halo --train --run-name sft-001
+  python -m biohalora.experiment --adapter /mnt/halo/biohalora/sft-001/checkpoint-REPLACE --output-root /mnt/halo/biohalora/evaluation/run-001
+
+The host must already have approved cached weights, whitehalo 1.3.0 and its pinned
+image. Schema import, Ruff, Halo conventions, GPU smoke and actual persistence
+remain unvalidated remote checks. Store evaluation outputs under
+the same persistent mount used by whitehalo. Record source commit and any diff,
+config, all manifests, image digest, versions, trainer state, complete raw
+predictions/metadata, comparisons and machine telemetry. Performance figures may
+be generated only from those measured artifacts. Keep missing measurements
+absent; never substitute oracle test scores or synthetic curves.
+
+Authorship
+Codex (GPT-6) assisted implementation and protocol preparation as a development
+tool. The participant remains the human author and scientific decision-maker.

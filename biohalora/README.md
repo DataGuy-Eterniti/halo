@@ -219,19 +219,19 @@ python -m biohalora.remote --hardware H100 --scratch /mnt/halo
 The last command only prints an execution plan. Use `H200` for the equivalent
 Hopper plan. The Phase 2B recipe preserves the official model and rank-64 LoRA
 settings, switches the training path, and saves optimizer state for resumption.
-Static validation does not substitute for the following remote image checks:
+Static validation does not substitute for remote image checks. Generate the
+current pinned, offline plan and inspect its preflight and execution commands:
 
 ```bash
-whitehalo shell --scratch /mnt/halo -- python -m biohalora.validate_config --phase 2B --config biohalora/configs/sft_lora_phase2b.yaml --halo-schema
-whitehalo shell --scratch /mnt/halo -- ruff check biohalora
-whitehalo shell --scratch /mnt/halo -- pytest -m cpu tests/cpu/conventions
-whitehalo launch sft biohalora/configs/sft_lora_phase2b.yaml --scratch /mnt/halo -n 1 -- --max_steps=2 --warmup_steps=0 --save_strategy=no --report_to=none --output_dir=/mnt/halo/biohalora/smoke
+python -m biohalora.remote --hardware H100 --scratch /mnt/halo --run-name smoke-001
+whitehalo shell --image public.ecr.aws/whitecircle/halo:hopper-1.3.0 --scratch /mnt/halo --env-file none -- ruff check biohalora
+whitehalo shell --image public.ecr.aws/whitecircle/halo:hopper-1.3.0 --scratch /mnt/halo --env-file none -- pytest -m cpu tests/cpu/conventions
 ```
 
 Those commands are for a provisioned, approved Linux host with whitehalo 1.3.0,
 the pinned Hopper image, sufficient persistent scratch and cached model weights.
-They have not run. The training launcher can download absent weights, so validate
-the cache and approve execution separately. No remote provisioning is automated.
+They have not run. The generated plan disables HF downloads, so absent cached
+weights stop execution. Provisioning and GPU execution require separate approval.
 
 `infer.py` is plan-only unless given `--execute`. It refuses gold-containing input,
 loads only locally cached models/adapters, enforces installed Halo 1.3.0 and records
@@ -264,6 +264,31 @@ coverage and an identified adapter. It reports all per-item scores, group metric
 accuracy changes and regressions; no test-oracle scores become model results.
 Outputs and existing reports cannot be silently overwritten. GPU nondeterminism
 may still prevent bitwise repeatability even with these recorded conditions.
+
+## Research figures and experimental protocol
+
+[PROTOCOL.txt](PROTOCOL.txt) specifies the frozen inputs, three inference seeds,
+training controls, prospective success criteria, stopping conditions and proposed
+compute ceiling. Human scientific review and GPU validation remain pending.
+[VISUALIZATION.txt](VISUALIZATION.txt) documents reproducible figures, measured
+artifact requirements and the stratified human review packet.
+
+```bash
+python -m biohalora.visualize --output biohalora/figures
+python -m biohalora.review --output-dir biohalora/review
+python -m unittest discover -s biohalora/tests -v
+```
+
+The figure command reads the actual frozen exports and creates four PNG/SVG
+pairs plus a hash manifest. Performance plots require executed inference artifacts
+or recorded telemetry; absent measurements produce no performance figure. The
+review packet contains 49 examples with blank human assessment fields.
+
+`python -m biohalora.remote --scratch /mnt/halo --hardware H100 --run-name smoke-001`
+prints the current remote plan. It pins the Hopper image in the command, disables
+implicit credentials and HF downloads, and routes logs and outputs to scratch.
+Persistence and H100/H200 hardware compatibility are checked against the launcher
+source; the actual host, mount durability and GPU execution still need validation.
 
 ## Competition and authorship
 

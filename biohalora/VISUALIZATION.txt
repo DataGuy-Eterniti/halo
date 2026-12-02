@@ -1,0 +1,88 @@
+BioHaloRa research figures and scientific review
+
+Run from the repository root with Python 3.12 and an existing Matplotlib install:
+  python -m biohalora.visualize --output biohalora/figures
+  python -m biohalora.review --output-dir biohalora/review
+
+Neither command loads a model, starts a job or installs a package. The figure
+command checks every data and prompt hash against the Phase 2 manifests. It
+exports four figures as 300-dpi PNG and vector SVG, plus manifest.json with
+source hashes, counts, rendering versions and output hashes. The figures show
+dataset composition, scientific domain balance, difficulty distribution and
+invalid-assumption coverage. They describe dataset counts. Phase 2A examples
+remain unclassified for difficulty. Its training rows are archival and excluded
+from Phase 2B training.
+
+SVG contains editable text using DejaVu Sans; embed that font when preparing a
+publication. Both formats use the same figure geometry. SVG IDs and metadata
+are deterministic; repeated exports in the same software/font environment are
+byte-identical. Cross-platform rendering may differ. The manifest records Python,
+Matplotlib, NumPy and Pillow versions; retain this environment for exact exports.
+Existing differing output files are refused. Use a new directory after changing
+code, inputs or rendering versions; do not overwrite a previous result bundle.
+
+Human review
+The review packet has sample.jsonl, sample.csv and manifest.json. One example
+is selected per occupied split/domain/difficulty/answer-kind stratum by minimum
+SHA256(seed:id), with fixed seed 20261202. It contains 49 examples, their original
+questions, expected answers, assumptions, derivations, tolerances and provenance.
+Human assessment fields are blank. Selection is reproducible and covers strata;
+it does not estimate a population error rate or cover every scientific family.
+Copy the packet to a separate review directory before entering annotations.
+Record independent recomputation, units, assumptions, tolerances and disposition.
+Follow PROTOCOL.txt if a frozen item is scientifically defective. Never tune
+training, prompts, reward functions or verifiers on exposed evaluation answers.
+
+Measured model figures
+After an approved experiment.py run has completed, point at its output root:
+  python -m biohalora.visualize --experiment-root /mnt/halo/biohalora/evaluation/run-001 --output /mnt/halo/biohalora/figures/run-001
+
+The loader requires each supplied comparison bundle to contain the comparison
+JSON, six prediction files and six inference metadata files in experiment.py's
+layout. It rechecks prediction/prompt hashes, execution state, paired settings,
+three distinct fixed seeds, full item coverage and adapter identity through
+compare_runs. It recomputes the scores from raw responses and rejects a saved
+report that differs. Missing complete bundles are recorded as unavailable;
+partially present bundles fail instead of silently excluding results.
+
+Available figures then include base-versus-LoRA accuracy, per-domain and
+per-difficulty performance, verifier error taxonomy, paired seed variation and
+general reasoning retention. Every seed is retained, including regressions.
+Bars show means, dots show seed points and error bars show sample SD. Three
+inference seeds on one adapter are not three independent training experiments.
+No confidence interval, statistical significance or broad capability claim is
+implied. Verifier reasons describe output failures, not model cognitive causes.
+Hash and schema checks establish internal artifact consistency; they do not
+independently attest that external files came from actual hardware execution.
+
+Training loss and GPU telemetry
+Use --training-state PATH for the actual Halo trainer_state.json. The loader
+reads finite nonnegative loss observations and increasing optimizer steps from
+log_history. It plots raw observations without smoothing. Use --gpu-csv PATH
+for actual GPU index 0 telemetry collected on the approved Linux host with:
+  nvidia-smi --query-gpu=timestamp,index,utilization.gpu,memory.used --format=csv,nounits --loop=1 > /mnt/halo/biohalora/sft-001.gpu.csv
+
+This collection command is not run by BioHaloRa. Start/stop it alongside the
+approved job and store its output on the verified persistent device. The CSV
+must include the nvidia-smi headers timestamp, index, utilization.gpu [%] and
+memory.used [MiB], with timestamps formatted YYYY/MM/DD HH:MM:SS.mmm. Multiple
+GPU indices or non-increasing timestamps are rejected. Utilization is percent;
+memory is converted from MiB to GiB on a separate labeled axis.
+
+Both telemetry inputs require --run-metadata PATH, a JSON object recorded for
+the actual executed run. Required fields are project (BioHaloRa), execution_state
+(executed), hardware (H100 or H200), halo_version (1.3.0), and trainer_state_sha256
+and/or gpu_csv_sha256 for the supplied files. Also retain run ID, source commit,
+model revision, seed, config hash, container digest and GPU/driver versions with
+the experiment bundle. Generate the hashes only after collection is complete.
+Do not label a planned run executed or fill missing observations with estimates.
+
+Example future plotting command (paths must already contain actual measurements):
+  python -m biohalora.visualize --training-state /mnt/halo/biohalora/sft-001/checkpoint-REPLACE/trainer_state.json --gpu-csv /mnt/halo/biohalora/sft-001.gpu.csv --run-metadata /mnt/halo/biohalora/sft-001.run.json --output /mnt/halo/biohalora/figures/telemetry-001
+
+CPU verification
+  python -m unittest discover -s biohalora/tests -v
+
+Tests use clearly synthetic, temporary fixtures to exercise rejection and
+plotting paths. Those fixtures are never exported as experimental figures.
+No measured model results or training/GPU telemetry exist in the Phase 3A bundle.

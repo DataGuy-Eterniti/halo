@@ -1,0 +1,128 @@
+{
+  "dataset_summary": {
+    "challenge": {
+      "answer_kinds": {
+        "invalid": 50,
+        "numeric": 150
+      },
+      "count": 200,
+      "difficulties": {
+        "advanced": 125,
+        "intermediate": 75
+      },
+      "domains": {
+        "acid_base": 40,
+        "enzyme_kinetics": 40,
+        "metabolic_stoichiometry": 40,
+        "molecular_formula": 40,
+        "thermodynamics": 40
+      }
+    },
+    "frozen": {
+      "answer_kinds": {
+        "numeric": 100
+      },
+      "count": 100,
+      "difficulties": {
+        "unclassified": 100
+      },
+      "domains": {
+        "acid_base": 20,
+        "enzyme_kinetics": 20,
+        "metabolic_stoichiometry": 20,
+        "molecular_formula": 20,
+        "thermodynamics": 20
+      }
+    },
+    "phase2a_train": {
+      "answer_kinds": {
+        "numeric": 200
+      },
+      "count": 200,
+      "difficulties": {
+        "unclassified": 200
+      },
+      "domains": {
+        "acid_base": 40,
+        "enzyme_kinetics": 40,
+        "metabolic_stoichiometry": 40,
+        "molecular_formula": 40,
+        "thermodynamics": 40
+      }
+    },
+    "regression": {
+      "answer_kinds": {
+        "numeric": 100
+      },
+      "count": 100,
+      "difficulties": {
+        "advanced": 25,
+        "basic": 25,
+        "intermediate": 50
+      },
+      "domains": {
+        "general_explicit_recurrence": 25,
+        "general_integer_remainders": 25,
+        "general_set_deduction": 25,
+        "general_unit_price": 25
+      }
+    },
+    "train": {
+      "answer_kinds": {
+        "invalid": 250,
+        "numeric": 1750
+      },
+      "count": 2000,
+      "difficulties": {
+        "advanced": 1000,
+        "basic": 500,
+        "intermediate": 500
+      },
+      "domains": {
+        "acid_base": 400,
+        "enzyme_kinetics": 400,
+        "metabolic_stoichiometry": 400,
+        "molecular_formula": 400,
+        "thermodynamics": 400
+      }
+    }
+  },
+  "experiment_sources": {},
+  "figures": {
+    "dataset_composition.png": "b0954073bda9b75eeea9307053a9255d2d19042689d6cca692578694b5f49115",
+    "dataset_composition.svg": "5ac16d35988b8feb1a9538f4c03c4d7daa5df855a7b922b0ac6e86d481abdfa3",
+    "difficulty_distribution.png": "81521d46d7a7f6baf38fbcdc01fa23e2a755a898b206d9fd3218efe4044772c0",
+    "difficulty_distribution.svg": "94e7863e6dbe0b8b386b4e1342e42189f36c87f3cfa8f8fbdd15d264a34bce0c",
+    "domain_balance.png": "91dd3b821d2d890111227365feae6c784edf16cba7d62c2eacf4dc6bd27ae4d4",
+    "domain_balance.svg": "92bb3de68e521fc180429d007a98d4ca2c3dd7d2e71cefaf6c72321f8ff473da",
+    "invalid_assumption_coverage.png": "b094783a1aca92a0fbbcae3ed791bf599e902945c9a8bac4ee72139a69f67e10",
+    "invalid_assumption_coverage.svg": "4713a81d5e8eb83e87c7b477055f3aecf9f621ea66179f7e0b1c469de23a2977"
+  },
+  "measured_evaluations": [],
+  "project": "BioHaloRa",
+  "rendering": {
+    "dpi": 300,
+    "font": "DejaVu Sans",
+    "matplotlib": "3.11.2",
+    "module_sha256": "ece649e7c951a89520bfdcd152f14bb3f85b2dc26ebebb14ce93983bcb612eff",
+    "numpy": "2.5.3",
+    "pillow": "12.3.0",
+    "python": "3.12.10",
+    "seed_uncertainty": "sample SD; three inference seeds on one adapter"
+  },
+  "sources": {
+    "biohalora/data/eval.jsonl": "e2f301fdc5996a47f760ae82c471bbebbed416c701145c817ac6bbd0c027008c",
+    "biohalora/data/phase2b/challenge.jsonl": "fef31f579eed7c0b3e59d748734e949c6d83dfe80f173c646f8f678ab7006d4e",
+    "biohalora/data/phase2b/regression.jsonl": "73a5c555601f46a19ea1965c37bcc19584554d05e0e3acb5a712e55c6d1013b7",
+    "biohalora/data/phase2b/train.jsonl": "72487400f7c1df203d1cbab5204366125311685247523b5a3ba0d17157006bb9",
+    "biohalora/data/train.jsonl": "1115d3685df7f69f448f484904e3d2611cc15990ec783842d21c6acc41e2a970"
+  },
+  "telemetry_sources": {},
+  "unavailable": [
+    "frozen",
+    "challenge",
+    "regression",
+    "training_loss",
+    "gpu_utilization"
+  ]
+}
