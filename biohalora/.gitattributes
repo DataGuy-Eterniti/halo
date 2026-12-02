@@ -1,0 +1,5 @@
+data/*.jsonl text eol=lf
+data/*.json text eol=lf
+data/phase2b/*.jsonl text eol=lf
+data/phase2b/*.json text eol=lf
+*.py text eol=lf

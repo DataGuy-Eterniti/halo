@@ -1,0 +1,30 @@
+{
+  "leakage_audit": {
+    "closest_pair": [
+      "biohalora-train-michaelis_menten-001",
+      "biohalora-eval-competitive_inhibition-001"
+    ],
+    "maximum_cross_split_similarity": 0.2894736842105263,
+    "normalized_templates": 60,
+    "split_counts": {
+      "challenge": 200,
+      "frozen_eval": 100,
+      "phase2a_train": 200,
+      "regression": 100,
+      "train_v2": 2000
+    },
+    "threshold": 0.65
+  },
+  "original_eval_sha256": "e2f301fdc5996a47f760ae82c471bbebbed416c701145c817ac6bbd0c027008c",
+  "phase": "2B",
+  "project": "BioHaloRa",
+  "seed": 20261202,
+  "sha256": {
+    "challenge.jsonl": "fef31f579eed7c0b3e59d748734e949c6d83dfe80f173c646f8f678ab7006d4e",
+    "challenge_prompts.jsonl": "58cde9297fbd9263dd53b541fc7d6b9410f78f6769eeb504ca399723d0d409c9",
+    "regression.jsonl": "73a5c555601f46a19ea1965c37bcc19584554d05e0e3acb5a712e55c6d1013b7",
+    "regression_prompts.jsonl": "5eff924cdc7b137241c1fe3683a986ac106c8ba7a2810956c970e2638b89296c",
+    "train.jsonl": "72487400f7c1df203d1cbab5204366125311685247523b5a3ba0d17157006bb9",
+    "train_sft.jsonl": "ff1fee2c7c6fa4e2a9a26e387048db295043cbcf9706c4e4ecbb086aea2e7b6d"
+  }
+}

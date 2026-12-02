@@ -1,45 +1,52 @@
-# Submission
+﻿# BioHaloRa
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
+Post-training small language models for verifiable biochemical reasoning.
 
 ## Track
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+- Track: `ft-hf` (supported Qwen3 family; no named partner-model track).
+- Model: `Qwen/Qwen3-4B-Instruct-2507`.
+- Team lead: @DataGuy-Eterniti.
+- Intended final public-fork branch: `work`; final code has not been published.
+- Best-use tracks: none declared.
 
 ## What changed and why
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+BioHaloRa provides isolated deterministic scientific dataset generation, answer
+verification, evaluation and a BF16 LoRA SFT recipe under `biohalora/`. Phase 2B
+adds charge balance, difficulty-aware and invalid-assumption tasks, independent
+reference calculations, separate challenge/regression sets and paired evaluation.
+The hypothesis is that scientifically validated supervision and deterministic
+rewards improve biochemical reasoning while preserving general reasoning.
+Scientific validation and model experiments remain incomplete. Halo core is unchanged.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+No model results measured. Training, base-versus-adapter evaluation, three-seed
+comparisons and general-reasoning regression measurements remain pending.
 
 ## How to reproduce
 
-```bash
-# the one command from run.command in submission.yaml
-```
-
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+See `biohalora/README.md` for development commands. A final clean-checkout
+competition reproduce command has not yet been validated; `run.command` stays empty.
 
 ## What it builds on
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+The recipe adapts Halo's Qwen3-4B LoRA example. Scientific equation references are
+recorded with generated examples. The participant's complete reused-work
+statement is pending; `builds_on` is not yet complete.
+Codex (GPT-6) assisted development, including delegated agents. GitHub authorship
+remains human; agents are tools and are not commit co-authors.
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+Synthetic educational calculations do not establish broad biochemical expertise.
+No training, GPU validation or public release has occurred. The final manifest,
+public model/data, writeup, X post and publication checks remain incomplete.
 
 ## Acknowledgment
 
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
-
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+- Rules read and accepted by: @DataGuy-Eterniti, 2026-12-02.
+- Acceptance, Terms/README, cutoff, private App installation/recording, public
+  submission requirements and team limit confirmed in conversation.
+- Private commit and push approved by the participant in conversation.
