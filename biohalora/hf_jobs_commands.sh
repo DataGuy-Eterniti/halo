@@ -27,7 +27,7 @@ case "$submission" in
   *) exit 2 ;;
 esac
 : "${BIOHALORA_RUN:?set a new run name for this attempt}"
-payload="${BIOHALORA_PAYLOAD_ROOT:-biohalora/outputs/hf_jobs/cache-002-inputs}/$kind"
+payload="${BIOHALORA_PAYLOAD_ROOT:-biohalora/outputs/hf_jobs/cache-003-inputs}/$kind"
 digest=$(python -c 'import hashlib,sys; print(hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest())' "$payload/manifest.json")
 source_commit=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["source_commit"])' "$payload/manifest.json")
 python -m biohalora.hf_jobs verify --directory "$payload" --kind "$kind" --manifest-sha256 "$digest" --source-commit "$source_commit"
