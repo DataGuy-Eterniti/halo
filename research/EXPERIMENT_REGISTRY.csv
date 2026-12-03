@@ -1,8 +1,7 @@
-commit,run,configuration,seed,job_id,metric,value,status,evidence
-733149dbf4165cdaa384a1a403a9e19f4ac323b3,cache-003,biohalora/cache.py provision Qwen3-4B@cdbee75f,20261202,6b115ebacffacbec9ab473a7,model_cache_verified_files,13,provisioned_verified,cache-provision.json persisted execution_state=verified
-733149dbf4165cdaa384a1a403a9e19f4ac323b3,cache-003,convention-suite official base e4048dd7,20261202,6b115ebacffacbec9ab473a7,convention_tests_passed,762,failed_one_nonapplicable,conventions.xml 1 failed test_ep_grad_scoring gpt_oss
-733149dbf4165cdaa384a1a403a9e19f4ac323b3,diagnose-001,diagnose single node plus runtime schema,20261202,6b117b92eac0109646ac1b4a,schema_check,0,failed_before_check,logs FileNotFoundError /inputs/source/halo/configs/script_arguments.py
-d9bf95e1,,local fix diagnose schema root,NA,NA,schema_static_check,34,fixed_locally,biohalora/hf_jobs_run.sh plus runtime_check.py root=/workspace
-,PENDING,base model B Qwen3-4B-Instruct-2507 bf16,20261202-20261204,PENDING,accuracy,PENDING,not_run,none
-,PENDING,SFT adapter Qwen3-4B LoRA r64 phase2b,20261202,PENDING,accuracy,PENDING,not_run,none
-,PENDING,RL optional from SFT adapter,20261202,PENDING,accuracy,PENDING,not_run,none
+commit,run,configuration,seed,job_id,outcome_class,metric,value,status,evidence
+8f7262a844274ab6ab11ce7b47afb9c55c2e52eb,cache-002,provision Qwen3-4B plus convention-suite base,not_applicable,6b1090ff219d723235d50236,execution_failure,convention_suite,14_failed_8_errors,execution_failed,runs/cache-002/conventions.xml + console.log
+6b083f529cbf63ae14166039df196b113a47b901,cache-003,provision Qwen3-4B@cdbee75f,not_applicable,6b115ebacffacbec9ab473a7,infrastructure_success,model_cache_verified_files,13,provisioned_verified,runs/cache-003/cache-provision.json execution_state=verified
+6b083f529cbf63ae14166039df196b113a47b901,cache-003,convention-suite official base e4048dd7,not_applicable,6b115ebacffacbec9ab473a7,execution_failure,convention_tests,1_failed_of_763,execution_failed,runs/cache-003/conventions.xml test_ep_grad_scoring gpt_oss
+733149dbf4165cdaa384a1a403a9e19f4ac323b3,diagnose-001,diagnose single-node plus schema,not_applicable,6b117b92eac0109646ac1b4a,execution_failure,schema_check,0_failed_before_check,execution_failed,logs FileNotFoundError /inputs/source/halo/configs/script_arguments.py
+,,,,,scientific_result,accuracy_pending,,not_run,no model trained or evaluated
+,,,,,scientific_result,general_reasoning_retention_pending,,not_run,no model trained or evaluated
