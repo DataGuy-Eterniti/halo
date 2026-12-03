@@ -9,7 +9,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from biohalora.conventions import BASE_TREE, initialize_checkout
-from biohalora.hf_jobs import COMMIT, EVAL_FILES, TRAIN_FILES, pinned, prepare, sha, verify
+from biohalora.hf_jobs import COMMIT, DIAGNOSE_FILES, EVAL_FILES, TRAIN_FILES, pinned, prepare, sha, verify
 
 
 @unittest.skipIf(os.name == 'nt', 'file modes are not representable on Windows, so the tree differs')
@@ -100,6 +100,19 @@ class HfPayloadTests(unittest.TestCase):
             self.assertEqual((target / 'run.sh').read_bytes(), committed['biohalora/hf_jobs_run.sh'])
             with self.assertRaises(ValueError):
                 verify(target, digest, kind, 'b' * 40)
+
+    def test_diagnose_bundle_adds_only_the_runtime_check_and_keeps_the_suite_intact(self):
+        target = self.root / 'diagnose'
+        digest = prepare(target, 'diagnose')
+        manifest = verify(target, digest, 'diagnose')
+        self.assertEqual(manifest['kind'], 'diagnose')
+        self.assertEqual(set(DIAGNOSE_FILES), set(TRAIN_FILES) | {'biohalora/runtime_check.py'})
+        self.assertEqual(len([p for p in manifest['files'] if p.startswith('source/biohalora/')]),
+                         len(DIAGNOSE_FILES))
+        self.assertIn('validation/halo-base.tar.gz', manifest['files'])
+        self.assertEqual(manifest['validation_base_commit'], 'e4048dd7cbbfbc71dacf58281fa0f9063675af9f')
+        self.assertEqual((target/'source/biohalora/conventions.py').read_bytes(),
+                         Path('biohalora/conventions.py').read_bytes().replace(b'\r\n', b'\n'))
 
     def test_invalid_commit_rejected_before_git_access(self):
         with patch('biohalora.hf_jobs.subprocess.check_output') as git:

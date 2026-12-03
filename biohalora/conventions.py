@@ -135,13 +135,48 @@ def run(archive, output_dir):
     return evidence
 
 
+def diagnose(archive, output_dir, node_id):
+    """Run one official test node in the untouched snapshot; record pass or the exact failure, no exit on failure."""
+    output_dir = Path(output_dir).resolve()
+    output_dir.mkdir(parents=True, exist_ok=True)
+    records = ("diagnostic-collection.log", "diagnostic-tests.log", "diagnostic.xml", "diagnostic.json")
+    if any((output_dir / name).exists() for name in records):
+        raise ValueError("Diagnostic evidence already exists; use a new run directory")
+    with tempfile.TemporaryDirectory(prefix="biohalora-diagnostic-") as temporary:
+        root = Path(temporary)
+        modules = extract_archive(archive, root)
+        tree = initialize_checkout(root)
+        environment = dict(os.environ, PYTHONPATH=str(root), HF_HUB_OFFLINE="0", HF_DATASETS_OFFLINE="0",
+                           HF_HUB_DISABLE_IMPLICIT_TOKEN="1", PYTHONDONTWRITEBYTECODE="1")
+        base = ["-c", str(root / "pyproject.toml"), "-m", "cpu", str(root / "tests/cpu/conventions")]
+        run_pytest([*base, "--collect-only", "-q"], root, environment, output_dir / records[0])
+        result = subprocess.run([sys.executable, "-m", "pytest", *base, node_id,
+                                 "--junitxml=" + str(output_dir / records[2]), "-q"],
+                                cwd=root, env=environment, capture_output=True, text=True, check=False)
+        (output_dir / records[1]).write_text(result.stdout + result.stderr, encoding="utf-8")
+        sys.stdout.write((result.stdout + result.stderr)[-8000:])
+        sys.stdout.flush()
+        report = {"official_base_commit": BASE_COMMIT, "official_base_tree": BASE_TREE,
+                  "snapshot_tree": tree, "archive_sha256": ARCHIVE_SHA256, "test_modules": modules,
+                  "node_id": node_id, "exit_code": result.returncode, "scope": "single official test node, "
+                  "untouched snapshot, original tolerances; not a full-suite run"}
+        if (output_dir / records[2]).exists():
+            broken = junit_counts(output_dir / records[2])
+            report.update(broken)
+        report["status"] = "passed" if result.returncode == 0 else "failed"
+        (output_dir / records[3]).write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    return report
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--node-id", help="run only this official test node as a diagnostic instead of the suite")
     args = parser.parse_args()
     try:
-        report = run(args.archive, args.output_dir)
+        report = (diagnose(args.archive, args.output_dir, args.node_id) if args.node_id
+                  else run(args.archive, args.output_dir))
     except subprocess.CalledProcessError as error:
         raise SystemExit(error.returncode) from error
     sys.stdout.write(json.dumps(report, sort_keys=True) + "\n")

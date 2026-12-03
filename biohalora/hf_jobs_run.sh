@@ -8,6 +8,7 @@ set -euo pipefail
 [[ "$BIOHALORA_RUN" =~ ^[A-Za-z0-9][A-Za-z0-9_-]*$ ]]
 case "$BIOHALORA_MODE" in
   provision|preflight) kind=train; test "${BIOHALORA_RESOURCE_APPROVAL:-pending}" = confirmed ;;
+  diagnose) kind=diagnose; test "${BIOHALORA_RESOURCE_APPROVAL:-pending}" = confirmed ;;
   smoke|train|eval)
     kind=train
     if [ "$BIOHALORA_MODE" = eval ]; then kind=eval; fi
@@ -50,7 +51,7 @@ python - <<'PY'
 import importlib.metadata
 assert importlib.metadata.version('halo') == '1.3.0', 'Halo must be stable 1.3.0'
 PY
-if [ "$BIOHALORA_MODE" != provision ] && [ "$BIOHALORA_MODE" != preflight ]; then
+if [ "$BIOHALORA_MODE" != provision ] && [ "$BIOHALORA_MODE" != preflight ] && [ "$BIOHALORA_MODE" != diagnose ]; then
   nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
 python - <<'PY'
 import subprocess
@@ -62,6 +63,18 @@ findmnt -T /outputs
 df -h /outputs
 free -h
 ruff check --config /workspace/pyproject.toml /inputs/source/biohalora /inputs/payload.py
+if [ "$BIOHALORA_MODE" = diagnose ]; then
+  python -m biohalora.cache --cache-root /outputs/hf --verify > "$run/cache-verification.json"
+  python -m biohalora.validate_config --config /inputs/source/biohalora/configs/sft_lora_phase2b.yaml \
+    --halo-schema --phase 2B > "$run/schema.json"
+  python -m biohalora.runtime_check --cache-root /outputs/hf \
+    --config /inputs/source/biohalora/configs/sft_lora_phase2b.yaml > "$run/runtime.json"
+  python -m biohalora.conventions --archive /inputs/validation/halo-base.tar.gz --output-dir "$run" \
+    --node-id "tests/cpu/conventions/test_ep_grad_scoring.py::test_routing_pinned_on_its_own_picks_changes_nothing[gpt_oss]"
+  printf '%s\n' completed > "$run/completed.txt"
+  sync
+  exit 0
+fi
 if [ "$BIOHALORA_MODE" = provision ] || [ "$BIOHALORA_MODE" = preflight ]; then
   if [ "$BIOHALORA_MODE" = provision ]; then
     test "${BIOHALORA_DOWNLOAD_APPROVAL:-pending}" = confirmed

@@ -18,6 +18,7 @@ TRAIN_FILES = (
     "biohalora/cache.py", "biohalora/infer.py", "biohalora/verify.py", "biohalora/chemistry.py",
     "biohalora/conventions.py",
 )
+DIAGNOSE_FILES = TRAIN_FILES + ("biohalora/runtime_check.py",)
 EVAL_FILES = (
     "biohalora/__init__.py", "biohalora/infer.py", "biohalora/verify.py", "biohalora/chemistry.py",
     "biohalora/evaluate.py", "biohalora/compare.py", "biohalora/experiment.py",
@@ -54,16 +55,18 @@ def prepare(output, kind, source_commit=None):
     output = Path(output)
     if output.exists():
         raise ValueError("Use a new payload directory; previous exports must remain immutable")
-    if kind not in {"train", "eval"}:
-        raise ValueError("Payload kind must be train or eval")
+    if kind not in {"train", "eval", "diagnose"}:
+        raise ValueError("Payload kind must be train, eval or diagnose")
     if source_commit is not None:
         validate_source_commit(source_commit)
+    source_files = {"train": TRAIN_FILES, "eval": EVAL_FILES, "diagnose": DIAGNOSE_FILES}[kind]
     files, overrides = {}, {}
-    for name in (TRAIN_FILES if kind == "train" else EVAL_FILES):
+    for name in source_files:
         if source_commit is not None:
             original = content = pinned(name, source_commit)
         else:
-            original = None if name in {"biohalora/cache.py", "biohalora/conventions.py"} else pinned(name)
+            original = None if name in {"biohalora/cache.py", "biohalora/conventions.py",
+                                        "biohalora/runtime_check.py"} else pinned(name)
             content = (ROOT / name).read_bytes().replace(b"\r\n", b"\n") if name.endswith(".py") else original
         files["source/" + name] = content
         if content != original:
@@ -78,12 +81,12 @@ def prepare(output, kind, source_commit=None):
     for target, source in (("payload.py", "biohalora/hf_jobs.py"), ("run.sh", "biohalora/hf_jobs_run.sh")):
         files[target] = (pinned(source, source_commit) if source_commit is not None
                          else (ROOT / source).read_bytes().replace(b"\r\n", b"\n"))
-    if kind == "train":
+    if kind in {"train", "diagnose"}:
         files["validation/halo-base.tar.gz"] = validation_archive()
     manifest = {
         "project": "BioHaloRa", "source_commit": source_commit or COMMIT, "kind": kind, "image": IMAGE,
         "source_overrides": overrides,
-        "validation_base_commit": BASE_COMMIT if kind == "train" else None,
+        "validation_base_commit": BASE_COMMIT if kind in {"train", "diagnose"} else None,
         "preparation_helpers": ("All payload files, including payload.py and run.sh, are exported from source_commit"
                                 if source_commit is not None else
                                 "source_overrides, payload.py and run.sh are local Phase 3B remediation, identified by hash, not part of source_commit"),
@@ -95,7 +98,7 @@ def prepare(output, kind, source_commit=None):
         target = output / name
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(content)
-    if kind == "train":
+    if kind in {"train", "diagnose"}:
         verify_archive(output / "validation/halo-base.tar.gz")
     return sha(files["manifest.json"])
 
@@ -110,8 +113,9 @@ def verify(directory, expected_hash, kind, source_commit=COMMIT):
     manifest = json.loads(data)
     if manifest["source_commit"] != source_commit or manifest["kind"] != kind or manifest["image"] != IMAGE:
         raise ValueError("Wrong source commit, payload kind or image pin")
-    expected = {"source/" + name for name in (TRAIN_FILES if kind == "train" else EVAL_FILES)} | {"payload.py", "run.sh"}
-    if kind == "train":
+    expected = {"source/" + name for name in {"train": TRAIN_FILES, "eval": EVAL_FILES,
+                                              "diagnose": DIAGNOSE_FILES}[kind]} | {"payload.py", "run.sh"}
+    if kind in {"train", "diagnose"}:
         if manifest.get("validation_base_commit") != BASE_COMMIT:
             raise ValueError("Wrong official validation base commit")
         expected.add("validation/halo-base.tar.gz")
@@ -122,7 +126,7 @@ def verify(directory, expected_hash, kind, source_commit=COMMIT):
         path = directory / name
         if path.is_symlink() or sha(path.read_bytes()) != digest:
             raise ValueError("Changed or symlinked payload file: " + name)
-    if kind == "train":
+    if kind in {"train", "diagnose"}:
         verify_archive(directory / "validation/halo-base.tar.gz")
     return manifest
 
@@ -131,7 +135,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("prepare", "verify"))
     parser.add_argument("--directory", type=Path, required=True)
-    parser.add_argument("--kind", choices=("train", "eval"), required=True)
+    parser.add_argument("--kind", choices=("train", "eval", "diagnose"), required=True)
     parser.add_argument("--manifest-sha256")
     parser.add_argument("--source-commit", help="Full Git commit for exact export or expected verification pin")
     args = parser.parse_args()
