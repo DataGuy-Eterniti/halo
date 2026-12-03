@@ -17,7 +17,7 @@ def _snapshot(cache_root):
     return root
 
 
-def check(cache_root, config_path):
+def check(cache_root, config_path, halo_root="/workspace"):
     """Load the pinned Qwen3 checkpoint offline and assert config, tokenizer, forward and template agree."""
     torch = importlib.import_module("torch")
     transformers = importlib.import_module("transformers")
@@ -26,7 +26,7 @@ def check(cache_root, config_path):
     AutoTokenizer = transformers.AutoTokenizer
 
     snapshot = str(_snapshot(cache_root))
-    config = validate_config(read_config(config_path), phase="2B")
+    config = validate_config(read_config(config_path), root=Path(halo_root), phase="2B")
     model_config = AutoConfig.from_pretrained(snapshot, local_files_only=True)
     if model_config.model_type != "qwen3":
         raise ValueError(f"Pinned checkpoint is not Qwen3 (model_type={model_config.model_type})")
@@ -55,9 +55,10 @@ def check(cache_root, config_path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache-root", default="/outputs/hf")
+    parser.add_argument("--halo-root", default="/workspace")
     parser.add_argument("--config", type=Path, required=True)
     args = parser.parse_args()
-    sys.stdout.write(json.dumps(check(args.cache_root, args.config), sort_keys=True) + "\n")
+    sys.stdout.write(json.dumps(check(args.cache_root, args.config, args.halo_root), sort_keys=True) + "\n")
 
 
 if __name__ == "__main__":

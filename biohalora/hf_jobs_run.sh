@@ -65,8 +65,15 @@ free -h
 ruff check --config /workspace/pyproject.toml /inputs/source/biohalora /inputs/payload.py
 if [ "$BIOHALORA_MODE" = diagnose ]; then
   python -m biohalora.cache --cache-root /outputs/hf --verify > "$run/cache-verification.json"
-  python -m biohalora.validate_config --config /inputs/source/biohalora/configs/sft_lora_phase2b.yaml \
-    --halo-schema --phase 2B > "$run/schema.json"
+  python - "$run/schema.json" <<'PY'
+import json, sys
+from pathlib import Path
+from biohalora.validate_config import read_config, validate_config, validate_halo_schema
+config = read_config('/inputs/source/biohalora/configs/sft_lora_phase2b.yaml')
+validate_config(config, root=Path('/workspace'), phase='2B')
+report = validate_halo_schema(config)
+Path(sys.argv[1]).write_text(json.dumps(report, indent=2) + '\n')
+PY
   python -m biohalora.runtime_check --cache-root /outputs/hf \
     --config /inputs/source/biohalora/configs/sft_lora_phase2b.yaml > "$run/runtime.json"
   python -m biohalora.conventions --archive /inputs/validation/halo-base.tar.gz --output-dir "$run" \
