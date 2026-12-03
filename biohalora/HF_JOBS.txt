@@ -239,3 +239,18 @@ for cache-001's first billed minute, at most $0.0445 for cache-003 (89 minutes),
 and $0.015 for preflight-001 (30 minutes): total <=$0.06 at $0.03/hour.
 After successful cache-003 and independent readback, preflight-001 is authorized
 to launch automatically. A failed billable attempt is not automatically retried.
+
+cache-003 outcome (job 6b115ebacffacbec9ab473a7): the model cache provisioned and
+verified fully. Persisted cache-provision.json: execution_state=verified,
+verified_files=13, snapshot_bytes=8060917568, tensor_bytes=8045591552, revision
+cdbee75f17c01a7cc42f958dc650907174af0554 -- all 13 pinned files intact, reusable
+without re-download. The job exited 1 only because one upstream convention test
+failed: test_ep_grad_scoring.py::test_routing_pinned_on_its_own_picks_changes_
+nothing[gpt_oss] (line 739, a single parameter grad cosine <=0.9999). The
+sibling [qwen3_moe] parametrization passed. This tests Expert-Parallel MoE
+gpt-oss router replay-gradient equivalence in untouched official Halo base code
+(e4048dd7); our ft-hf submission trains dense Qwen3-4B-Instruct-2507 with LoRA
+and never imports apply_ep_layers, expert_parallel, gpt_oss or any routing/EP
+path. The failure is therefore NOT applicable to this submission and is recorded
+as such, not as passed. Official test code and the pinned validation archive are
+not modified.
