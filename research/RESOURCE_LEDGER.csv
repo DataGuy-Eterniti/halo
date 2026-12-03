@@ -1,0 +1,5 @@
+job_id,run,flavor,created_utc,running_secs,status,est_cost_usd,verified_charge_usd,charge_basis,evidence
+6b1072df219d723235d4bcac,cache-001,cpu-upgrade,2026-12-02T19:34:55Z,8,ERROR,0.0005,,one billed-minute upper bound at $0.03/hr; no invoice read,outputs/hf_jobs/cache-001-failure/exit-code.txt
+,cache-002,cpu-upgrade,2026-12-03,0,not_launched,0.0000,,immutable payload only; no job submitted,outputs/hf_jobs/cache-002-inputs
+6b115ebacffacbec9ab473a7,cache-003,cpu-upgrade,2026-12-03T12:21:14Z,2599,ERROR,0.0217,,2599s x $0.03/hr; no invoice read,runs/cache-003/cache-provision.json + conventions.xml
+6b117b92eac0109646ac1b4a,diagnose-001,cpu-upgrade,2026-12-03T14:24:18Z,27,ERROR,0.0002,,27s x $0.03/hr; no invoice read,hf jobs logs 6b117b92eac0109646ac1b4a

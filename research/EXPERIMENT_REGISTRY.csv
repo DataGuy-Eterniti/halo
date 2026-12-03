@@ -1,0 +1,8 @@
+commit,run,configuration,seed,job_id,metric,value,status,evidence
+733149dbf4165cdaa384a1a403a9e19f4ac323b3,cache-003,biohalora/cache.py provision Qwen3-4B@cdbee75f,20261202,6b115ebacffacbec9ab473a7,model_cache_verified_files,13,provisioned_verified,cache-provision.json persisted execution_state=verified
+733149dbf4165cdaa384a1a403a9e19f4ac323b3,cache-003,convention-suite official base e4048dd7,20261202,6b115ebacffacbec9ab473a7,convention_tests_passed,762,failed_one_nonapplicable,conventions.xml 1 failed test_ep_grad_scoring gpt_oss
+733149dbf4165cdaa384a1a403a9e19f4ac323b3,diagnose-001,diagnose single node plus runtime schema,20261202,6b117b92eac0109646ac1b4a,schema_check,0,failed_before_check,logs FileNotFoundError /inputs/source/halo/configs/script_arguments.py
+d9bf95e1,,local fix diagnose schema root,NA,NA,schema_static_check,34,fixed_locally,biohalora/hf_jobs_run.sh plus runtime_check.py root=/workspace
+,PENDING,base model B Qwen3-4B-Instruct-2507 bf16,20261202-20261204,PENDING,accuracy,PENDING,not_run,none
+,PENDING,SFT adapter Qwen3-4B LoRA r64 phase2b,20261202,PENDING,accuracy,PENDING,not_run,none
+,PENDING,RL optional from SFT adapter,20261202,PENDING,accuracy,PENDING,not_run,none
