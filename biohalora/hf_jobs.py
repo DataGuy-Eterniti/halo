@@ -44,8 +44,9 @@ def pinned(path, commit=COMMIT):
 
 
 def validation_archive():
-    """Export the untouched official source tree needed by the full convention suite."""
-    return subprocess.check_output(["git", "archive", "--format=tar.gz", BASE_COMMIT], cwd=ROOT)
+    """Export the untouched official source tree, with LF text, for the full convention suite."""
+    return subprocess.check_output(
+        ["git", "-c", "core.autocrlf=false", "archive", "--format=tar.gz", BASE_COMMIT], cwd=ROOT)
 
 
 def prepare(output, kind, source_commit=None):

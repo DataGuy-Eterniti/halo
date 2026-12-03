@@ -140,8 +140,8 @@
   "source_commit_role": "Frozen Phase 3A baseline; executed source_commit is resolved from the new private commit into each payload manifest",
   "official_conventions": {
     "base_commit": "e4048dd7cbbfbc71dacf58281fa0f9063675af9f",
-    "archive_sha256": "2aa0e4b7d9635312d5c44362d8cc33a988c0917036cdc6a15972de4b3d9b7ce1",
-    "archive_bytes": 24911455,
+    "archive_sha256": "234871764071b95ac1cac7674771deaab1af3f7866cd2194358c836353e77f94",
+    "archive_bytes": 24861131,
     "test_modules": 74,
     "scope": "Full untouched official source snapshot; installed image dependencies; separate installed-image Halo schema check",
     "collection_required": "exit zero and positive count",

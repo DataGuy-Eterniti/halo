@@ -13,8 +13,9 @@ import xml.etree.ElementTree as ET
 from pathlib import Path, PurePosixPath
 
 BASE_COMMIT = "e4048dd7cbbfbc71dacf58281fa0f9063675af9f"
-ARCHIVE_BYTES = 24_911_455
-ARCHIVE_SHA256 = "2aa0e4b7d9635312d5c44362d8cc33a988c0917036cdc6a15972de4b3d9b7ce1"
+BASE_TREE = "30998a9fbc83e650d57cc439b1cf35906b46f5b1"
+ARCHIVE_BYTES = 24_861_131
+ARCHIVE_SHA256 = "234871764071b95ac1cac7674771deaab1af3f7866cd2194358c836353e77f94"
 TEST_MODULES = 74
 
 
@@ -41,6 +42,31 @@ def extract_archive(archive, destination, expected_size=ARCHIVE_BYTES, expected_
         if not (destination / name).is_file():
             raise ValueError("Validation archive lacks required test configuration or dependency")
     return len(modules)
+
+
+GIT_IDENTITY = ("-c", "user.name=BioHaloRa Validation", "-c", "user.email=biohalora@invalid")
+
+
+def initialize_checkout(root):
+    """Turn the extracted tree into a real git checkout and require the official base tree."""
+    root = Path(root)
+
+    def git(*arguments, capture=False):
+        command = ["git", "-C", str(root), *arguments]
+        result = subprocess.run(command, check=False, capture_output=True, text=True)
+        if result.returncode:
+            raise ValueError(f"git {' '.join(arguments[1:])} failed: {result.stderr.strip()[:400]}")
+        return result.stdout if capture else None
+
+    git("init", "-q", "-b", "work")
+    git("add", "-A")
+    git(*GIT_IDENTITY, "commit", "-qm", "Official Halo base snapshot for convention validation")
+    tree = git("rev-parse", "HEAD^{tree}", capture=True).strip()
+    if tree != BASE_TREE:
+        raise ValueError(f"Snapshot tree {tree} differs from the official base tree {BASE_TREE}")
+    if git("status", "--porcelain", capture=True).strip():
+        raise ValueError("Snapshot checkout is not clean")
+    return tree
 
 
 def collected_count(output):
@@ -86,15 +112,20 @@ def run(archive, output_dir):
     with tempfile.TemporaryDirectory(prefix="biohalora-validation-") as temporary:
         root = Path(temporary)
         modules = extract_archive(archive, root)
-        environment = dict(os.environ, PYTHONPATH=str(root), HF_HUB_OFFLINE="1", HF_DATASETS_OFFLINE="1",
+        tree = initialize_checkout(root)
+        # Official CI runs the suite with Hub access for small public roster/tokenizer
+        # fixtures; keep implicit tokens off so only public models can resolve.
+        environment = dict(os.environ, PYTHONPATH=str(root), HF_HUB_OFFLINE="0", HF_DATASETS_OFFLINE="0",
                            HF_HUB_DISABLE_IMPLICIT_TOKEN="1", PYTHONDONTWRITEBYTECODE="1")
         arguments = ["-c", str(root / "pyproject.toml"), "-m", "cpu", str(root / "tests/cpu/conventions")]
         collection = run_pytest([*arguments, "--collect-only", "-q"], root, environment,
                                 output_dir / records[0])
         count = collected_count(collection)
-        evidence = {"official_base_commit": BASE_COMMIT, "archive_sha256": ARCHIVE_SHA256,
+        evidence = {"official_base_commit": BASE_COMMIT, "official_base_tree": BASE_TREE,
+                    "snapshot_tree": tree, "archive_sha256": ARCHIVE_SHA256,
                     "test_modules": modules, "collected_tests": count,
-                    "scope": "Unmodified official base source suite in the Halo image's installed dependencies"}
+                    "scope": "Unmodified official base source as a git checkout, official CI "
+                             "environment (public Hub fixtures, no implicit tokens)"}
         (output_dir / records[1]).write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
         run_pytest([*arguments, "--junitxml=" + str(output_dir / records[3])], root, environment,
                    output_dir / records[2])

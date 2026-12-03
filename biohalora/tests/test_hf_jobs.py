@@ -1,12 +1,28 @@
 """BioHaloRa HF payload isolation checks; no network, model or job execution."""
 
 import json
+import os
+import tarfile
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from biohalora.conventions import BASE_TREE, initialize_checkout
 from biohalora.hf_jobs import COMMIT, EVAL_FILES, TRAIN_FILES, pinned, prepare, sha, verify
+
+
+@unittest.skipIf(os.name == 'nt', 'file modes are not representable on Windows, so the tree differs')
+class ValidationArchiveTests(unittest.TestCase):
+    def test_validation_archive_initializes_as_the_official_git_checkout(self):
+        with tempfile.TemporaryDirectory() as temp:
+            target = Path(temp) / 'train'
+            prepare(target, 'train')
+            extraction = Path(temp) / 'checkout'
+            with tarfile.open(target/'validation'/'halo-base.tar.gz') as bundle:
+                bundle.extractall(extraction, filter='data')
+            tree = initialize_checkout(extraction)
+            self.assertEqual(tree, BASE_TREE)
 
 
 class HfPayloadTests(unittest.TestCase):

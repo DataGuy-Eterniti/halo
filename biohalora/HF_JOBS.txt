@@ -51,7 +51,7 @@ edit input buckets between preflight and execution or upload the whole checkout.
 Exact preparation commands (repository root; Bash/Git Bash, Python 3.12)
 After the approved private commit/push, export its exact contents locally:
   export BIOHALORA_COMMIT=$(git rev-parse HEAD)
-  export BIOHALORA_PAYLOAD_ROOT=biohalora/outputs/hf_jobs/cache-002-inputs
+  export BIOHALORA_PAYLOAD_ROOT=biohalora/outputs/hf_jobs/cache-003-inputs
   python -m biohalora.hf_jobs prepare --kind train --source-commit "$BIOHALORA_COMMIT" --directory "$BIOHALORA_PAYLOAD_ROOT/train"
   python -m biohalora.hf_jobs prepare --kind eval --source-commit "$BIOHALORA_COMMIT" --directory "$BIOHALORA_PAYLOAD_ROOT/eval"
   python -m biohalora.storage prepare-probe
@@ -67,8 +67,8 @@ ONLY after explicit approval for private buckets/uploads:
   python -m biohalora.storage check-private
 For existing buckets, inspect instead of creating. The helper refuses wrong
 owners or public visibility. Preview transfers without uploading:
-  hf buckets sync biohalora/outputs/hf_jobs/cache-002-inputs/train hf://buckets/Eterniti/biohalora-train-inputs --dry-run
-  hf buckets sync biohalora/outputs/hf_jobs/cache-002-inputs/eval hf://buckets/Eterniti/biohalora-eval-inputs --dry-run
+  hf buckets sync biohalora/outputs/hf_jobs/cache-003-inputs/train hf://buckets/Eterniti/biohalora-train-inputs --dry-run
+  hf buckets sync biohalora/outputs/hf_jobs/cache-003-inputs/eval hf://buckets/Eterniti/biohalora-eval-inputs --dry-run
   hf buckets sync biohalora/outputs/hf_jobs/storage-probe hf://buckets/Eterniti/biohalora-runs/preflight-001 --dry-run
 After reviewing these lists and receiving upload approval, repeat those three
 sync commands without --dry-run. Then independently read the small probe via API:
@@ -90,20 +90,20 @@ Cache capacity checks are filesystem checks, not enforcement of the account quot
 
 Dry runs submit nothing; the wrapper defaults to --dry-run:
   export HF_NAMESPACE=Eterniti
-  BIOHALORA_RUN=cache-002 bash biohalora/hf_jobs_commands.sh provision --dry-run
+  BIOHALORA_RUN=cache-003 bash biohalora/hf_jobs_commands.sh provision --dry-run
   BIOHALORA_RUN=preflight-001 bash biohalora/hf_jobs_commands.sh preflight --dry-run
 Only after CPU resource, download, private-storage and budget approval:
   export BIOHALORA_RESOURCE_APPROVAL=confirmed
   export BIOHALORA_DOWNLOAD_APPROVAL=confirmed
   export BIOHALORA_ACCOUNT_STORAGE_BUDGET_VERIFIED=confirmed
-  BIOHALORA_RUN=cache-002 bash biohalora/hf_jobs_commands.sh provision --detach
+  BIOHALORA_RUN=cache-003 bash biohalora/hf_jobs_commands.sh provision --detach
 Wait for successful termination; retain the returned job ID and inspect logs.
 Read records written through the mount independently through the Bucket API:
-  python -m biohalora.storage verify-run --run cache-002 --stage provision --manifest biohalora/outputs/hf_jobs/cache-002-inputs/train/manifest.json
+  python -m biohalora.storage verify-run --run cache-003 --stage provision --manifest biohalora/outputs/hf_jobs/cache-003-inputs/train/manifest.json
 Then start the separate fresh-mount verification job:
   BIOHALORA_RUN=preflight-001 bash biohalora/hf_jobs_commands.sh preflight --detach
 After successful termination:
-  python -m biohalora.storage verify-run --run preflight-001 --stage preflight --manifest biohalora/outputs/hf_jobs/cache-002-inputs/train/manifest.json
+  python -m biohalora.storage verify-run --run preflight-001 --stage preflight --manifest biohalora/outputs/hf_jobs/cache-003-inputs/train/manifest.json
 Both use cpu-upgrade (8 vCPU, 32 GB RAM, 50 GB ephemeral disk) and the same image.
 Provision has HF timeout 5340s / process 5040s; preflight 1800s / process 1500s.
 The jobs run strict Ruff and installed-image Halo schema checks. Convention tests
@@ -130,7 +130,7 @@ reserve a warm H200 host. Cold image pull cannot be excluded or guaranteed to fi
 
 After smoke termination, verify persisted logs/status and inspect scientific
 training checks (finite loss, supervised tokens and truncation) before full SFT:
-  python -m biohalora.storage verify-run --run smoke-001 --stage smoke --manifest biohalora/outputs/hf_jobs/cache-002-inputs/train/manifest.json
+  python -m biohalora.storage verify-run --run smoke-001 --stage smoke --manifest biohalora/outputs/hf_jobs/cache-003-inputs/train/manifest.json
 Later stages are prepared only and each needs approval:
   BIOHALORA_RUN=sft-001 bash biohalora/hf_jobs_commands.sh train --dry-run
   BIOHALORA_RUN=eval-001 BIOHALORA_ADAPTER=/outputs/runs/sft-001/checkpoints/checkpoint-REPLACE bash biohalora/hf_jobs_commands.sh eval --dry-run
@@ -164,7 +164,7 @@ repair approval; intact verified files can be reused in a separately approved
 attempt. No automatic cleanup, checkpoint resumption or retries are prepared.
 
 Additional cost envelope, separate from the existing $20 GPU ceiling
-At current rates, CPU preparation is at most 89 + 30 minutes plus one reserved billed minute for cache-001 at $0.03/hour =
+At current rates, CPU preparation is at most 89 + 30 minutes plus reserved billed minutes for cache-001 and cache-002 at $0.03/hour =
 $0.06 total, including CPU startup and any recovery within those two hours.
 H200 is $5/hour: smoke <=$1.25; SFT <=$5; evaluation <=$10; recovery <=$3.75,
 all within FOUR GPU hours/$20. These are budget estimates, not measured runtimes.
@@ -211,14 +211,20 @@ Corrected convention validation
 The production image omits tests/cpu/conventions. The training payload therefore
 includes validation/halo-base.tar.gz from official competition base
  e4048dd7cbbfbc71dacf58281fa0f9063675af9f.
-It is 24,911,455 bytes, SHA-256:
- 2aa0e4b7d9635312d5c44362d8cc33a988c0917036cdc6a15972de4b3d9b7ce1
+It is 24,861,131 bytes (LF text, git checkout), SHA-256:
+ 234871764071b95ac1cac7674771deaab1af3f7866cd2194358c836353e77f94
 The 74 convention modules inspect source, docs, scripts, fixtures and configs
 throughout the tree, so the complete original snapshot supplies their dependencies.
 The archive stays in ignored payload storage and the private input bucket; it is
 not committed or used as training data. Frozen BioHaloRa reviews/holdouts remain
 excluded from training inputs. The validation subprocess extracts into temporary
-storage and uses its own PYTHONPATH, leaving the image's Halo code unchanged.
+storage, commits it as a real git checkout whose tree must equal official base
+tree 30998a9fbc83e650d57cc439b1cf35906b46f5b1, and uses its own PYTHONPATH,
+leaving the image's Halo code unchanged. The archive is built with
+core.autocrlf=false, so its text is LF exactly as committed. Provision runs the
+pinned cache --execute download BEFORE the convention suite, and the suite runs
+with official CI Hub access (public fixtures, no implicit tokens), matching the
+official image's own conventions pass.
 
 Collection must exit successfully and report a positive count. Full execution
 must exit successfully and produce nonempty JUnit results with no failures/errors
@@ -228,8 +234,8 @@ conventions-tests.log, conventions.xml and conventions.json under each run.
 The subsequent schema check imports the installed image Halo, independently of
 these exact-base source tests. No convention failure is ignored to reach training.
 
-cache-002 is the sole authorized corrected provisioning attempt. Reserve $0.0005
-for cache-001's first billed minute, at most $0.0445 for cache-002 (89 minutes),
+cache-003 is the sole authorized corrected provisioning attempt. Reserve $0.0005
+for cache-001's first billed minute, at most $0.0445 for cache-003 (89 minutes),
 and $0.015 for preflight-001 (30 minutes): total <=$0.06 at $0.03/hour.
-After successful cache-002 and independent readback, preflight-001 is authorized
+After successful cache-003 and independent readback, preflight-001 is authorized
 to launch automatically. A failed billable attempt is not automatically retried.

@@ -63,6 +63,10 @@ df -h /outputs
 free -h
 ruff check --config /workspace/pyproject.toml /inputs/source/biohalora /inputs/payload.py
 if [ "$BIOHALORA_MODE" = provision ] || [ "$BIOHALORA_MODE" = preflight ]; then
+  if [ "$BIOHALORA_MODE" = provision ]; then
+    test "${BIOHALORA_DOWNLOAD_APPROVAL:-pending}" = confirmed
+    python -m biohalora.cache --cache-root /outputs/hf --execute > "$run/cache-provision.json"
+  fi
   python -m biohalora.conventions --archive /inputs/validation/halo-base.tar.gz --output-dir "$run"
 fi
 if [ "$kind" = train ]; then
@@ -79,8 +83,6 @@ validate_halo_schema(config)
 Path(os.environ['BIOHALORA_RUN_DIR'], 'training.yaml').write_text(json.dumps(config, indent=2)+'\n')
 PY
   if [ "$BIOHALORA_MODE" = provision ]; then
-    test "${BIOHALORA_DOWNLOAD_APPROVAL:-pending}" = confirmed
-    python -m biohalora.cache --cache-root /outputs/hf --execute > "$run/cache-provision.json"
     exit 0
   fi
   python -m biohalora.cache --cache-root /outputs/hf --verify > "$run/cache-verification.json"
