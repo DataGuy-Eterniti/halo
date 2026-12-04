@@ -36,7 +36,7 @@ class HfPayloadTests(unittest.TestCase):
         digest = prepare(target, 'train')
         manifest = verify(target, digest, 'train')
         self.assertEqual(manifest['source_commit'], COMMIT)
-        self.assertEqual(len(TRAIN_FILES), 9)
+        self.assertEqual(len(TRAIN_FILES), 11)
         for path in TRAIN_FILES:
             content = (target/'source'/path).read_bytes()
             if path.endswith('.py'):

@@ -66,7 +66,7 @@ def prepare(output, kind, source_commit=None):
         raise ValueError("Payload kind must be train, eval or diagnose")
     if source_commit is not None:
         validate_source_commit(source_commit)
-    source_files = {"train": PIPELINE_FILES, "eval": EVAL_FILES, "diagnose": DIAGNOSE_FILES, "pipeline": PIPELINE_FILES}[kind]
+    source_files = {"train": TRAIN_FILES, "eval": EVAL_FILES, "diagnose": DIAGNOSE_FILES, "pipeline": PIPELINE_FILES}[kind]
     files, overrides = {}, {}
     for name in source_files:
         if source_commit is not None:
@@ -121,7 +121,7 @@ def verify(directory, expected_hash, kind, source_commit=COMMIT):
     manifest = json.loads(data)
     if manifest["source_commit"] != source_commit or manifest["kind"] != kind or manifest["image"] != IMAGE:
         raise ValueError("Wrong source commit, payload kind or image pin")
-    expected = {"source/" + name for name in {"train": PIPELINE_FILES, "eval": EVAL_FILES,
+    expected = {"source/" + name for name in {"train": TRAIN_FILES, "eval": EVAL_FILES,
                                               "diagnose": DIAGNOSE_FILES, "pipeline": PIPELINE_FILES}[kind]} | {"payload.py", "run.sh"}
     if kind in {"train", "diagnose", "pipeline"}:
         if manifest.get("validation_base_commit") != BASE_COMMIT:
