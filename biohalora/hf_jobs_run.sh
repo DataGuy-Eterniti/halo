@@ -9,6 +9,7 @@ set -euo pipefail
 case "$BIOHALORA_MODE" in
   provision|preflight) kind=train; test "${BIOHALORA_RESOURCE_APPROVAL:-pending}" = confirmed ;;
   diagnose) kind=diagnose; test "${BIOHALORA_RESOURCE_APPROVAL:-pending}" = confirmed ;;
+  pipeline) kind=pipeline; test "${BIOHALORA_HUMAN_APPROVAL:-pending}" = confirmed ;;
   smoke|train|eval)
     kind=train
     if [ "$BIOHALORA_MODE" = eval ]; then kind=eval; fi
@@ -78,6 +79,17 @@ PY
     --config /inputs/source/biohalora/configs/sft_lora_phase2b.yaml > "$run/runtime.json"
   python -m biohalora.conventions --archive /inputs/validation/halo-base.tar.gz --output-dir "$run" \
     --node-id "tests/cpu/conventions/test_ep_grad_scoring.py::test_routing_pinned_on_its_own_picks_changes_nothing[gpt_oss]"
+  printf '%s\n' completed > "$run/completed.txt"
+  sync
+  exit 0
+fi
+if [ "$BIOHALORA_MODE" = pipeline ]; then
+  python -m biohalora.cache --cache-root /outputs/hf --verify > "$run/cache-verification.json"
+  test "${BIOHALORA_EXECUTION_APPROVAL:-pending}" = confirmed
+  nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
+  python -m biohalora.pipeline --run-dir "$run" \
+    --source /inputs/source --cache-root /outputs/hf \
+    --config /inputs/source/biohalora/configs/sft_lora_phase2b.yaml
   printf '%s\n' completed > "$run/completed.txt"
   sync
   exit 0

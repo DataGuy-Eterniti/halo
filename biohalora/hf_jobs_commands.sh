@@ -8,6 +8,7 @@ case "$mode" in
   provision) kind=train; flavor=cpu-upgrade; job_timeout=5340s; process_timeout=5040s ;;
   preflight) kind=train; flavor=cpu-upgrade; job_timeout=1800s; process_timeout=1500s ;;
   diagnose) kind=diagnose; flavor=cpu-upgrade; job_timeout=1800s; process_timeout=1500s ;;
+  pipeline) kind=pipeline; flavor=h200; job_timeout=7200s; process_timeout=6900s ;;
   smoke) kind=train; flavor=h200; job_timeout=900s; process_timeout=600s ;;
   train) kind=train; flavor=h200; job_timeout=3600s; process_timeout=3300s ;;
   eval) kind=eval; flavor=h200; job_timeout=7200s; process_timeout=6900s ;;
