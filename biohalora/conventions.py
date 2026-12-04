@@ -79,13 +79,18 @@ def collected_count(output):
 
 def junit_counts(path):
     """Require executed non-skipped tests and no JUnit failures or errors; retain all skip counts."""
-    root = ET.parse(path).getroot()
-    cases = list(root.iter("testcase"))
-    report = {"cases": len(cases), "failures": len(list(root.iter("failure"))),
-              "errors": len(list(root.iter("error"))), "skipped": len(list(root.iter("skipped")))}
+    report = junit_summary(path)
     if report["failures"] or report["errors"] or report["cases"] <= report["skipped"]:
         raise ValueError("Convention execution failed or executed no non-skipped test cases")
     return report
+
+
+def junit_summary(path):
+    """Non-raising JUnit tally for diagnostics: counts cases, failures, errors and skips."""
+    root = ET.parse(path).getroot()
+    cases = list(root.iter("testcase"))
+    return {"cases": len(cases), "failures": len(list(root.iter("failure"))),
+            "errors": len(list(root.iter("error"))), "skipped": len(list(root.iter("skipped")))}
 
 
 def run_pytest(arguments, root, environment, log):
@@ -161,7 +166,7 @@ def diagnose(archive, output_dir, node_id):
                   "node_id": node_id, "exit_code": result.returncode, "scope": "single official test node, "
                   "untouched snapshot, original tolerances; not a full-suite run"}
         if (output_dir / records[2]).exists():
-            broken = junit_counts(output_dir / records[2])
+            broken = junit_summary(output_dir / records[2])
             report.update(broken)
         report["status"] = "passed" if result.returncode == 0 else "failed"
         (output_dir / records[3]).write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
