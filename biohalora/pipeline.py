@@ -210,8 +210,12 @@ def _paired_uncertainty(pairs):
             "lora_wilson_95": _wilson(sum(lora), len(lora)),
             "paired_bootstrap_95": {"low": deltas[int(0.025 * len(deltas))],
                                     "high": deltas[min(len(deltas) - 1, int(0.975 * len(deltas)))]},
-            "mcnemar": {"base_only_correct": sum(1 for b, l in zip(base, lora) if b and not l),
-                        "lora_only_correct": sum(1 for b, l in zip(base, lora) if l and not b)},
+            "mcnemar": {"base_only_correct": sum(
+                            1 for base_ok, lora_ok in zip(base, lora, strict=True)
+                            if base_ok and not lora_ok),
+                        "lora_only_correct": sum(
+                            1 for base_ok, lora_ok in zip(base, lora, strict=True)
+                            if lora_ok and not base_ok)},
         })
     values = [row["delta"] for row in per_seed]
     return {"per_seed": per_seed, "seeds": len(per_seed),
