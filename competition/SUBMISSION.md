@@ -35,7 +35,8 @@ competition reproduce command has not yet been validated; `run.command` stays em
 The recipe adapts Halo's Qwen3-4B LoRA example. Scientific equation references are
 recorded with generated examples. The participant's complete reused-work
 statement is pending; `builds_on` is not yet complete.
-Codex (GPT-6) assisted development, including delegated agents. GitHub authorship
+Codex (GPT-6), Claude Sonnet 5.5, OpenCode and Nebius DeepSeek V4.1 Flash 1017
+Fast assisted development, including delegated agents. GitHub authorship
 remains human; agents are tools and are not commit co-authors.
 
 ## Limits

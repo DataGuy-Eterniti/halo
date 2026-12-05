@@ -156,7 +156,7 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
 artifacts: []       # paths with logs, traces or profiles
-agents: [{name: "Codex", model: "GPT-6"}] # Development assistance; no AI commit co-authorship.
+agents: [{name: "Codex", model: "GPT-6"}, {name: "Claude Sonnet", model: "5.5"}, {name: "OpenCode", model: "Nebius DeepSeek V4.1 Flash 1017 Fast"}] # Development assistance; no AI commit co-authorship.
 notes: "Phase 2B CPU implementation only. Prepared training recipe and evaluation workflow have not run on a GPU. Private commit and push approved by the participant."
 limitations: "Synthetic educational models and uncalibrated difficulty labels; independent arithmetic is not empirical validation. General regression probes are narrow. Halo image checks and model evaluation remain pending."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same

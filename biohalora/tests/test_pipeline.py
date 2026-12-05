@@ -102,12 +102,14 @@ class ExecutionOrderingTests(unittest.TestCase):
             with patch.object(pipeline, "build_plan", side_effect=plan), \
                     patch.object(pipeline, "_run", side_effect=fake_run), \
                     patch.object(pipeline, "persist_directory", return_value={"dry_run": True, "file_count": 1}), \
-                    patch.object(pipeline, "build_script", return_value="echo ok\n"):
+                    patch.object(pipeline, "build_script", return_value="echo ok\n"), \
+                    patch.object(pipeline, "_evaluation_problems", return_value=[]):
                 manifest = pipeline.run_pipeline(run_dir, Path(temp), str(cache),
                                                  "biohalora/configs/sft_lora_phase2b.yaml")
             self.assertEqual(manifest["pipeline_order"], list(pipeline.STAGES))
             self.assertEqual([manifest["stages"][s]["status"] for s in pipeline.STAGES], ["passed"] * 6)
             self.assertIn("--max_steps=2", " ".join(calls[0]))
+            self.assertTrue(Path(manifest["stages"]["smoke"]["adapter"]).is_dir())
 
     def test_failure_stops_subsequent_stages(self):
         with TemporaryDirectory() as temp:
@@ -128,6 +130,124 @@ class ExecutionOrderingTests(unittest.TestCase):
                 pipeline.run_pipeline(run_dir, Path(temp), str(cache),
                                       "biohalora/configs/sft_lora_phase2b.yaml")
             self.assertEqual(len(calls), 1)
+
+
+class ResumeAndIsolationTests(unittest.TestCase):
+    def test_resume_skips_completed_stages_and_uses_recorded_adapter(self):
+        with TemporaryDirectory() as temp:
+            run_dir = Path(temp) / "run"
+            cache = Path(temp) / "hf"
+            cache.mkdir()
+            adapter = run_dir / "sft" / "checkpoints" / "checkpoint-9"
+            adapter.mkdir(parents=True)
+            (adapter / "adapter_config.json").write_text("{}")
+            (adapter / "adapter_model.safetensors").write_bytes(b"weights")
+            for stage in ("smoke", "verify"):
+                (run_dir / f"{stage}.json").write_text(json.dumps(
+                    {"stage": stage, "status": "passed", "adapter": str(adapter)}))
+            (run_dir / "sft.json").write_text(json.dumps(
+                {"stage": "sft", "status": "passed", "adapter": str(adapter), "trainer_state": None}))
+            evaluation = run_dir / "evaluation"
+            evaluation.mkdir()
+            for name in pipeline.EVALUATIONS:
+                (evaluation / f"{name}-comparison.json").write_text("{}")
+            (run_dir / "evaluate.json").write_text(json.dumps({"stage": "evaluate", "status": "passed"}))
+            with patch.object(pipeline, "_evaluation_summary", return_value={}), \
+                    patch.object(pipeline, "_evaluation_problems", return_value=[]), \
+                    patch.object(pipeline, "_run") as run, \
+                    patch.object(pipeline, "persist_directory", return_value={"dry_run": True}), \
+                    patch.object(pipeline, "build_script", return_value="echo ok\n"), \
+                    patch.object(pipeline, "_gpu_sampler", side_effect=lambda path: (_ for _ in ()).throw(
+                        AssertionError("training must not rerun"))):
+                manifest = pipeline.run_pipeline(run_dir, Path(temp), str(cache), "config.yaml", resume=True)
+            run.assert_not_called()
+            self.assertTrue(manifest["stages"]["smoke"]["resumed"])
+            self.assertTrue(manifest["stages"]["sft"]["resumed"])
+            self.assertTrue((run_dir / "experiment-summary.json").is_file())
+            self.assertTrue((run_dir / "checksums.json").is_file())
+
+    def test_baseline_side_never_receives_the_adapter(self):
+        from biohalora.experiment import build_script
+        script = build_script("/outputs/adapter", "/outputs/eval")
+        lines = [line for line in script.splitlines() if "biohalora.infer" in line]
+        self.assertEqual(len(lines), 18)
+        self.assertEqual(sum("--adapter" in line for line in lines), 9)
+        self.assertTrue(all("/base-" not in line for line in lines if "--adapter" in line))
+        self.assertTrue(all("--adapter" in line for line in lines if "/lora-" in line))
+
+    def test_frozen_evaluation_files_match_their_manifests(self):
+        import hashlib
+        root = Path(__file__).resolve().parents[1]
+        frozen = json.loads((root / "data/manifest.json").read_text())
+        phase2b = json.loads((root / "data/phase2b/manifest.json").read_text())
+        self.assertEqual(hashlib.sha256((root / "data/eval.jsonl").read_bytes()).hexdigest(),
+                         frozen["sha256"]["eval.jsonl"])
+        for name in ("challenge.jsonl", "regression.jsonl"):
+            self.assertEqual(hashlib.sha256((root / "data/phase2b" / name).read_bytes()).hexdigest(),
+                             phase2b["sha256"][name])
+
+
+class ResumedEvaluationValidationTests(unittest.TestCase):
+    def test_missing_predictions_ids_and_reports_are_rejected(self):
+        import hashlib
+        with TemporaryDirectory() as temp:
+            source = Path(temp) / "source"
+            (source / "data").mkdir(parents=True)
+            (source / "data/p.jsonl").write_text('{"id":"p1","prompt":"q"}\n')
+            (source / "data/ds.jsonl").write_text('{"id":"p1"}\n')
+            evaluation = Path(temp) / "evaluation"
+            evaluation.mkdir()
+            with patch.object(pipeline, "EVALUATIONS", {"x": ("data/ds.jsonl", "data/p.jsonl")}), \
+                    patch.object(pipeline, "SEEDS", (1,)):
+                self.assertTrue(pipeline._evaluation_problems(source, evaluation))
+                for side in ("base", "lora"):
+                    prediction = evaluation / "x" / f"{side}-1.jsonl"
+                    prediction.parent.mkdir(parents=True, exist_ok=True)
+                    prediction.write_text('{"id":"p1","response":"{}"}\n')
+                    metadata = {"execution_state": "executed",
+                                "predictions_sha256": hashlib.sha256(prediction.read_bytes()).hexdigest(),
+                                "adapter": None if side == "base" else "/outputs/a",
+                                "adapter_sha256": None if side == "base" else "abc"}
+                    prediction.with_suffix(".metadata.json").write_text(json.dumps(metadata))
+                (evaluation / "x-comparison.json").write_text(json.dumps(
+                    {"pairs": [{}], "dataset_sha256": hashlib.sha256(
+                        (source / "data/ds.jsonl").read_bytes()).hexdigest()}))
+                self.assertEqual(pipeline._evaluation_problems(source, evaluation), [])
+                (evaluation / "x" / "base-1.jsonl").write_text('{"id":"wrong","response":"{}"}\n')
+                self.assertTrue(pipeline._evaluation_problems(source, evaluation))
+
+
+class ScientificExportTests(unittest.TestCase):
+    def test_numeric_error_and_invalid_assumption_metrics(self):
+        from biohalora.evaluate import evaluate
+        examples = [
+            {"id": "n", "domain": "d", "difficulty": "basic", "answer_kind": "numeric",
+             "expected": {"value": 10.0, "unit": "mM"}, "rtol": 1e-6, "atol": 1e-8},
+            {"id": "i", "domain": "d", "difficulty": "advanced", "answer_kind": "invalid",
+             "expected": {"status": "invalid", "reason": "nonpositive_parameter"},
+             "rtol": 1e-6, "atol": 1e-8},
+        ]
+        predictions = [
+            {"id": "n", "response": json.dumps({"value": 12.0, "unit": "mM"})},
+            {"id": "i", "response": json.dumps({"status": "invalid", "reason": "nonpositive_parameter"})},
+        ]
+        report = evaluate(examples, predictions)
+        self.assertEqual(report["numeric_errors"]["count"], 1)
+        self.assertAlmostEqual(report["numeric_errors"]["absolute"]["mean"], 2.0)
+        self.assertEqual(report["invalid_assumptions"]["detection_rate"], 1.0)
+        self.assertEqual(report["invalid_assumptions"]["false_accepts"], 0)
+
+    def test_uncertainty_distinguishes_inference_seeds_from_training_replicas(self):
+        pairs = []
+        for seed in (1, 2, 3):
+            pairs.append({"seed": seed, "paired_items": [
+                {"base_correct": True, "lora_correct": True},
+                {"base_correct": False, "lora_correct": True}]})
+        result = pipeline._paired_uncertainty(pairs)
+        self.assertEqual(result["seeds"], 3)
+        self.assertEqual(result["mcnemar"] if "mcnemar" in result else
+                         result["per_seed"][0]["mcnemar"]["lora_only_correct"], 1)
+        self.assertIn("not independent training replication", result["interpretation"])
 
 
 if __name__ == "__main__":

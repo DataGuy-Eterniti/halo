@@ -203,7 +203,8 @@ Sources checked 2026-12-02
   https://github.com/huggingface/hf-mount#consistency-model
   https://raw.githubusercontent.com/whitecircle/halo/competition/competition/submission.yaml
   https://whitecircle.com/halo/competition/terms.md
-Codex (GPT-6) assisted this preparation as a development tool. Human authorship,
+Codex (GPT-6), Claude Sonnet 5.5, OpenCode and Nebius DeepSeek V4.1 Flash 1017
+Fast assisted this preparation as development tools. Human authorship,
 competition acknowledgment/base_commit, review isolation and scientific limits
 are preserved. No performance result or human scientific approval is claimed.
 

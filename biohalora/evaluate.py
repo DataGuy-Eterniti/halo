@@ -6,7 +6,7 @@ import json
 import sys
 from pathlib import Path
 
-from biohalora.verify import parse_json_object, verify_answer
+from biohalora.verify import UNITS, parse_json_object, verify_answer
 
 
 def _index_rows(rows, kind):
@@ -26,6 +26,42 @@ def _metrics(rows):
     return {"count": count, "accuracy": sum(row["correct"] for row in rows) / count,
             "unit_correctness": sum(units) / len(units) if units else None,
             "invalid_answer_rate": sum(row["invalid"] for row in rows) / count}
+
+
+def numeric_error(example, response, invalid):
+    """Return converted numerical deviation when both answers are comparable numbers."""
+    if example.get("answer_kind", "numeric") != "numeric" or invalid or not isinstance(response, str):
+        return None
+    try:
+        answer = parse_json_object(response)
+    except ValueError:
+        return None
+    expected = example.get("expected") or {}
+    if (set(answer) != {"value", "unit"} or answer["unit"] not in UNITS
+            or expected.get("unit") not in UNITS):
+        return None
+    value = answer["value"]
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    dimension, scale = UNITS[answer["unit"]]
+    target_dimension, target_scale = UNITS[expected["unit"]]
+    if dimension != target_dimension:
+        return None
+    converted = value * (scale / target_scale)
+    target = expected.get("value")
+    absolute = abs(converted - target)
+    return {"absolute": absolute, "relative": absolute / abs(target) if target else None,
+            "signed": converted - target}
+
+
+def _distribution(values):
+    ordered = sorted(values)
+    if not ordered:
+        return {"count": 0}
+    index = min(len(ordered) - 1, int(round(0.9 * (len(ordered) - 1))))
+    return {"count": len(ordered), "mean": sum(ordered) / len(ordered),
+            "median": ordered[len(ordered) // 2], "p90": ordered[index],
+            "max": ordered[-1], "min": ordered[0]}
 
 
 def evaluate(examples, predictions):
@@ -54,10 +90,16 @@ def evaluate(examples, predictions):
         results.append({"id": example_id, "domain": example["domain"],
                         "difficulty": example.get("difficulty", "unclassified"),
                         "answer_kind": example.get("answer_kind", "numeric"),
-                        "response": response, **grade})
+                        "response": response,
+                        "error": numeric_error(example, response, grade["invalid"]), **grade})
     domains = sorted({row["domain"] for row in results})
     difficulties = sorted({row["difficulty"] for row in results})
     kinds = sorted({row["answer_kind"] for row in results})
+    numeric = [row["error"] for row in results if row.get("error")]
+    invalid_rows = [row for row in results if row["answer_kind"] == "invalid"]
+    reasons = {}
+    for row in invalid_rows:
+        reasons[row["reason"]] = reasons.get(row["reason"], 0) + 1
     return {"project": "BioHaloRa", "overall": _metrics(results),
             "domains": {domain: _metrics([r for r in results if r["domain"] == domain])
                         for domain in domains},
@@ -65,6 +107,17 @@ def evaluate(examples, predictions):
                              for level in difficulties},
             "answer_kinds": {kind: _metrics([r for r in results if r["answer_kind"] == kind])
                              for kind in kinds},
+            "invalid_assumptions": {
+                "count": len(invalid_rows),
+                "detected": sum(row["correct"] for row in invalid_rows),
+                "detection_rate": (sum(row["correct"] for row in invalid_rows) / len(invalid_rows)
+                                   if invalid_rows else None),
+                "false_accepts": sum(1 for row in invalid_rows if not row["correct"] and not row["invalid"]),
+                "reasons": reasons},
+            "numeric_errors": {"count": len(numeric),
+                               "absolute": _distribution([row["absolute"] for row in numeric]),
+                               "relative": _distribution([row["relative"] for row in numeric
+                                                          if row["relative"] is not None])},
             "domain_difficulties": {
                 f"{domain}/{level}": _metrics([r for r in results if r["domain"] == domain and r["difficulty"] == level])
                 for domain in domains for level in difficulties

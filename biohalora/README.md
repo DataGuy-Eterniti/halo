@@ -299,8 +299,9 @@ Before submission, verify clean-checkout execution on the required image, public
 token-free model/data access, no runtime installations, and publication of the
 required model/data, code, writeup and X post before the cutoff.
 
-Codex (GPT-6), including delegated coding agents, assisted implementation and
-tests. The participant remains the human author and scientific reviewer. AI agents
+Codex (GPT-6), Claude Sonnet 5.5, OpenCode and Nebius DeepSeek V4.1 Flash 1017
+Fast, including delegated coding agents, assisted implementation and tests.
+The participant remains the human author and scientific reviewer. AI agents
 are development tools, not commit co-authors. No commit, push, publication or GPU
 job is authorized by these instructions. Complete the participant's reused-work
 declaration before final submission; scientific references are provenance, not a

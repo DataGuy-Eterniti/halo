@@ -25,8 +25,11 @@ export HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 WANDB_MODE=disabled
 export HF_HUB_DISABLE_IMPLICIT_TOKEN=1
 python /inputs/payload.py verify --directory /inputs --kind "$kind" --manifest-sha256 "$BIOHALORA_MANIFEST_SHA256" --source-commit "$BIOHALORA_SOURCE_COMMIT"
 run=/outputs/runs/$BIOHALORA_RUN
-test ! -e "$run"
-mkdir -p "$run"
+if [ -e "$run" ]; then
+  test "${BIOHALORA_RESUME:-pending}" = confirmed
+else
+  mkdir -p "$run"
+fi
 export BIOHALORA_RUN_DIR="$run"
 cp /inputs/manifest.json "$run/input-manifest.json"
 exec 3>&1 4>&2
@@ -87,7 +90,9 @@ if [ "$BIOHALORA_MODE" = pipeline ]; then
   python -m biohalora.cache --cache-root /outputs/hf --verify > "$run/cache-verification.json"
   test "${BIOHALORA_EXECUTION_APPROVAL:-pending}" = confirmed
   nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
-  python -m biohalora.pipeline --run-dir "$run" \
+  resume_flag=
+  if [ "${BIOHALORA_RESUME:-pending}" = confirmed ]; then resume_flag=--resume; fi
+  python -m biohalora.pipeline --run-dir "$run" $resume_flag \
     --source /inputs/source --cache-root /outputs/hf \
     --config /inputs/source/biohalora/configs/sft_lora_phase2b.yaml
   printf '%s\n' completed > "$run/completed.txt"

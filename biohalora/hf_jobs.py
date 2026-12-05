@@ -74,7 +74,8 @@ def prepare(output, kind, source_commit=None):
         else:
             original = None if name in {"biohalora/cache.py", "biohalora/conventions.py",
                                         "biohalora/runtime_check.py", "biohalora/training.py",
-                                        "biohalora/telemetry.py", "biohalora/pipeline.py"} else pinned(name)
+                                        "biohalora/telemetry.py", "biohalora/pipeline.py",
+                                        "biohalora/evaluate.py"} else pinned(name)
             content = (ROOT / name).read_bytes().replace(b"\r\n", b"\n") if name.endswith(".py") else original
         files["source/" + name] = content
         if content != original:
