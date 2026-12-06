@@ -43,6 +43,7 @@ def _stage_record(stage_dir, name, status, **extra):
 
 def _run(argv, log_path):
     """Run argv, teeing combined output to log_path; raise on nonzero exit (fail-fast)."""
+    Path(log_path).parent.mkdir(parents=True, exist_ok=True)
     with Path(log_path).open("w", encoding="utf-8") as log:
         process = subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         for line in process.stdout:
@@ -277,6 +278,8 @@ def run_pipeline(run_dir, source, cache_root, config, gpus=1, eval_batch=8, resu
         raise ValueError(f"model cache root missing: {cache_root}")
     smoke_root = run_dir / "smoke" / "checkpoints"
     sft_root = run_dir / "sft" / "checkpoints"
+    smoke_root.mkdir(parents=True, exist_ok=True)
+    sft_root.mkdir(parents=True, exist_ok=True)
     records = {}
 
     prior = _record(run_dir, "smoke") if resume else None
@@ -337,6 +340,7 @@ def run_pipeline(run_dir, source, cache_root, config, gpus=1, eval_batch=8, resu
 
     # 5. Baseline and adapter evaluation: identical prompts/decoding, resumable inference.
     evaluation_root = run_dir / "evaluation"
+    evaluation_root.mkdir(parents=True, exist_ok=True)
     eval_path = run_dir / "evaluation.sh"
     prior = _record(run_dir, "evaluate") if resume else None
     if prior:

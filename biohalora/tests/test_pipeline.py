@@ -1,6 +1,7 @@
 """Focused integration tests for the GPU pipeline: payload, Linux paths, persistence, ordering."""
 
 import json
+import sys
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -27,6 +28,16 @@ class PayloadCompletenessTests(unittest.TestCase):
             self.assertTrue(digest)
             for name in ("biohalora/training.py", "biohalora/telemetry.py", "biohalora/pipeline.py"):
                 self.assertTrue((target / "source" / name).is_file(), name)
+
+
+class RunLogDirectoryTests(unittest.TestCase):
+    def test_run_creates_a_previously_nonexistent_log_parent(self):
+        with TemporaryDirectory() as temp:
+            log_path = Path(temp) / "nested" / "stage" / "console.log"
+            self.assertFalse(log_path.parent.exists())
+            pipeline._run([sys.executable, "-c", "print('subprocess-ok')"], log_path)
+            self.assertTrue(log_path.is_file())
+            self.assertIn("subprocess-ok", log_path.read_text(encoding="utf-8"))
 
 
 class LinuxPathTests(unittest.TestCase):
@@ -110,6 +121,10 @@ class ExecutionOrderingTests(unittest.TestCase):
             self.assertEqual([manifest["stages"][s]["status"] for s in pipeline.STAGES], ["passed"] * 6)
             self.assertIn("--max_steps=2", " ".join(calls[0]))
             self.assertTrue(Path(manifest["stages"]["smoke"]["adapter"]).is_dir())
+            for stage in ("smoke", "sft", "evaluation"):
+                self.assertTrue((run_dir / stage).is_dir(), stage)
+            self.assertTrue((run_dir / "experiment-summary.json").is_file())
+            self.assertTrue((run_dir / "checksums.json").is_file())
 
     def test_failure_stops_subsequent_stages(self):
         with TemporaryDirectory() as temp:
