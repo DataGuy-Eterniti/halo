@@ -248,29 +248,40 @@ def _paired_uncertainty(pairs):
 
 
 def _evaluation_summary(evaluation_root):
+    """Summarize compare.py's three-pair reports; each pair holds the full side reports."""
     summary = {}
     for name in EVALUATIONS:
         comparison = _load_json(Path(evaluation_root) / f"{name}-comparison.json")
-        if comparison is None:
+        pairs = (comparison or {}).get("pairs") or []
+        if not pairs:
             summary[name] = {"status": "missing"}
             continue
-        lora = comparison["lora"]
-        base = comparison["base"]
+
+        def mean_accuracy(side, group, pairs=pairs):
+            return {key: statistics.mean(pair[side][group][key]["accuracy"] for pair in pairs)
+                    for key in pairs[0][side][group]}
+
+        def mean_delta(group, pairs=pairs):
+            return {key: statistics.mean(pair["accuracy_deltas"][group][key] for pair in pairs)
+                    for key in pairs[0]["accuracy_deltas"][group]}
+
+        lora = pairs[0]["lora"]
+        base = pairs[0]["base"]
         summary[name] = {
             "status": "measured",
-            "base_overall": base["overall"], "lora_overall": lora["overall"],
-            "base_accuracy": base["overall"]["accuracy"],
-            "lora_accuracy": lora["overall"]["accuracy"],
-            "accuracy_delta": comparison["overall_accuracy_delta"],
-            "domain_accuracy": {key: value["accuracy"] for key, value in lora["domains"].items()},
-            "domain_delta": comparison["accuracy_deltas"]["domains"],
-            "difficulty_accuracy": {key: value["accuracy"] for key, value in lora["difficulties"].items()},
-            "difficulty_delta": comparison["accuracy_deltas"]["difficulties"],
-            "answer_kind_accuracy": {key: value["accuracy"] for key, value in lora["answer_kinds"].items()},
+            "seeds": len(pairs),
+            "base_accuracy": comparison["base_accuracy_mean"],
+            "lora_accuracy": comparison["lora_accuracy_mean"],
+            "accuracy_delta": comparison["accuracy_delta"],
+            "domain_accuracy": mean_accuracy("lora", "domains"),
+            "domain_delta": mean_delta("domains"),
+            "difficulty_accuracy": mean_accuracy("lora", "difficulties"),
+            "difficulty_delta": mean_delta("difficulties"),
+            "answer_kind_accuracy": mean_accuracy("lora", "answer_kinds"),
             "invalid_assumptions": lora.get("invalid_assumptions"),
             "numeric_errors": lora.get("numeric_errors"),
             "base_numeric_errors": base.get("numeric_errors"),
-            "uncertainty": _paired_uncertainty(comparison.get("pairs") or []),
+            "uncertainty": _paired_uncertainty(pairs),
             "regressions": comparison.get("regression_detected"),
         }
     return summary

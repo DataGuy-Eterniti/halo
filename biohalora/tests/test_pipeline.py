@@ -119,6 +119,32 @@ class ProvenanceMetadataTests(unittest.TestCase):
             self.assertEqual(record["peft_version"], "0")
 
 
+class EvaluationSummarySchemaTests(unittest.TestCase):
+    def test_summary_reads_compare_pair_schema(self):
+        def report(accuracy):
+            return {"overall": {"accuracy": accuracy},
+                    "domains": {"d": {"accuracy": accuracy}},
+                    "difficulties": {"basic": {"accuracy": accuracy}},
+                    "answer_kinds": {"numeric": {"accuracy": accuracy}},
+                    "invalid_assumptions": {"count": 0}, "numeric_errors": {"count": 0}}
+        pair = {"seed": 1, "base": report(0.2), "lora": report(0.3),
+                "accuracy_deltas": {"domains": {"d": 0.1}, "difficulties": {"basic": 0.1},
+                                    "answer_kinds": {"numeric": 0.1}, "domain_difficulties": {}},
+                "overall_accuracy_delta": 0.1, "paired_items": []}
+        comparison = {"base_accuracy_mean": 0.2, "lora_accuracy_mean": 0.3,
+                      "accuracy_delta": 0.1, "regression_detected": False, "pairs": [pair]}
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "x-comparison.json").write_text(json.dumps(comparison))
+            with patch.object(pipeline, "EVALUATIONS", {"x": ("d", "p")}):
+                summary = pipeline._evaluation_summary(root)
+        self.assertEqual(summary["x"]["status"], "measured")
+        self.assertEqual(summary["x"]["base_accuracy"], 0.2)
+        self.assertEqual(summary["x"]["lora_accuracy"], 0.3)
+        self.assertAlmostEqual(summary["x"]["domain_accuracy"]["d"], 0.3)
+        self.assertAlmostEqual(summary["x"]["domain_delta"]["d"], 0.1)
+
+
 class LinuxPathTests(unittest.TestCase):
     def test_resume_checkpoint_uses_halo_key_value_form(self):
         plan = build_plan("biohalora/configs/sft_lora_phase2b.yaml", "/outputs/runs/x/smoke",
