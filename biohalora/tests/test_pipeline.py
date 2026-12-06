@@ -1,11 +1,14 @@
 """Focused integration tests for the GPU pipeline: payload, Linux paths, persistence, ordering."""
 
 import json
+import os
 import sys
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
+
+import yaml
 
 from biohalora import pipeline
 from biohalora.hf_jobs import PIPELINE_FILES, TRAIN_FILES, prepare
@@ -38,6 +41,36 @@ class RunLogDirectoryTests(unittest.TestCase):
             pipeline._run([sys.executable, "-c", "print('subprocess-ok')"], log_path)
             self.assertTrue(log_path.is_file())
             self.assertIn("subprocess-ok", log_path.read_text(encoding="utf-8"))
+
+
+class RemoteLayoutTests(unittest.TestCase):
+    def test_effective_config_resolves_dataset_and_checkpoint_paths(self):
+        with TemporaryDirectory() as temp:
+            base = Path(temp)
+            source = base / "mounted" / "source"
+            dataset = source / "biohalora/data/phase2b/train_sft.jsonl"
+            dataset.parent.mkdir(parents=True)
+            dataset.write_text("{}\n")
+            config = base / "committed.yaml"
+            config.write_text(Path("biohalora/configs/sft_lora_phase2b.yaml").read_text())
+            workspace = base / "workspace"
+            workspace.mkdir()
+            previous = os.getcwd()
+            os.chdir(workspace)
+            try:
+                stage = base / "outputs/runs/pipeline-004/smoke"
+                checkpoints = stage / "checkpoints"
+                effective = pipeline._effective_config(config, stage, source, checkpoints)
+                rendered = yaml.safe_load(effective.read_text())
+                self.assertEqual(rendered["dataset"], [str(dataset).replace("\\", "/")])
+                self.assertEqual(Path(rendered["output_dir"]).as_posix(), checkpoints.as_posix())
+                self.assertTrue(effective.is_file())
+                self.assertEqual(effective.parent, stage)
+                committed = yaml.safe_load(config.read_text())
+                self.assertEqual(committed["dataset"], ["biohalora/data/phase2b/train_sft.jsonl"])
+                self.assertEqual(committed["output_dir"], "/tmp/biohalora/phase2b/checkpoints")
+            finally:
+                os.chdir(previous)
 
 
 class LinuxPathTests(unittest.TestCase):

@@ -18,6 +18,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import yaml
+
 from biohalora import telemetry
 from biohalora.experiment import EVALUATIONS, SEEDS, build_script
 from biohalora.infer import persist_directory, read_prompts
@@ -58,6 +60,24 @@ def _run(argv, log_path):
 def _latest_checkpoint(ckpt_root):
     checkpoints = sorted(Path(ckpt_root).glob("checkpoint-*"), key=lambda p: p.stat().st_mtime)
     return checkpoints[-1] if checkpoints else None
+
+
+def _effective_config(config, stage_dir, source, output_dir):
+    """Write a stage-local config with runtime-absolute dataset and checkpoint paths.
+
+    Mirrors hf_jobs_run.sh: the committed config keeps its relative dataset path,
+    while the executing process runs from /workspace. The mounted payload lives at
+    ``source``, so the dataset is resolved there and checkpoints go to ``output_dir``.
+    """
+    data = yaml.safe_load(Path(config).read_text(encoding="utf-8"))
+    dataset = (Path(source) / "biohalora" / "data" / "phase2b" / "train_sft.jsonl")
+    data["dataset"] = [str(dataset).replace("\\", "/")]
+    data["output_dir"] = str(output_dir)
+    stage_dir = Path(stage_dir)
+    stage_dir.mkdir(parents=True, exist_ok=True)
+    target = stage_dir / "effective-training.yaml"
+    target.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+    return target
 
 
 def _adapter_valid(adapter):
@@ -288,7 +308,9 @@ def run_pipeline(run_dir, source, cache_root, config, gpus=1, eval_batch=8, resu
         records["smoke"] = prior
         records["smoke"]["resumed"] = True
     else:
-        smoke_plan = build_plan(config, str(smoke_root), smoke=True, max_steps=2, gpus=gpus, seed=20261202)
+        smoke_config = _effective_config(config, run_dir / "smoke", source, smoke_root)
+        smoke_plan = build_plan(str(smoke_config), str(smoke_root), smoke=True, max_steps=2,
+                                gpus=gpus, seed=20261202)
         _run(smoke_plan["argv"], run_dir / "smoke" / "console.log")
         smoke_adapter = _latest_checkpoint(smoke_root)
         if smoke_adapter is None or not _adapter_valid(smoke_adapter):
@@ -306,7 +328,9 @@ def run_pipeline(run_dir, source, cache_root, config, gpus=1, eval_batch=8, resu
         adapter = Path(records["smoke"]["adapter"])
         if not adapter.is_dir() or not _adapter_valid(adapter):
             raise RuntimeError(f"smoke checkpoint lacks adapter files: {adapter}")
-        reload_plan = build_plan(config, str(smoke_root), resume_from=str(adapter), max_steps=3, gpus=gpus)
+        reload_config = _effective_config(config, run_dir / "verify", source, smoke_root)
+        reload_plan = build_plan(str(reload_config), str(smoke_root), resume_from=str(adapter),
+                                 max_steps=3, gpus=gpus)
         _run(reload_plan["argv"], run_dir / "smoke" / "reload.log")
         records["verify"] = _stage_record(run_dir, "verify", "passed", adapter=str(adapter),
                                           reload_argv=reload_plan["argv"])
@@ -321,7 +345,8 @@ def run_pipeline(run_dir, source, cache_root, config, gpus=1, eval_batch=8, resu
     else:
         existing = _latest_checkpoint(sft_root)
         resume_from = str(existing) if existing is not None and _adapter_valid(existing) else None
-        sft_plan = build_plan(config, str(sft_root), smoke=False, gpus=gpus, seed=20261202,
+        sft_config = _effective_config(config, run_dir / "sft", source, sft_root)
+        sft_plan = build_plan(str(sft_config), str(sft_root), smoke=False, gpus=gpus, seed=20261202,
                               resume_from=resume_from)
         with _gpu_sampler(run_dir / "gpu.csv"):
             _run(sft_plan["argv"], run_dir / "sft" / "console.log")
