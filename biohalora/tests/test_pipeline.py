@@ -1,7 +1,9 @@
 """Focused integration tests for the GPU pipeline: payload, Linux paths, persistence, ordering."""
 
+import importlib.util
 import json
 import os
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -71,6 +73,26 @@ class RemoteLayoutTests(unittest.TestCase):
                 self.assertEqual(committed["output_dir"], "/tmp/biohalora/phase2b/checkpoints")
             finally:
                 os.chdir(previous)
+
+
+class HaloSingleProcessContractTests(unittest.TestCase):
+    @unittest.skipUnless(importlib.util.find_spec("torch"), "Halo import requires the training image")
+    def test_one_dataset_worker_disables_halo_map_multiprocessing(self):
+        env = dict(os.environ, HALO_DATASET_NUM_PROC="1")
+        code = (
+            "from halo.data.pipeline.coordinated_map import DATASET_NUM_PROC, _maps_in_workers;"
+            "assert DATASET_NUM_PROC == 1;"
+            "assert _maps_in_workers(DATASET_NUM_PROC) is False"
+        )
+        subprocess.run([sys.executable, "-c", code], env=env, check=True,
+                       cwd=Path(__file__).resolve().parents[2])
+
+    def test_job_launcher_and_runner_pin_single_process_preprocessing(self):
+        root = Path(__file__).resolve().parents[1]
+        runner = (root / "hf_jobs_run.sh").read_text(encoding="utf-8")
+        launcher = (root / "hf_jobs_commands.sh").read_text(encoding="utf-8")
+        self.assertIn("export HALO_DATASET_NUM_PROC=1", runner)
+        self.assertIn("-e HALO_DATASET_NUM_PROC=1", launcher)
 
 
 class LinuxPathTests(unittest.TestCase):

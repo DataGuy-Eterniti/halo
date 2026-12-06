@@ -23,6 +23,10 @@ export PYTHONPATH=/inputs/source:/workspace
 export HF_HOME=/outputs/hf
 export HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 WANDB_MODE=disabled
 export HF_HUB_DISABLE_IMPLICIT_TOKEN=1
+# Halo's dataset maps otherwise fan out to ~3/4 of the CPUs. One worker keeps
+# preprocessing in-process, which avoids the unexplained subprocess death seen
+# in pipeline-004 and gives a real traceback if preprocessing itself fails.
+export HALO_DATASET_NUM_PROC=1
 python /inputs/payload.py verify --directory /inputs --kind "$kind" --manifest-sha256 "$BIOHALORA_MANIFEST_SHA256" --source-commit "$BIOHALORA_SOURCE_COMMIT"
 run=/outputs/runs/$BIOHALORA_RUN
 if [ -e "$run" ]; then
