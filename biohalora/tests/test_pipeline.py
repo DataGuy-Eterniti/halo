@@ -96,6 +96,13 @@ class HaloSingleProcessContractTests(unittest.TestCase):
 
 
 class LinuxPathTests(unittest.TestCase):
+    def test_resume_checkpoint_uses_halo_key_value_form(self):
+        plan = build_plan("biohalora/configs/sft_lora_phase2b.yaml", "/outputs/runs/x/smoke",
+                          resume_from="/outputs/runs/x/smoke/checkpoints/checkpoint-2", max_steps=3)
+        self.assertIn("--resume_from_checkpoint=/outputs/runs/x/smoke/checkpoints/checkpoint-2",
+                      plan["argv"])
+        self.assertFalse(any(arg == "--resume_from_checkpoint" for arg in plan["argv"]))
+
     def test_build_plan_requires_absolute_posix_output(self):
         plan = build_plan("biohalora/configs/sft_lora_phase2b.yaml", "/outputs/runs/x/smoke", smoke=True)
         self.assertTrue(plan["output_dir"].startswith("/outputs/"))

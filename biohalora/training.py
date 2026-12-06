@@ -57,7 +57,7 @@ def build_plan(config, output_dir, smoke=False, resume_from=None, max_steps=None
         resume = PurePosixPath(resume_from)
         if not resume.is_absolute() or ".." in resume.parts:
             raise ValueError("resume_from must be an absolute checkpoint path")
-        argv += ["--resume_from_checkpoint", str(resume)]
+        argv += [f"--resume_from_checkpoint={resume}"]
     return {"project": "BioHaloRa", "stage": "smoke" if smoke else "sft",
             "framework": f"Halo {HALO_VERSION}", "config": str(config),
             "output_dir": str(output_dir), "smoke": smoke, "gpus": gpus, "seed": seed,
