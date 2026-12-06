@@ -180,23 +180,31 @@ def execute(plan):
             results.append({"id": row["id"], "response": answer})
     output = Path(plan["output"])
     output.parent.mkdir(parents=True, exist_ok=True)
-    metadata = {
-        **plan, "execution_state": "executed",
-        "adapter_sha256": _directory_digest(plan["adapter"]) if plan["adapter"] else None,
-        "checkpoint_sha256": _directory_digest(plan["model"]) if Path(plan["model"]).is_dir() else None,
-        "torch_version": torch.__version__, "transformers_version": transformers.__version__,
-        "peft_version": importlib.metadata.version("peft"),
-        "halo_version": halo_version, "dtype": "bfloat16",
-        "gpu": torch.cuda.get_device_name(0), "attention": "sdpa",
-    }
     payload = "".join(json.dumps(row, sort_keys=True) + "\n" for row in results)
-    metadata["predictions_sha256"] = hashlib.sha256(payload.encode()).hexdigest()
+    metadata = _provenance_metadata(
+        plan, torch_version=torch.__version__, transformers_version=transformers.__version__,
+        halo_version=halo_version, gpu=torch.cuda.get_device_name(0), batched=False,
+        predictions_sha256=hashlib.sha256(payload.encode()).hexdigest())
     with output.open("x", encoding="utf-8", newline="\n") as stream:
         stream.write(payload)
     with output.with_suffix(".metadata.json").open("x", encoding="utf-8", newline="\n") as stream:
         json.dump(metadata, stream, indent=2, sort_keys=True, allow_nan=False)
         stream.write("\n")
     return metadata
+
+
+def _provenance_metadata(plan, *, torch_version, transformers_version, halo_version, gpu,
+                         batched, predictions_sha256=None):
+    """One provenance shape for batched and resumable inference; compare reads every field."""
+    return {
+        **plan, "execution_state": "executed",
+        "adapter_sha256": _directory_digest(plan["adapter"]) if plan["adapter"] else None,
+        "checkpoint_sha256": _directory_digest(plan["model"]) if Path(plan["model"]).is_dir() else None,
+        "torch_version": torch_version, "transformers_version": transformers_version,
+        "peft_version": importlib.metadata.version("peft"),
+        "halo_version": halo_version, "dtype": "bfloat16", "gpu": gpu, "attention": "sdpa",
+        "batched": batched, "predictions_sha256": predictions_sha256,
+    }
 
 
 def _completed_ids(path):
@@ -280,14 +288,10 @@ def execute_resumable(plan, batch_size=8):
                 written += 1
         progress.write_text(json.dumps({"completed": len(done) + written, "total": len(rows),
                                          "last_batch_start": start}, sort_keys=True) + "\n", encoding="utf-8")
-    metadata = {
-        **plan, "execution_state": "executed",
-        "adapter_sha256": _directory_digest(plan["adapter"]) if plan["adapter"] else None,
-        "checkpoint_sha256": _directory_digest(plan["model"]) if Path(plan["model"]).is_dir() else None,
-        "torch_version": torch.__version__, "transformers_version": transformers.__version__,
-        "halo_version": halo_version, "dtype": "bfloat16", "gpu": torch.cuda.get_device_name(0),
-        "batched": True, "predictions_sha256": hashlib.sha256(output.read_bytes()).hexdigest(),
-    }
+    metadata = _provenance_metadata(
+        plan, torch_version=torch.__version__, transformers_version=transformers.__version__,
+        halo_version=halo_version, gpu=torch.cuda.get_device_name(0), batched=True,
+        predictions_sha256=hashlib.sha256(output.read_bytes()).hexdigest())
     output.with_suffix(".metadata.json").write_text(
         json.dumps(metadata, indent=2, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8")
     return {"completed": len(done) + written, "resumed": len(done), "written": written, "total": len(rows)}

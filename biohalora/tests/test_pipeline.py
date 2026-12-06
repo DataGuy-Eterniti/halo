@@ -95,6 +95,30 @@ class HaloSingleProcessContractTests(unittest.TestCase):
         self.assertIn("-e HALO_DATASET_NUM_PROC=1", launcher)
 
 
+class ProvenanceMetadataTests(unittest.TestCase):
+    def test_batched_and_resumable_metadata_carry_every_pair_field(self):
+        from biohalora import compare, infer
+        with TemporaryDirectory() as temp:
+            model = Path(temp) / "model"
+            model.mkdir()
+            plan = {field: "x" for field in compare.PAIR_FIELDS}
+            plan.update({"adapter": None, "model": str(model), "seed": 1, "dataset_sha256": "d"})
+            with patch.object(infer.importlib.metadata, "version", return_value="0"):
+                records = [
+                    infer._provenance_metadata(plan, torch_version="t", transformers_version="tr",
+                                               halo_version="1.3.0", gpu="H200", batched=False,
+                                               predictions_sha256="p"),
+                    infer._provenance_metadata(plan, torch_version="t", transformers_version="tr",
+                                               halo_version="1.3.0", gpu="H200", batched=True,
+                                               predictions_sha256="p"),
+                ]
+        for record in records:
+            for field in compare.PAIR_FIELDS:
+                self.assertIn(field, record)
+            self.assertEqual(record["attention"], "sdpa")
+            self.assertEqual(record["peft_version"], "0")
+
+
 class LinuxPathTests(unittest.TestCase):
     def test_resume_checkpoint_uses_halo_key_value_form(self):
         plan = build_plan("biohalora/configs/sft_lora_phase2b.yaml", "/outputs/runs/x/smoke",
