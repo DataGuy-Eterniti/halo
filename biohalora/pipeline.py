@@ -16,7 +16,7 @@ import shlex
 import statistics
 import subprocess
 import sys
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 import yaml
 
@@ -70,8 +70,11 @@ def _effective_config(config, stage_dir, source, output_dir):
     ``source``, so the dataset is resolved there and checkpoints go to ``output_dir``.
     """
     data = yaml.safe_load(Path(config).read_text(encoding="utf-8"))
-    dataset = (Path(source) / "biohalora" / "data" / "phase2b" / "train_sft.jsonl")
-    data["dataset"] = [str(dataset).replace("\\", "/")]
+    datasets = data.get("dataset") or []
+    if isinstance(datasets, str):
+        datasets = [datasets]
+    data["dataset"] = [str(path) if PurePosixPath(path).is_absolute()
+                       else str(Path(source) / path).replace("\\", "/") for path in datasets]
     data["output_dir"] = str(output_dir)
     stage_dir = Path(stage_dir)
     stage_dir.mkdir(parents=True, exist_ok=True)

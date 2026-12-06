@@ -20,6 +20,7 @@ TRAIN_FILES = (
 )
 PIPELINE_FILES = TRAIN_FILES + (
     "biohalora/pipeline.py",
+    "biohalora/configs/sft_lora_v2.yaml", "biohalora/data/phase2b/train_sft_v2.jsonl",
     "biohalora/evaluate.py", "biohalora/compare.py", "biohalora/experiment.py",
     "biohalora/data/eval.jsonl", "biohalora/data/eval_prompts.jsonl",
     "biohalora/data/phase2b/challenge.jsonl", "biohalora/data/phase2b/challenge_prompts.jsonl",
@@ -72,11 +73,13 @@ def prepare(output, kind, source_commit=None):
         if source_commit is not None:
             original = content = pinned(name, source_commit)
         else:
-            original = None if name in {"biohalora/cache.py", "biohalora/conventions.py",
-                                        "biohalora/runtime_check.py", "biohalora/training.py",
-                                        "biohalora/telemetry.py", "biohalora/pipeline.py",
-                                        "biohalora/evaluate.py"} else pinned(name)
-            content = (ROOT / name).read_bytes().replace(b"\r\n", b"\n") if name.endswith(".py") else original
+            local_overlay = {"biohalora/cache.py", "biohalora/conventions.py",
+                             "biohalora/runtime_check.py", "biohalora/training.py",
+                             "biohalora/telemetry.py", "biohalora/pipeline.py",
+                             "biohalora/evaluate.py", "biohalora/configs/sft_lora_v2.yaml",
+                             "biohalora/data/phase2b/train_sft_v2.jsonl"}
+            original = None if name in local_overlay else pinned(name)
+            content = (ROOT / name).read_bytes().replace(b"\r\n", b"\n") if name in local_overlay else original
         files["source/" + name] = content
         if content != original:
             overrides[name] = {"base_sha256": sha(original) if original is not None else None,

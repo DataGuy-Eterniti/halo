@@ -46,6 +46,7 @@ command=(hf jobs run "$submission" --namespace "$HF_NAMESPACE" --name "biohalora
   -e "BIOHALORA_DOWNLOAD_APPROVAL=${BIOHALORA_DOWNLOAD_APPROVAL:-pending}"
   -e "BIOHALORA_RESUME=${BIOHALORA_RESUME:-pending}"
   -e "BIOHALORA_PREFLIGHT=${BIOHALORA_PREFLIGHT:-preflight-001}"
+  -e "BIOHALORA_CONFIG=${BIOHALORA_CONFIG:-/inputs/source/biohalora/configs/sft_lora_phase2b.yaml}"
   -e HALO_DATASET_NUM_PROC=1
   -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)
 if [ "$mode" = eval ]; then

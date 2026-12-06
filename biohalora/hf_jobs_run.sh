@@ -98,7 +98,7 @@ if [ "$BIOHALORA_MODE" = pipeline ]; then
   if [ "${BIOHALORA_RESUME:-pending}" = confirmed ]; then resume_flag=--resume; fi
   python -m biohalora.pipeline --run-dir "$run" $resume_flag \
     --source /inputs/source --cache-root /outputs/hf \
-    --config /inputs/source/biohalora/configs/sft_lora_phase2b.yaml
+    --config "${BIOHALORA_CONFIG:-/inputs/source/biohalora/configs/sft_lora_phase2b.yaml}"
   printf '%s\n' completed > "$run/completed.txt"
   sync
   exit 0

@@ -1,0 +1,14 @@
+{
+  "source_rows": 2000,
+  "accepted_rows": 2000,
+  "rejected_rows": 0,
+  "sha256": "e20cc74326ba5a50cbff0084fc10bf8b3eb649645c515139d945dc457141f2c8",
+  "domains": {
+    "acid_base": 400,
+    "enzyme_kinetics": 400,
+    "metabolic_stoichiometry": 400,
+    "molecular_formula": 400,
+    "thermodynamics": 400
+  },
+  "verification": "independent reference solver; exact unit and rtol/atol agreement"
+}

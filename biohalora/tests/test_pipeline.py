@@ -23,6 +23,8 @@ class PayloadCompletenessTests(unittest.TestCase):
         self.assertIn("biohalora/telemetry.py", TRAIN_FILES)
         self.assertIn("biohalora/pipeline.py", PIPELINE_FILES)
         self.assertIn("biohalora/evaluate.py", PIPELINE_FILES)
+        self.assertIn("biohalora/configs/sft_lora_v2.yaml", PIPELINE_FILES)
+        self.assertIn("biohalora/data/phase2b/train_sft_v2.jsonl", PIPELINE_FILES)
         self.assertTrue(set(TRAIN_FILES).issubset(set(PIPELINE_FILES)))
 
     def test_prepared_pipeline_payload_holds_pipeline_modules(self):
