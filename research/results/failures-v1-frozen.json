@@ -1,0 +1,27 @@
+{
+  "total": 100,
+  "categories": {
+    "numeric_error": 92,
+    "correct": 8
+  },
+  "domains": {
+    "enzyme_kinetics": {
+      "numeric_error": 20
+    },
+    "thermodynamics": {
+      "numeric_error": 20
+    },
+    "molecular_formula": {
+      "numeric_error": 19,
+      "correct": 1
+    },
+    "acid_base": {
+      "numeric_error": 20
+    },
+    "metabolic_stoichiometry": {
+      "correct": 7,
+      "numeric_error": 13
+    }
+  },
+  "verified_accuracy_preserved": true
+}

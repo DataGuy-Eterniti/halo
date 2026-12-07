@@ -1,15 +1,21 @@
 # BioHaloRa: post-training small language models for verifiable biochemical reasoning
 
-> Draft outline. **Results are pending.** No model has been trained or evaluated.
+> Draft. **Results are measured but exploratory.** Base, V1 and V2 were evaluated
+> on the frozen sets; those sets had already been observed, so confirmatory
+> claims await the preregistered item-held-out evaluation.
 > Author list, affiliations, license, Zenodo DOI and any arXiv/ChemRxiv
 > identifier are to be supplied by the submission owner; none is invented here.
 
-## Abstract (placeholder)
+## Abstract
 
-One paragraph stating the problem (verifiable biochemical reasoning in small
-models), the approach (validated synthetic supervision + deterministic verifier +
-LoRA post-training, optional RL), and that base vs SFT (vs RL) accuracies on an
-independent holdout are **pending**. No numbers.
+We study whether verifier-checked LoRA post-training improves small-model
+biochemical reasoning. On a frozen synthetic benchmark, Qwen3-4B-Instruct-2507
+scored 8.00% (frozen scientific), 8.17% (scientific challenge) and 2.00%
+(general reasoning). BioHaloRa-V1 scored 7.67%, 11.33% and 12.67%; V2, trained
+with independently reference-verified targets for two epochs, scored 8.00%,
+10.33% and 22.67%. V2 did not improve the frozen scientific holdout, improved
+the challenge set modestly, and improved general reasoning substantially.
+Numerical reasoning and invalid-assumption detection remain the main failures.
 
 ## 1. Introduction
 

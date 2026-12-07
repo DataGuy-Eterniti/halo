@@ -3,11 +3,16 @@
 State these limitations wherever results are reported. None is a claim of
 external validity.
 
-## Measured results are pending
+## Measured results are exploratory
 
-No model has been trained or evaluated. Every performance figure (base, SFT, RL)
-is pending. This document and its siblings describe a protocol and
-infrastructure, not findings.
+Base, BioHaloRa-V1 (1 epoch, 125 steps) and BioHaloRa-V2 (2 epochs, 250 steps)
+were evaluated on the frozen sets: frozen scientific (base 8.00%, V1 7.67%,
+V2 8.00%), scientific challenge (8.17%, 11.33%, 10.33%) and general reasoning
+(2.00%, 12.67%, 22.67%). These sets had already been observed, so they support
+exploratory comparisons only. No confirmatory claim is made until a separately
+frozen, independently validated item-held-out set is evaluated. The dominant
+failure mode is numerical error, not answer formatting; invalid-assumption
+detection remains weak (V2: 19/50 challenge items).
 
 ## Synthetic data
 

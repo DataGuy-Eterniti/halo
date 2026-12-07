@@ -29,12 +29,17 @@ added once measurements exist. No new figure is produced here.
 Output hashes are pinned in `biohalora/figures/manifest.json`; do not alter the
 PNGs/SVGs or the manifest.
 
-## Result figures (specified, not yet produced)
+## Result figures (produced from measured runs)
 
-Produced only after an approved `biohalora/experiment.py` run with complete
-comparison bundles:
+    python research/make_phase5_figures.py
 
-    python -m biohalora.visualize --experiment-root <run> --output <new dir>
+Reads `research/results/pipeline-006-summary.json`,
+`research/results/pipeline-007-summary.json`, both telemetry files and
+`research/results/failure-summary.json`; writes 300 dpi PNG and SVG plus
+`research/figures/phase5_manifest.json`. Figures: base/V1/V2 comparison, V2
+domain heatmap, learning curves, failure-mode breakdown, numeric-error
+distribution and GPU efficiency. These are exploratory because the evaluation
+sets had already been observed.
 
 | Figure | Encoding | Seed handling | Notes |
 |---|---|---|---|

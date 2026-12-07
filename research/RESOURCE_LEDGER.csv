@@ -3,3 +3,6 @@ job_id,run,flavor,created_utc,running_secs,status,est_cost_usd,verified_charge_u
 6b1090ff219d723235d50236,cache-002,cpu-upgrade,2026-12-02T21:43:27Z,817,ERROR,0.0068,unknown,817s x 0.03/hr; no invoice read,outputs/hf_jobs/cache-002-inputs (job 6b1090ff219d723235d50236)
 6b115ebacffacbec9ab473a7,cache-003,cpu-upgrade,2026-12-03T12:21:14Z,2599,ERROR,0.0217,unknown,2599s x 0.03/hr; no invoice read,runs/cache-003/cache-provision.json + conventions.xml
 6b117b92eac0109646ac1b4a,diagnose-001,cpu-upgrade,2026-12-03T14:24:18Z,27,ERROR,0.0002,unknown,27s x 0.03/hr; no invoice read,hf jobs logs 6b117b92eac0109646ac1b4a
+6b15b76cdccc34da945ab966,pipeline-006,h200,2026-12-06T19:27:00Z,2324,ERROR,3.23,unknown,2324s x 5/hr; invoice not read,runs/pipeline-006/experiment-summary.json
+6b15ccf65f905d980062a040,pipeline-006-resume-export,h200,2026-12-06T21:02:00Z,87,COMPLETED,0.12,unknown,87s x 5/hr; invoice not read,runs/pipeline-006/experiment-summary.json
+6b15e6815f905d98006318e4,pipeline-007,h200,2026-12-06T22:49:44Z,5397,COMPLETED,7.50,unknown,5397s x 5/hr; invoice not read,runs/pipeline-007/experiment-summary.json

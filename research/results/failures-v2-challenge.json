@@ -1,0 +1,33 @@
+{
+  "total": 200,
+  "categories": {
+    "numeric_error": 148,
+    "invalid_assumption_missed": 30,
+    "correct": 21,
+    "false_invalid": 1
+  },
+  "domains": {
+    "enzyme_kinetics": {
+      "numeric_error": 30,
+      "invalid_assumption_missed": 10
+    },
+    "thermodynamics": {
+      "numeric_error": 30,
+      "correct": 9,
+      "false_invalid": 1
+    },
+    "molecular_formula": {
+      "numeric_error": 30,
+      "invalid_assumption_missed": 10
+    },
+    "acid_base": {
+      "numeric_error": 30,
+      "invalid_assumption_missed": 10
+    },
+    "metabolic_stoichiometry": {
+      "correct": 12,
+      "numeric_error": 28
+    }
+  },
+  "verified_accuracy_preserved": true
+}

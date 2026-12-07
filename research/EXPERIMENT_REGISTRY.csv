@@ -5,3 +5,9 @@ commit,run,configuration,seed,job_id,outcome_class,metric,value,status,evidence
 733149dbf4165cdaa384a1a403a9e19f4ac323b3,diagnose-001,diagnose single-node plus schema,not_applicable,6b117b92eac0109646ac1b4a,execution_failure,schema_check,0_failed_before_check,execution_failed,logs FileNotFoundError /inputs/source/halo/configs/script_arguments.py
 ,,,,,scientific_result,accuracy_pending,,not_run,no model trained or evaluated
 ,,,,,scientific_result,general_reasoning_retention_pending,,not_run,no model trained or evaluated
+4d40d34968ca13a25e7773d7ec81e3494b5b69e3,pipeline-006,BioHaloRa-V1 LoRA 1 epoch lr=1e-4,20261202,6b15ccf65f905d980062a040,scientific_result,frozen_accuracy,0.0766666667,measured,runs/pipeline-006/experiment-summary.json
+4d40d34968ca13a25e7773d7ec81e3494b5b69e3,pipeline-006,BioHaloRa-V1 LoRA 1 epoch lr=1e-4,20261202,6b15ccf65f905d980062a040,scientific_result,challenge_accuracy,0.1133333333,measured,runs/pipeline-006/experiment-summary.json
+4d40d34968ca13a25e7773d7ec81e3494b5b69e3,pipeline-006,BioHaloRa-V1 LoRA 1 epoch lr=1e-4,20261202,6b15ccf65f905d980062a040,scientific_result,general_reasoning_accuracy,0.1266666667,measured,runs/pipeline-006/experiment-summary.json
+1cb243460e7a67944741f1864d6a479600f1df97,pipeline-007,BioHaloRa-V2 verified targets 2 epochs lr=5e-5,20261202,6b15e6815f905d98006318e4,scientific_result,frozen_accuracy,0.0800000000,measured,runs/pipeline-007/experiment-summary.json
+1cb243460e7a67944741f1864d6a479600f1df97,pipeline-007,BioHaloRa-V2 verified targets 2 epochs lr=5e-5,20261202,6b15e6815f905d98006318e4,scientific_result,challenge_accuracy,0.1033333333,measured,runs/pipeline-007/experiment-summary.json
+1cb243460e7a67944741f1864d6a479600f1df97,pipeline-007,BioHaloRa-V2 verified targets 2 epochs lr=5e-5,20261202,6b15e6815f905d98006318e4,scientific_result,general_reasoning_accuracy,0.2266666667,measured,runs/pipeline-007/experiment-summary.json

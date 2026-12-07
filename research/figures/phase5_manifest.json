@@ -1,0 +1,19 @@
+{
+  "project": "BioHaloRa",
+  "generated_from": {
+    "failure-summary.json": "f355623c1e850d108ba84e03b6cfabc66e416d9cbc570c2a3e9ea2d4c4dfecf7",
+    "failures-base-challenge.json": "6fe49f01601974ae47321e0bbc01ac499dc0f2b7911cbc1ce3d5b848ebdc5912",
+    "failures-base-frozen.json": "6c24a842e114370219668602a964b26157d0cde177b01f7cbede50313cba2ee6",
+    "failures-base-regression.json": "9e2b46aa513522dbd04eaec04c6ed61def69610dd61e290d5dfb30a37d923549",
+    "failures-v1-challenge.json": "f2e7b7235b21f1cb3a8bafd6371c31c5022666336c91bf2a2ffdaa810f777521",
+    "failures-v1-frozen.json": "3bafd0cda328993afcc4311ee08f58074a545fb8f549b57f0c2fde6dc8f88ba6",
+    "failures-v1-regression.json": "96630859ac32b18943079e36d1fd06f5fee82cd2e53107d994b406d2565628cf",
+    "failures-v2-challenge.json": "d94ddba28709357b032c76a6f43eb3281acbeabc3341da43d556e8616ff905d9",
+    "failures-v2-frozen.json": "a6e2f94358437d1717ec6c8519368ee9d25771627b9cbc5bc3d9b484421cc018",
+    "failures-v2-regression.json": "aa531ef47e7838a48cdb650bf69d787e69ce89a00685cefa64255f3c6f66ce9e",
+    "pipeline-006-summary.json": "74f7cfba0760a2e9f9bde444c5e4e7e449979434d489535795c6b37b10edef2f",
+    "pipeline-006-telemetry.json": "ff8480016ccca99a16138e79b55dc9727e5732a1a2afa54371983967dc716990",
+    "pipeline-007-summary.json": "316931f3b481f9bbbe3e87c41be31e7bd2dd47abad7c9eff45c5532eed3117c7",
+    "pipeline-007-telemetry.json": "f9d04b37b2b6e4d461b8890d399e559702131dbbaa45a3c60d61774629e1a39a"
+  }
+}

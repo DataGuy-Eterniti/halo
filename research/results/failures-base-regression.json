@@ -1,0 +1,31 @@
+{
+  "total": 100,
+  "categories": {
+    "truncated": 27,
+    "format_error": 4,
+    "numeric_error": 66,
+    "correct": 3
+  },
+  "domains": {
+    "general_integer_remainders": {
+      "truncated": 13,
+      "format_error": 2,
+      "numeric_error": 8,
+      "correct": 2
+    },
+    "general_unit_price": {
+      "numeric_error": 24,
+      "correct": 1
+    },
+    "general_set_deduction": {
+      "truncated": 14,
+      "numeric_error": 10,
+      "format_error": 1
+    },
+    "general_explicit_recurrence": {
+      "numeric_error": 24,
+      "format_error": 1
+    }
+  },
+  "verified_accuracy_preserved": true
+}

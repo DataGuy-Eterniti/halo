@@ -1,0 +1,25 @@
+{
+  "total": 100,
+  "categories": {
+    "numeric_error": 78,
+    "correct": 22
+  },
+  "domains": {
+    "general_integer_remainders": {
+      "numeric_error": 22,
+      "correct": 3
+    },
+    "general_unit_price": {
+      "numeric_error": 24,
+      "correct": 1
+    },
+    "general_set_deduction": {
+      "correct": 18,
+      "numeric_error": 7
+    },
+    "general_explicit_recurrence": {
+      "numeric_error": 25
+    }
+  },
+  "verified_accuracy_preserved": true
+}

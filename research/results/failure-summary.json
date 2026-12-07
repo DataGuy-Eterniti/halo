@@ -1,0 +1,270 @@
+{
+  "base-frozen": {
+    "total": 100,
+    "categories": {
+      "numeric_error": 90,
+      "correct": 9,
+      "unit_error": 1
+    },
+    "domains": {
+      "enzyme_kinetics": {
+        "numeric_error": 20
+      },
+      "thermodynamics": {
+        "numeric_error": 18,
+        "correct": 2
+      },
+      "molecular_formula": {
+        "numeric_error": 17,
+        "unit_error": 1,
+        "correct": 2
+      },
+      "acid_base": {
+        "numeric_error": 20
+      },
+      "metabolic_stoichiometry": {
+        "correct": 5,
+        "numeric_error": 15
+      }
+    },
+    "verified_accuracy_preserved": true
+  },
+  "v1-frozen": {
+    "total": 100,
+    "categories": {
+      "numeric_error": 92,
+      "correct": 8
+    },
+    "domains": {
+      "enzyme_kinetics": {
+        "numeric_error": 20
+      },
+      "thermodynamics": {
+        "numeric_error": 20
+      },
+      "molecular_formula": {
+        "numeric_error": 19,
+        "correct": 1
+      },
+      "acid_base": {
+        "numeric_error": 20
+      },
+      "metabolic_stoichiometry": {
+        "correct": 7,
+        "numeric_error": 13
+      }
+    },
+    "verified_accuracy_preserved": true
+  },
+  "v2-frozen": {
+    "total": 100,
+    "categories": {
+      "numeric_error": 91,
+      "correct": 9
+    },
+    "domains": {
+      "enzyme_kinetics": {
+        "numeric_error": 20
+      },
+      "thermodynamics": {
+        "numeric_error": 19,
+        "correct": 1
+      },
+      "molecular_formula": {
+        "numeric_error": 18,
+        "correct": 2
+      },
+      "acid_base": {
+        "numeric_error": 20
+      },
+      "metabolic_stoichiometry": {
+        "correct": 6,
+        "numeric_error": 14
+      }
+    },
+    "verified_accuracy_preserved": true
+  },
+  "base-challenge": {
+    "total": 200,
+    "categories": {
+      "numeric_error": 134,
+      "other_error": 23,
+      "correct": 13,
+      "unit_error": 15,
+      "invalid_assumption_missed": 14,
+      "false_invalid": 1
+    },
+    "domains": {
+      "enzyme_kinetics": {
+        "numeric_error": 30,
+        "other_error": 10
+      },
+      "thermodynamics": {
+        "numeric_error": 30,
+        "other_error": 8,
+        "correct": 2
+      },
+      "molecular_formula": {
+        "numeric_error": 15,
+        "unit_error": 15,
+        "invalid_assumption_missed": 9,
+        "false_invalid": 1
+      },
+      "acid_base": {
+        "numeric_error": 30,
+        "other_error": 5,
+        "invalid_assumption_missed": 5
+      },
+      "metabolic_stoichiometry": {
+        "numeric_error": 29,
+        "correct": 11
+      }
+    },
+    "verified_accuracy_preserved": true
+  },
+  "v1-challenge": {
+    "total": 200,
+    "categories": {
+      "numeric_error": 148,
+      "invalid_assumption_missed": 30,
+      "correct": 22
+    },
+    "domains": {
+      "enzyme_kinetics": {
+        "numeric_error": 30,
+        "invalid_assumption_missed": 10
+      },
+      "thermodynamics": {
+        "numeric_error": 30,
+        "correct": 10
+      },
+      "molecular_formula": {
+        "numeric_error": 30,
+        "invalid_assumption_missed": 10
+      },
+      "acid_base": {
+        "numeric_error": 30,
+        "invalid_assumption_missed": 10
+      },
+      "metabolic_stoichiometry": {
+        "correct": 12,
+        "numeric_error": 28
+      }
+    },
+    "verified_accuracy_preserved": true
+  },
+  "v2-challenge": {
+    "total": 200,
+    "categories": {
+      "numeric_error": 148,
+      "invalid_assumption_missed": 30,
+      "correct": 21,
+      "false_invalid": 1
+    },
+    "domains": {
+      "enzyme_kinetics": {
+        "numeric_error": 30,
+        "invalid_assumption_missed": 10
+      },
+      "thermodynamics": {
+        "numeric_error": 30,
+        "correct": 9,
+        "false_invalid": 1
+      },
+      "molecular_formula": {
+        "numeric_error": 30,
+        "invalid_assumption_missed": 10
+      },
+      "acid_base": {
+        "numeric_error": 30,
+        "invalid_assumption_missed": 10
+      },
+      "metabolic_stoichiometry": {
+        "correct": 12,
+        "numeric_error": 28
+      }
+    },
+    "verified_accuracy_preserved": true
+  },
+  "base-regression": {
+    "total": 100,
+    "categories": {
+      "truncated": 27,
+      "format_error": 4,
+      "numeric_error": 66,
+      "correct": 3
+    },
+    "domains": {
+      "general_integer_remainders": {
+        "truncated": 13,
+        "format_error": 2,
+        "numeric_error": 8,
+        "correct": 2
+      },
+      "general_unit_price": {
+        "numeric_error": 24,
+        "correct": 1
+      },
+      "general_set_deduction": {
+        "truncated": 14,
+        "numeric_error": 10,
+        "format_error": 1
+      },
+      "general_explicit_recurrence": {
+        "numeric_error": 24,
+        "format_error": 1
+      }
+    },
+    "verified_accuracy_preserved": true
+  },
+  "v1-regression": {
+    "total": 100,
+    "categories": {
+      "numeric_error": 86,
+      "correct": 14
+    },
+    "domains": {
+      "general_integer_remainders": {
+        "numeric_error": 22,
+        "correct": 3
+      },
+      "general_unit_price": {
+        "numeric_error": 24,
+        "correct": 1
+      },
+      "general_set_deduction": {
+        "correct": 10,
+        "numeric_error": 15
+      },
+      "general_explicit_recurrence": {
+        "numeric_error": 25
+      }
+    },
+    "verified_accuracy_preserved": true
+  },
+  "v2-regression": {
+    "total": 100,
+    "categories": {
+      "numeric_error": 78,
+      "correct": 22
+    },
+    "domains": {
+      "general_integer_remainders": {
+        "numeric_error": 22,
+        "correct": 3
+      },
+      "general_unit_price": {
+        "numeric_error": 24,
+        "correct": 1
+      },
+      "general_set_deduction": {
+        "correct": 18,
+        "numeric_error": 7
+      },
+      "general_explicit_recurrence": {
+        "numeric_error": 25
+      }
+    },
+    "verified_accuracy_preserved": true
+  }
+}
