@@ -26,9 +26,10 @@ live deterministic verifier.
    present a cached model response as live.
 7. **Results dashboard (30 s).** Confirmatory base 9.00% vs V2 10.33% (+1.33
    points; SD 2.52; three inference seeds, not independent training replicas).
-   Tool-assisted deterministic system 100% on 100 confirmatory items; standalone
-   V2 10.33%. This is a negative result for standalone LLM arithmetic and a
-   positive result for verifier-assisted science.
+   On an independent 20-item development sample, standalone base was 10.00% and
+   V2 11.67%; deterministic solver and V2+tools each reached 100%. This is a
+   negative result for standalone LLM arithmetic and a positive result for
+   verifier-assisted science. Do not present it as a confirmatory model result.
 8. **Download and provenance (15 s).** Download the JSON report; show the dataset
    hashes, Halo 1.3.0 image, Qwen revision and limitations.
 9. **Close (10 s).** “The model is not trusted; the calculation is independently

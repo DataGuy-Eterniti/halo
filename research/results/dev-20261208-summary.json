@@ -1,0 +1,3384 @@
+{
+  "comparison": {
+    "project": "BioHaloRa",
+    "dataset_sha256": "40e9ad10961fc276989c1b075d0f4ac1d4df057101c1c7ed05cd2fe0a187e61e",
+    "repeats": 3,
+    "base_accuracy_mean": 0.1,
+    "lora_accuracy_mean": 0.11666666666666667,
+    "accuracy_delta": 0.016666666666666663,
+    "regression_detected": false,
+    "interpretation": "Descriptive paired scores; no statistical significance or broad capability claim.",
+    "pairs": [
+      {
+        "seed": 20261202,
+        "base_metadata": {
+          "adapter": null,
+          "adapter_sha256": null,
+          "attention": "sdpa",
+          "batched": true,
+          "checkpoint_sha256": null,
+          "code_sha256": "c3d904fffdd7f0aacfdd51cea7a8b29b22620fca59da658c5d9bbd8d223a68f1",
+          "count": 20,
+          "dataset_sha256": "632fde6bcd78c5cb86b2c3fb3f74d0fc02f8c764cf18279bd82b4acac28c29f2",
+          "dtype": "bfloat16",
+          "execution_state": "executed",
+          "exemplars": [],
+          "few_shot": 0,
+          "framework": "Halo 1.3.0",
+          "generation": {
+            "do_sample": true,
+            "max_new_tokens": 128,
+            "repetition_penalty": 1.0,
+            "temperature": 0.7,
+            "top_k": 0,
+            "top_p": 1.0
+          },
+          "gpu": "NVIDIA H200",
+          "halo_version": "1.3.0",
+          "local_files_only": true,
+          "model": "Qwen/Qwen3-4B-Instruct-2507",
+          "output": "/outputs/runs/dev-20261208/base-20261202.jsonl",
+          "peft_version": "0.22.0",
+          "per_example_seed": "sha256(seed:id)",
+          "predictions_sha256": "67820e730bef255bd48783a876dd9df9d8e5c8a6f721c5a74cf31a5cf5a0240e",
+          "project": "BioHaloRa",
+          "prompts": "/devin/eval_prompts.jsonl",
+          "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+          "seed": 20261202,
+          "tokenizer_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+          "torch_version": "2.11.0+cu130",
+          "transformers_version": "5.24.1"
+        },
+        "lora_metadata": {
+          "adapter": "/outputs/runs/pipeline-007/sft/checkpoints/checkpoint-250",
+          "adapter_sha256": "b7adf8595f923d681613dc7a0dcf7a03c4695d4cf520594e6c594199915bdc93",
+          "attention": "sdpa",
+          "batched": true,
+          "checkpoint_sha256": null,
+          "code_sha256": "c3d904fffdd7f0aacfdd51cea7a8b29b22620fca59da658c5d9bbd8d223a68f1",
+          "count": 20,
+          "dataset_sha256": "632fde6bcd78c5cb86b2c3fb3f74d0fc02f8c764cf18279bd82b4acac28c29f2",
+          "dtype": "bfloat16",
+          "execution_state": "executed",
+          "exemplars": [],
+          "few_shot": 0,
+          "framework": "Halo 1.3.0",
+          "generation": {
+            "do_sample": true,
+            "max_new_tokens": 128,
+            "repetition_penalty": 1.0,
+            "temperature": 0.7,
+            "top_k": 0,
+            "top_p": 1.0
+          },
+          "gpu": "NVIDIA H200",
+          "halo_version": "1.3.0",
+          "local_files_only": true,
+          "model": "Qwen/Qwen3-4B-Instruct-2507",
+          "output": "/outputs/runs/dev-20261208/lora-20261202.jsonl",
+          "peft_version": "0.22.0",
+          "per_example_seed": "sha256(seed:id)",
+          "predictions_sha256": "4b80b171fed8a614063c3ac2fddaa716d8baaf7cb55f9d078545130c1d936564",
+          "project": "BioHaloRa",
+          "prompts": "/devin/eval_prompts.jsonl",
+          "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+          "seed": 20261202,
+          "tokenizer_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+          "torch_version": "2.11.0+cu130",
+          "transformers_version": "5.24.1"
+        },
+        "base": {
+          "project": "BioHaloRa",
+          "overall": {
+            "count": 20,
+            "accuracy": 0.1,
+            "unit_correctness": 1.0,
+            "invalid_answer_rate": 0.0
+          },
+          "domains": {
+            "acid_base": {
+              "count": 4,
+              "accuracy": 0.0,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            },
+            "enzyme_kinetics": {
+              "count": 4,
+              "accuracy": 0.0,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            },
+            "metabolic_stoichiometry": {
+              "count": 4,
+              "accuracy": 0.5,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            },
+            "molecular_formula": {
+              "count": 4,
+              "accuracy": 0.0,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            },
+            "thermodynamics": {
+              "count": 4,
+              "accuracy": 0.0,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            }
+          },
+          "difficulties": {
+            "unclassified": {
+              "count": 20,
+              "accuracy": 0.1,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            }
+          },
+          "answer_kinds": {
+            "numeric": {
+              "count": 20,
+              "accuracy": 0.1,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            }
+          },
+          "invalid_assumptions": {
+            "count": 0,
+            "detected": 0,
+            "detection_rate": null,
+            "false_accepts": 0,
+            "reasons": {}
+          },
+          "numeric_errors": {
+            "count": 20,
+            "absolute": {
+              "count": 20,
+              "mean": 2.90955705012225,
+              "median": 0.11328624823000011,
+              "p90": 11.389830508499998,
+              "max": 19.4033539276,
+              "min": 0.0
+            },
+            "relative": {
+              "count": 20,
+              "mean": 0.27133250063397996,
+              "median": 0.034905181216190746,
+              "p90": 0.8436303775438981,
+              "max": 2.1929261830878644,
+              "min": 0.0
+            }
+          },
+          "domain_difficulties": {
+            "acid_base/unclassified": {
+              "count": 4,
+              "accuracy": 0.0,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            },
+            "enzyme_kinetics/unclassified": {
+              "count": 4,
+              "accuracy": 0.0,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            },
+            "metabolic_stoichiometry/unclassified": {
+              "count": 4,
+              "accuracy": 0.5,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            },
+            "molecular_formula/unclassified": {
+              "count": 4,
+              "accuracy": 0.0,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            },
+            "thermodynamics/unclassified": {
+              "count": 4,
+              "accuracy": 0.0,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            }
+          },
+          "per_example": [
+            {
+              "id": "biohalora-dev-20261208-buffer_neutralization-007",
+              "domain": "acid_base",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": 5.80000000, \"unit\": \"pH\"}",
+              "error": {
+                "absolute": 0.2688616055599997,
+                "relative": 0.04860872868960651,
+                "signed": 0.2688616055599997
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-weak_acid_equilibrium-006",
+              "domain": "acid_base",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": 3.4640336, \"unit\": \"pH\"}",
+              "error": {
+                "absolute": 0.03370446671000016,
+                "relative": 0.009825432312868032,
+                "signed": 0.03370446671000016
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-weak_acid_equilibrium-002",
+              "domain": "acid_base",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": 3.1203857, \"unit\": \"pH\"}",
+              "error": {
+                "absolute": 0.11328624823000011,
+                "relative": 0.0350333150807116,
+                "signed": -0.11328624823000011
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-buffer_neutralization-002",
+              "domain": "acid_base",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": 5.4177023, \"unit\": \"pH\"}",
+              "error": {
+                "absolute": 0.09327818445999991,
+                "relative": 0.016925878203166943,
+                "signed": -0.09327818445999991
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-hill_cooperativity-001",
+              "domain": "enzyme_kinetics",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": 0.64814815, \"unit\": \"1\"}",
+              "error": {
+                "absolute": 0.006768569453999951,
+                "relative": 0.010335007876486746,
+                "signed": -0.006768569453999951
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-competitive_inhibition-004",
+              "domain": "enzyme_kinetics",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": 48.000000, \"unit\": \"uM/s\"}",
+              "error": {
+                "absolute": 11.389830508499998,
+                "relative": 0.3111111111120215,
+                "signed": 11.389830508499998
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-hill_cooperativity-005",
+              "domain": "enzyme_kinetics",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": 0.78098424, \"unit\": \"1\"}",
+              "error": {
+                "absolute": 0.35737208351099997,
+                "relative": 0.8436303775438981,
+                "signed": 0.35737208351099997
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-competitive_inhibition-008",
+              "domain": "enzyme_kinetics",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": 48.000000, \"unit\": \"uM/s\"}",
+              "error": {
+                "absolute": 19.4033539276,
+                "relative": 0.6785185185170058,
+                "signed": 19.4033539276
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-sucrose_hydrolysis-010",
+              "domain": "metabolic_stoichiometry",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": 17.1405, \"unit\": \"mmol\"}",
+              "error": {
+                "absolute": 0.0,
+                "relative": 0.0,
+                "signed": 0.0
+              },
+              "correct": true,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "correct",
+              "reward": 1.0
+            },
+            {
+              "id": "biohalora-dev-20261208-sucrose_hydrolysis-007",
+              "domain": "metabolic_stoichiometry",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": 42.535200, \"unit\": \"mmol\"}",
+              "error": {
+                "absolute": 0.04399999999999693,
+                "relative": 0.001033368405230651,
+                "signed": -0.04399999999999693
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-sucrose_hydrolysis-009",
+              "domain": "metabolic_stoichiometry",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": 14.03042, \"unit\": \"mmol\"}",
+              "error": {
+                "absolute": 0.0008199999999991547,
+                "relative": 5.844785311050598e-05,
+                "signed": 0.0008199999999991547
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-oxygen_limited_respiration-009",
+              "domain": "metabolic_stoichiometry",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": 22.29,\"unit\":\"mmol\"}",
+              "error": {
+                "absolute": 0.0,
+                "relative": 0.0,
+                "signed": 0.0
+              },
+              "correct": true,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "correct",
+              "reward": 1.0
+            },
+            {
+              "id": "biohalora-dev-20261208-isotope_mass_shift-009",
+              "domain": "molecular_formula",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": 6.89800854, \"unit\": \"g/mol\"}",
+              "error": {
+                "absolute": 0.5066382406000001,
+                "relative": 0.0792691108270728,
+                "signed": 0.5066382406000001
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-isotope_mass_shift-005",
+              "domain": "molecular_formula",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": 2.61066047, \"unit\": \"g/mol\"}",
+              "error": {
+                "absolute": 0.08220628561999987,
+                "relative": 0.03251246794497785,
+                "signed": 0.08220628561999987
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-isotope_mass_shift-003",
+              "domain": "molecular_formula",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": 5.71275347, \"unit\": \"g/mol\"}",
+              "error": {
+                "absolute": 0.006369089899999736,
+                "relative": 0.001113648087323224,
+                "signed": -0.006369089899999736
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-isotope_mass_shift-002",
+              "domain": "molecular_formula",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": 1.60436572, \"unit\": \"g/mol\"}",
+              "error": {
+                "absolute": 0.01103556445999998,
+                "relative": 0.0068314694102084815,
+                "signed": -0.01103556445999998
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-redox_free_energy-003",
+              "domain": "thermodynamics",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": -11.4123456, \"unit\": \"kJ/mol\"}",
+              "error": {
+                "absolute": 5.91268166916,
+                "relative": 1.0750987230335942,
+                "signed": -5.91268166916
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-redox_free_energy-002",
+              "domain": "thermodynamics",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": -24.953714, \"unit\": \"kJ/mol\"}",
+              "error": {
+                "absolute": 17.13840209828,
+                "relative": 2.1929261830878644,
+                "signed": -17.13840209828
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-coupled_reactions-007",
+              "domain": "thermodynamics",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": -48.250000, \"unit\": \"kJ/mol\"}",
+              "error": {
+                "absolute": 2.25,
+                "relative": 0.04891304347826087,
+                "signed": -2.25
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-redox_free_energy-007",
+              "domain": "thermodynamics",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": -15.829974, \"unit\": \"kJ/mol\"}",
+              "error": {
+                "absolute": 0.5725324604000015,
+                "relative": 0.034905181216190746,
+                "signed": 0.5725324604000015
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            }
+          ]
+        },
+        "lora": {
+          "project": "BioHaloRa",
+          "overall": {
+            "count": 20,
+            "accuracy": 0.1,
+            "unit_correctness": 1.0,
+            "invalid_answer_rate": 0.0
+          },
+          "domains": {
+            "acid_base": {
+              "count": 4,
+              "accuracy": 0.0,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            },
+            "enzyme_kinetics": {
+              "count": 4,
+              "accuracy": 0.0,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            },
+            "metabolic_stoichiometry": {
+              "count": 4,
+              "accuracy": 0.5,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            },
+            "molecular_formula": {
+              "count": 4,
+              "accuracy": 0.0,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            },
+            "thermodynamics": {
+              "count": 4,
+              "accuracy": 0.0,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            }
+          },
+          "difficulties": {
+            "unclassified": {
+              "count": 20,
+              "accuracy": 0.1,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            }
+          },
+          "answer_kinds": {
+            "numeric": {
+              "count": 20,
+              "accuracy": 0.1,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            }
+          },
+          "invalid_assumptions": {
+            "count": 0,
+            "detected": 0,
+            "detection_rate": null,
+            "false_accepts": 0,
+            "reasons": {}
+          },
+          "numeric_errors": {
+            "count": 20,
+            "absolute": {
+              "count": 20,
+              "mean": 13.98764271206215,
+              "median": 0.4213278371500002,
+              "p90": 31.272183449699995,
+              "max": 111.45000000000002,
+              "min": 0.0
+            },
+            "relative": {
+              "count": 20,
+              "mean": 0.6415656428321325,
+              "median": 0.1866206446730994,
+              "p90": 1.0301382038235531,
+              "max": 5.000000000000001,
+              "min": 0.0
+            }
+          },
+          "domain_difficulties": {
+            "acid_base/unclassified": {
+              "count": 4,
+              "accuracy": 0.0,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            },
+            "enzyme_kinetics/unclassified": {
+              "count": 4,
+              "accuracy": 0.0,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            },
+            "metabolic_stoichiometry/unclassified": {
+              "count": 4,
+              "accuracy": 0.5,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            },
+            "molecular_formula/unclassified": {
+              "count": 4,
+              "accuracy": 0.0,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            },
+            "thermodynamics/unclassified": {
+              "count": 4,
+              "accuracy": 0.0,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            }
+          },
+          "per_example": [
+            {
+              "id": "biohalora-dev-20261208-buffer_neutralization-007",
+              "domain": "acid_base",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"pH\", \"value\": 5.82066519306}",
+              "error": {
+                "absolute": 0.28952679861999986,
+                "relative": 0.052344884176291344,
+                "signed": 0.28952679861999986
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-weak_acid_equilibrium-006",
+              "domain": "acid_base",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"pH\", \"value\": 3.30110788765}",
+              "error": {
+                "absolute": 0.1292212456399997,
+                "relative": 0.03767021781844726,
+                "signed": -0.1292212456399997
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-weak_acid_equilibrium-002",
+              "domain": "acid_base",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"pH\", \"value\": 3.83714189187}",
+              "error": {
+                "absolute": 0.60346994364,
+                "relative": 0.1866206446730994,
+                "signed": 0.60346994364
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-buffer_neutralization-002",
+              "domain": "acid_base",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"pH\", \"value\": 5.39447117127}",
+              "error": {
+                "absolute": 0.11650931318999991,
+                "relative": 0.021141303896563556,
+                "signed": -0.11650931318999991
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-hill_cooperativity-001",
+              "domain": "enzyme_kinetics",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"1\", \"value\": 0.843707584958}",
+              "error": {
+                "absolute": 0.18879086550400004,
+                "relative": 0.2882669809703344,
+                "signed": 0.18879086550400004
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-competitive_inhibition-004",
+              "domain": "enzyme_kinetics",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"uM/s\", \"value\": 67.8823529412}",
+              "error": {
+                "absolute": 31.272183449699995,
+                "relative": 0.8541938997840652,
+                "signed": 31.272183449699995
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-hill_cooperativity-005",
+              "domain": "enzyme_kinetics",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"1\", \"value\": 0.842761686368}",
+              "error": {
+                "absolute": 0.41914952987899995,
+                "relative": 0.9894653008851602,
+                "signed": 0.41914952987899995
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-competitive_inhibition-008",
+              "domain": "enzyme_kinetics",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"uM/s\", \"value\": 58.0551436928}",
+              "error": {
+                "absolute": 29.458497620400003,
+                "relative": 1.0301382038235531,
+                "signed": 29.458497620400003
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-sucrose_hydrolysis-010",
+              "domain": "metabolic_stoichiometry",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"mmol\", \"value\": 17.1405}",
+              "error": {
+                "absolute": 0.0,
+                "relative": 0.0,
+                "signed": 0.0
+              },
+              "correct": true,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "correct",
+              "reward": 1.0
+            },
+            {
+              "id": "biohalora-dev-20261208-sucrose_hydrolysis-007",
+              "domain": "metabolic_stoichiometry",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"mmol\", \"value\": 42.5792}",
+              "error": {
+                "absolute": 0.0,
+                "relative": 0.0,
+                "signed": 0.0
+              },
+              "correct": true,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "correct",
+              "reward": 1.0
+            },
+            {
+              "id": "biohalora-dev-20261208-sucrose_hydrolysis-009",
+              "domain": "metabolic_stoichiometry",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"mmol\", \"value\": 8.9896}",
+              "error": {
+                "absolute": 5.040000000000001,
+                "relative": 0.3592404630210413,
+                "signed": -5.040000000000001
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-oxygen_limited_respiration-009",
+              "domain": "metabolic_stoichiometry",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"mmol\", \"value\": 133.74}",
+              "error": {
+                "absolute": 111.45000000000002,
+                "relative": 5.000000000000001,
+                "signed": 111.45000000000002
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-isotope_mass_shift-009",
+              "domain": "molecular_formula",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"g/mol\", \"value\": 6.49977845784}",
+              "error": {
+                "absolute": 0.10840815843999962,
+                "relative": 0.01696164568186209,
+                "signed": 0.10840815843999962
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-isotope_mass_shift-005",
+              "domain": "molecular_formula",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"g/mol\", \"value\": 2.10712634723}",
+              "error": {
+                "absolute": 0.4213278371500002,
+                "relative": 0.1666345547223406,
+                "signed": -0.4213278371500002
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-isotope_mass_shift-003",
+              "domain": "molecular_formula",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"g/mol\", \"value\": 5.4192770433}",
+              "error": {
+                "absolute": 0.2998455165999996,
+                "relative": 0.05242858733302656,
+                "signed": -0.2998455165999996
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-isotope_mass_shift-002",
+              "domain": "molecular_formula",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"g/mol\", \"value\": 1.60430250045}",
+              "error": {
+                "absolute": 0.011098784010000085,
+                "relative": 0.006870604918275901,
+                "signed": -0.011098784010000085
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-redox_free_energy-003",
+              "domain": "thermodynamics",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"kJ/mol\", \"value\": -11.1409341168}",
+              "error": {
+                "absolute": 5.641270185960001,
+                "relative": 1.0257481651425877,
+                "signed": -5.641270185960001
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-redox_free_energy-002",
+              "domain": "thermodynamics",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"kJ/mol\", \"value\": -1.44658664391}",
+              "error": {
+                "absolute": 6.36872525781,
+                "relative": 0.8149035301340137,
+                "signed": 6.36872525781
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-coupled_reactions-007",
+              "domain": "thermodynamics",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"kJ/mol\", \"value\": 41.5}",
+              "error": {
+                "absolute": 87.5,
+                "relative": 1.9021739130434783,
+                "signed": 87.5
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-redox_free_energy-007",
+              "domain": "thermodynamics",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"kJ/mol\", \"value\": -15.9676767257}",
+              "error": {
+                "absolute": 0.43482973470000097,
+                "relative": 0.026509956618507982,
+                "signed": 0.43482973470000097
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            }
+          ]
+        },
+        "accuracy_deltas": {
+          "domains": {
+            "acid_base": 0.0,
+            "enzyme_kinetics": 0.0,
+            "metabolic_stoichiometry": 0.0,
+            "molecular_formula": 0.0,
+            "thermodynamics": 0.0
+          },
+          "difficulties": {
+            "unclassified": 0.0
+          },
+          "answer_kinds": {
+            "numeric": 0.0
+          },
+          "domain_difficulties": {
+            "acid_base/unclassified": 0.0,
+            "enzyme_kinetics/unclassified": 0.0,
+            "metabolic_stoichiometry/unclassified": 0.0,
+            "molecular_formula/unclassified": 0.0,
+            "thermodynamics/unclassified": 0.0
+          }
+        },
+        "overall_accuracy_delta": 0.0,
+        "paired_items": [
+          {
+            "id": "biohalora-dev-20261208-buffer_neutralization-007",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-weak_acid_equilibrium-006",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-weak_acid_equilibrium-002",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-buffer_neutralization-002",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-hill_cooperativity-001",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-competitive_inhibition-004",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-hill_cooperativity-005",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-competitive_inhibition-008",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-sucrose_hydrolysis-010",
+            "base_correct": true,
+            "lora_correct": true
+          },
+          {
+            "id": "biohalora-dev-20261208-sucrose_hydrolysis-007",
+            "base_correct": false,
+            "lora_correct": true
+          },
+          {
+            "id": "biohalora-dev-20261208-sucrose_hydrolysis-009",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-oxygen_limited_respiration-009",
+            "base_correct": true,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-isotope_mass_shift-009",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-isotope_mass_shift-005",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-isotope_mass_shift-003",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-isotope_mass_shift-002",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-redox_free_energy-003",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-redox_free_energy-002",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-coupled_reactions-007",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-redox_free_energy-007",
+            "base_correct": false,
+            "lora_correct": false
+          }
+        ]
+      },
+      {
+        "seed": 20261203,
+        "base_metadata": {
+          "adapter": null,
+          "adapter_sha256": null,
+          "attention": "sdpa",
+          "batched": true,
+          "checkpoint_sha256": null,
+          "code_sha256": "c3d904fffdd7f0aacfdd51cea7a8b29b22620fca59da658c5d9bbd8d223a68f1",
+          "count": 20,
+          "dataset_sha256": "632fde6bcd78c5cb86b2c3fb3f74d0fc02f8c764cf18279bd82b4acac28c29f2",
+          "dtype": "bfloat16",
+          "execution_state": "executed",
+          "exemplars": [],
+          "few_shot": 0,
+          "framework": "Halo 1.3.0",
+          "generation": {
+            "do_sample": true,
+            "max_new_tokens": 128,
+            "repetition_penalty": 1.0,
+            "temperature": 0.7,
+            "top_k": 0,
+            "top_p": 1.0
+          },
+          "gpu": "NVIDIA H200",
+          "halo_version": "1.3.0",
+          "local_files_only": true,
+          "model": "Qwen/Qwen3-4B-Instruct-2507",
+          "output": "/outputs/runs/dev-20261208/base-20261203.jsonl",
+          "peft_version": "0.22.0",
+          "per_example_seed": "sha256(seed:id)",
+          "predictions_sha256": "2c3ba8510fe3b26558b0bb5fdb1bd02a33f5004783c300cb135d8a4e22aea552",
+          "project": "BioHaloRa",
+          "prompts": "/devin/eval_prompts.jsonl",
+          "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+          "seed": 20261203,
+          "tokenizer_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+          "torch_version": "2.11.0+cu130",
+          "transformers_version": "5.24.1"
+        },
+        "lora_metadata": {
+          "adapter": "/outputs/runs/pipeline-007/sft/checkpoints/checkpoint-250",
+          "adapter_sha256": "b7adf8595f923d681613dc7a0dcf7a03c4695d4cf520594e6c594199915bdc93",
+          "attention": "sdpa",
+          "batched": true,
+          "checkpoint_sha256": null,
+          "code_sha256": "c3d904fffdd7f0aacfdd51cea7a8b29b22620fca59da658c5d9bbd8d223a68f1",
+          "count": 20,
+          "dataset_sha256": "632fde6bcd78c5cb86b2c3fb3f74d0fc02f8c764cf18279bd82b4acac28c29f2",
+          "dtype": "bfloat16",
+          "execution_state": "executed",
+          "exemplars": [],
+          "few_shot": 0,
+          "framework": "Halo 1.3.0",
+          "generation": {
+            "do_sample": true,
+            "max_new_tokens": 128,
+            "repetition_penalty": 1.0,
+            "temperature": 0.7,
+            "top_k": 0,
+            "top_p": 1.0
+          },
+          "gpu": "NVIDIA H200",
+          "halo_version": "1.3.0",
+          "local_files_only": true,
+          "model": "Qwen/Qwen3-4B-Instruct-2507",
+          "output": "/outputs/runs/dev-20261208/lora-20261203.jsonl",
+          "peft_version": "0.22.0",
+          "per_example_seed": "sha256(seed:id)",
+          "predictions_sha256": "e0800a76b725ce0ebf3d03b964b18b9d615036d7e261e6bcba2221779993acc4",
+          "project": "BioHaloRa",
+          "prompts": "/devin/eval_prompts.jsonl",
+          "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+          "seed": 20261203,
+          "tokenizer_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+          "torch_version": "2.11.0+cu130",
+          "transformers_version": "5.24.1"
+        },
+        "base": {
+          "project": "BioHaloRa",
+          "overall": {
+            "count": 20,
+            "accuracy": 0.1,
+            "unit_correctness": 1.0,
+            "invalid_answer_rate": 0.0
+          },
+          "domains": {
+            "acid_base": {
+              "count": 4,
+              "accuracy": 0.0,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            },
+            "enzyme_kinetics": {
+              "count": 4,
+              "accuracy": 0.0,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            },
+            "metabolic_stoichiometry": {
+              "count": 4,
+              "accuracy": 0.5,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            },
+            "molecular_formula": {
+              "count": 4,
+              "accuracy": 0.0,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            },
+            "thermodynamics": {
+              "count": 4,
+              "accuracy": 0.0,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            }
+          },
+          "difficulties": {
+            "unclassified": {
+              "count": 20,
+              "accuracy": 0.1,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            }
+          },
+          "answer_kinds": {
+            "numeric": {
+              "count": 20,
+              "accuracy": 0.1,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            }
+          },
+          "invalid_assumptions": {
+            "count": 0,
+            "detected": 0,
+            "detection_rate": null,
+            "false_accepts": 0,
+            "reasons": {}
+          },
+          "numeric_errors": {
+            "count": 20,
+            "absolute": {
+              "count": 20,
+              "mean": 2.9030574725212945,
+              "median": 0.11659528445999978,
+              "p90": 11.389830508499998,
+              "max": 19.4033539276,
+              "min": 0.0
+            },
+            "relative": {
+              "count": 20,
+              "mean": 0.2832511104909927,
+              "median": 0.034642477463541585,
+              "p90": 0.9836016628144608,
+              "max": 2.116547273646179,
+              "min": 0.0
+            }
+          },
+          "domain_difficulties": {
+            "acid_base/unclassified": {
+              "count": 4,
+              "accuracy": 0.0,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            },
+            "enzyme_kinetics/unclassified": {
+              "count": 4,
+              "accuracy": 0.0,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            },
+            "metabolic_stoichiometry/unclassified": {
+              "count": 4,
+              "accuracy": 0.5,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            },
+            "molecular_formula/unclassified": {
+              "count": 4,
+              "accuracy": 0.0,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            },
+            "thermodynamics/unclassified": {
+              "count": 4,
+              "accuracy": 0.0,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            }
+          },
+          "per_example": [
+            {
+              "id": "biohalora-dev-20261208-buffer_neutralization-007",
+              "domain": "acid_base",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": 5.887359, \"unit\": \"pH\"}",
+              "error": {
+                "absolute": 0.3562206055599999,
+                "relative": 0.06440276488436436,
+                "signed": 0.3562206055599999
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-weak_acid_equilibrium-006",
+              "domain": "acid_base",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": 3.4668229, \"unit\": \"pH\"}",
+              "error": {
+                "absolute": 0.03649376671000004,
+                "relative": 0.01063856128435092,
+                "signed": 0.03649376671000004
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-weak_acid_equilibrium-002",
+              "domain": "acid_base",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": 3.1483682, \"unit\": \"pH\"}",
+              "error": {
+                "absolute": 0.08530374822999987,
+                "relative": 0.026379839883477415,
+                "signed": -0.08530374822999987
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-buffer_neutralization-002",
+              "domain": "acid_base",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": 5.3943852, \"unit\": \"pH\"}",
+              "error": {
+                "absolute": 0.11659528445999978,
+                "relative": 0.021156903891925958,
+                "signed": -0.11659528445999978
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-hill_cooperativity-001",
+              "domain": "enzyme_kinetics",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": 0.73890366, \"unit\": \"1\"}",
+              "error": {
+                "absolute": 0.08398694054599998,
+                "relative": 0.12824064197966936,
+                "signed": 0.08398694054599998
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-competitive_inhibition-004",
+              "domain": "enzyme_kinetics",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": 48.000000, \"unit\": \"uM/s\"}",
+              "error": {
+                "absolute": 11.389830508499998,
+                "relative": 0.3111111111120215,
+                "signed": 11.389830508499998
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-hill_cooperativity-005",
+              "domain": "enzyme_kinetics",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": 0.840277778, \"unit\": \"1\"}",
+              "error": {
+                "absolute": 0.416665621511,
+                "relative": 0.9836016628144608,
+                "signed": 0.416665621511
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-competitive_inhibition-008",
+              "domain": "enzyme_kinetics",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": 48.000000, \"unit\": \"uM/s\"}",
+              "error": {
+                "absolute": 19.4033539276,
+                "relative": 0.6785185185170058,
+                "signed": 19.4033539276
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-sucrose_hydrolysis-010",
+              "domain": "metabolic_stoichiometry",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": 17.1405, \"unit\": \"mmol\"}",
+              "error": {
+                "absolute": 0.0,
+                "relative": 0.0,
+                "signed": 0.0
+              },
+              "correct": true,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "correct",
+              "reward": 1.0
+            },
+            {
+              "id": "biohalora-dev-20261208-sucrose_hydrolysis-007",
+              "domain": "metabolic_stoichiometry",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": 42.536800, \"unit\": \"mmol\"}",
+              "error": {
+                "absolute": 0.04240000000000066,
+                "relative": 0.0009957913723132577,
+                "signed": -0.04240000000000066
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-sucrose_hydrolysis-009",
+              "domain": "metabolic_stoichiometry",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": 14.030000, \"unit\": \"mmol\"}",
+              "error": {
+                "absolute": 0.00039999999999906777,
+                "relative": 2.8511147858746346e-05,
+                "signed": 0.00039999999999906777
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-oxygen_limited_respiration-009",
+              "domain": "metabolic_stoichiometry",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": 22.29,\"unit\":\"mmol\"}",
+              "error": {
+                "absolute": 0.0,
+                "relative": 0.0,
+                "signed": 0.0
+              },
+              "correct": true,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "correct",
+              "reward": 1.0
+            },
+            {
+              "id": "biohalora-dev-20261208-isotope_mass_shift-009",
+              "domain": "molecular_formula",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": 6.896838888888889, \"unit\": \"g/mol\"}",
+              "error": {
+                "absolute": 0.5054685894888893,
+                "relative": 0.07908610607905803,
+                "signed": 0.5054685894888893
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-isotope_mass_shift-005",
+              "domain": "molecular_formula",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": 2.61066057, \"unit\": \"g/mol\"}",
+              "error": {
+                "absolute": 0.08220638561999971,
+                "relative": 0.032512507494834225,
+                "signed": 0.08220638561999971
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-isotope_mass_shift-003",
+              "domain": "molecular_formula",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": 5.61275347, \"unit\": \"g/mol\"}",
+              "error": {
+                "absolute": 0.10636908989999938,
+                "relative": 0.018598847775323644,
+                "signed": -0.10636908989999938
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-isotope_mass_shift-002",
+              "domain": "molecular_formula",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": 1.60436593, \"unit\": \"g/mol\"}",
+              "error": {
+                "absolute": 0.011035354460000146,
+                "relative": 0.006831339411550034,
+                "signed": -0.011035354460000146
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-redox_free_energy-003",
+              "domain": "thermodynamics",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": -11.564783, \"unit\": \"kJ/mol\"}",
+              "error": {
+                "absolute": 6.0651190691600005,
+                "relative": 1.102816307583659,
+                "signed": -6.0651190691600005
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-redox_free_energy-002",
+              "domain": "thermodynamics",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": -24.356789, \"unit\": \"kJ/mol\"}",
+              "error": {
+                "absolute": 16.541477098279998,
+                "relative": 2.116547273646179,
+                "signed": -16.541477098279998
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-coupled_reactions-007",
+              "domain": "thermodynamics",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": -48.250000, \"unit\": \"kJ/mol\"}",
+              "error": {
+                "absolute": 2.25,
+                "relative": 0.04891304347826087,
+                "signed": -2.25
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-redox_free_energy-007",
+              "domain": "thermodynamics",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": -15.834283, \"unit\": \"kJ/mol\"}",
+              "error": {
+                "absolute": 0.5682234604000023,
+                "relative": 0.034642477463541585,
+                "signed": 0.5682234604000023
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            }
+          ]
+        },
+        "lora": {
+          "project": "BioHaloRa",
+          "overall": {
+            "count": 20,
+            "accuracy": 0.1,
+            "unit_correctness": 1.0,
+            "invalid_answer_rate": 0.0
+          },
+          "domains": {
+            "acid_base": {
+              "count": 4,
+              "accuracy": 0.0,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            },
+            "enzyme_kinetics": {
+              "count": 4,
+              "accuracy": 0.0,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            },
+            "metabolic_stoichiometry": {
+              "count": 4,
+              "accuracy": 0.5,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            },
+            "molecular_formula": {
+              "count": 4,
+              "accuracy": 0.0,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            },
+            "thermodynamics": {
+              "count": 4,
+              "accuracy": 0.0,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            }
+          },
+          "difficulties": {
+            "unclassified": {
+              "count": 20,
+              "accuracy": 0.1,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            }
+          },
+          "answer_kinds": {
+            "numeric": {
+              "count": 20,
+              "accuracy": 0.1,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            }
+          },
+          "invalid_assumptions": {
+            "count": 0,
+            "detected": 0,
+            "detection_rate": null,
+            "false_accepts": 0,
+            "reasons": {}
+          },
+          "numeric_errors": {
+            "count": 20,
+            "absolute": {
+              "count": 20,
+              "mean": 8.2635373364785,
+              "median": 0.34026385760600003,
+              "p90": 17.997522816199996,
+              "max": 92.0,
+              "min": 0.0
+            },
+            "relative": {
+              "count": 20,
+              "mean": 0.32609712262386953,
+              "median": 0.05201474404059655,
+              "p90": 0.8032438455642755,
+              "max": 2.0,
+              "min": 0.0
+            }
+          },
+          "domain_difficulties": {
+            "acid_base/unclassified": {
+              "count": 4,
+              "accuracy": 0.0,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            },
+            "enzyme_kinetics/unclassified": {
+              "count": 4,
+              "accuracy": 0.0,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            },
+            "metabolic_stoichiometry/unclassified": {
+              "count": 4,
+              "accuracy": 0.5,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            },
+            "molecular_formula/unclassified": {
+              "count": 4,
+              "accuracy": 0.0,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            },
+            "thermodynamics/unclassified": {
+              "count": 4,
+              "accuracy": 0.0,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            }
+          },
+          "per_example": [
+            {
+              "id": "biohalora-dev-20261208-buffer_neutralization-007",
+              "domain": "acid_base",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"pH\", \"value\": 5.96462846279}",
+              "error": {
+                "absolute": 0.43349006835000026,
+                "relative": 0.07837266715035593,
+                "signed": 0.43349006835000026
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-weak_acid_equilibrium-006",
+              "domain": "acid_base",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"pH\", \"value\": 3.47437591094}",
+              "error": {
+                "absolute": 0.0440467776500002,
+                "relative": 0.01284039400841846,
+                "signed": 0.0440467776500002
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-weak_acid_equilibrium-002",
+              "domain": "acid_base",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"pH\", \"value\": 3.95366018212}",
+              "error": {
+                "absolute": 0.7199882338900001,
+                "relative": 0.2226534557050837,
+                "signed": 0.7199882338900001
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-buffer_neutralization-002",
+              "domain": "acid_base",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"pH\", \"value\": 5.40356247581}",
+              "error": {
+                "absolute": 0.10741800864999984,
+                "relative": 0.019491632923197572,
+                "signed": -0.10741800864999984
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-hill_cooperativity-001",
+              "domain": "enzyme_kinetics",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"1\", \"value\": 0.669455975208}",
+              "error": {
+                "absolute": 0.014539255754000058,
+                "relative": 0.022200159687664325,
+                "signed": 0.014539255754000058
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-competitive_inhibition-004",
+              "domain": "enzyme_kinetics",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"uM/s\", \"value\": 54.6076923077}",
+              "error": {
+                "absolute": 17.997522816199996,
+                "relative": 0.49159900285024866,
+                "signed": 17.997522816199996
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-hill_cooperativity-005",
+              "domain": "enzyme_kinetics",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"1\", \"value\": 0.763876014095}",
+              "error": {
+                "absolute": 0.34026385760600003,
+                "relative": 0.8032438455642755,
+                "signed": 0.34026385760600003
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-competitive_inhibition-008",
+              "domain": "enzyme_kinetics",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"uM/s\", \"value\": 71.3846153846}",
+              "error": {
+                "absolute": 42.7879693122,
+                "relative": 1.4962583095888553,
+                "signed": 42.7879693122
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-sucrose_hydrolysis-010",
+              "domain": "metabolic_stoichiometry",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"mmol\", \"value\": 17.1405}",
+              "error": {
+                "absolute": 0.0,
+                "relative": 0.0,
+                "signed": 0.0
+              },
+              "correct": true,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "correct",
+              "reward": 1.0
+            },
+            {
+              "id": "biohalora-dev-20261208-sucrose_hydrolysis-007",
+              "domain": "metabolic_stoichiometry",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"mmol\", \"value\": 42.5812}",
+              "error": {
+                "absolute": 0.0020000000000024443,
+                "relative": 4.697129114690845e-05,
+                "signed": 0.0020000000000024443
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-sucrose_hydrolysis-009",
+              "domain": "metabolic_stoichiometry",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"mmol\", \"value\": 8.9976}",
+              "error": {
+                "absolute": 5.032,
+                "relative": 0.35867024006386494,
+                "signed": -5.032
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-oxygen_limited_respiration-009",
+              "domain": "metabolic_stoichiometry",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"mmol\", \"value\": 22.29}",
+              "error": {
+                "absolute": 0.0,
+                "relative": 0.0,
+                "signed": 0.0
+              },
+              "correct": true,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "correct",
+              "reward": 1.0
+            },
+            {
+              "id": "biohalora-dev-20261208-isotope_mass_shift-009",
+              "domain": "molecular_formula",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"g/mol\", \"value\": 6.84857175693}",
+              "error": {
+                "absolute": 0.4572014575300001,
+                "relative": 0.07153418376852935,
+                "signed": 0.4572014575300001
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-isotope_mass_shift-005",
+              "domain": "molecular_formula",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"g/mol\", \"value\": 2.65275000929}",
+              "error": {
+                "absolute": 0.12429582490999991,
+                "relative": 0.049158820309207374,
+                "signed": 0.12429582490999991
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-isotope_mass_shift-003",
+              "domain": "molecular_formula",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"g/mol\", \"value\": 5.42164386381}",
+              "error": {
+                "absolute": 0.2974786960899998,
+                "relative": 0.05201474404059655,
+                "signed": -0.2974786960899998
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-isotope_mass_shift-002",
+              "domain": "molecular_formula",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"g/mol\", \"value\": 1.60623807055}",
+              "error": {
+                "absolute": 0.00916321391000019,
+                "relative": 0.00567240722051505,
+                "signed": -0.00916321391000019
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-redox_free_energy-003",
+              "domain": "thermodynamics",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"kJ/mol\", \"value\": -1.12805082026}",
+              "error": {
+                "absolute": 4.37161311058,
+                "relative": 0.7948873177623955,
+                "signed": 4.37161311058
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-redox_free_energy-002",
+              "domain": "thermodynamics",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"kJ/mol\", \"value\": -7.65290730387}",
+              "error": {
+                "absolute": 0.16240459785000017,
+                "relative": 0.02078030920483903,
+                "signed": 0.16240459785000017
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-coupled_reactions-007",
+              "domain": "thermodynamics",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"kJ/mol\", \"value\": 46.0}",
+              "error": {
+                "absolute": 92.0,
+                "relative": 2.0,
+                "signed": 92.0
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-redox_free_energy-007",
+              "domain": "thermodynamics",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"kJ/mol\", \"value\": -16.033154962}",
+              "error": {
+                "absolute": 0.36935149840000037,
+                "relative": 0.022517991338196562,
+                "signed": 0.36935149840000037
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            }
+          ]
+        },
+        "accuracy_deltas": {
+          "domains": {
+            "acid_base": 0.0,
+            "enzyme_kinetics": 0.0,
+            "metabolic_stoichiometry": 0.0,
+            "molecular_formula": 0.0,
+            "thermodynamics": 0.0
+          },
+          "difficulties": {
+            "unclassified": 0.0
+          },
+          "answer_kinds": {
+            "numeric": 0.0
+          },
+          "domain_difficulties": {
+            "acid_base/unclassified": 0.0,
+            "enzyme_kinetics/unclassified": 0.0,
+            "metabolic_stoichiometry/unclassified": 0.0,
+            "molecular_formula/unclassified": 0.0,
+            "thermodynamics/unclassified": 0.0
+          }
+        },
+        "overall_accuracy_delta": 0.0,
+        "paired_items": [
+          {
+            "id": "biohalora-dev-20261208-buffer_neutralization-007",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-weak_acid_equilibrium-006",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-weak_acid_equilibrium-002",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-buffer_neutralization-002",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-hill_cooperativity-001",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-competitive_inhibition-004",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-hill_cooperativity-005",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-competitive_inhibition-008",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-sucrose_hydrolysis-010",
+            "base_correct": true,
+            "lora_correct": true
+          },
+          {
+            "id": "biohalora-dev-20261208-sucrose_hydrolysis-007",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-sucrose_hydrolysis-009",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-oxygen_limited_respiration-009",
+            "base_correct": true,
+            "lora_correct": true
+          },
+          {
+            "id": "biohalora-dev-20261208-isotope_mass_shift-009",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-isotope_mass_shift-005",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-isotope_mass_shift-003",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-isotope_mass_shift-002",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-redox_free_energy-003",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-redox_free_energy-002",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-coupled_reactions-007",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-redox_free_energy-007",
+            "base_correct": false,
+            "lora_correct": false
+          }
+        ]
+      },
+      {
+        "seed": 20261204,
+        "base_metadata": {
+          "adapter": null,
+          "adapter_sha256": null,
+          "attention": "sdpa",
+          "batched": true,
+          "checkpoint_sha256": null,
+          "code_sha256": "c3d904fffdd7f0aacfdd51cea7a8b29b22620fca59da658c5d9bbd8d223a68f1",
+          "count": 20,
+          "dataset_sha256": "632fde6bcd78c5cb86b2c3fb3f74d0fc02f8c764cf18279bd82b4acac28c29f2",
+          "dtype": "bfloat16",
+          "execution_state": "executed",
+          "exemplars": [],
+          "few_shot": 0,
+          "framework": "Halo 1.3.0",
+          "generation": {
+            "do_sample": true,
+            "max_new_tokens": 128,
+            "repetition_penalty": 1.0,
+            "temperature": 0.7,
+            "top_k": 0,
+            "top_p": 1.0
+          },
+          "gpu": "NVIDIA H200",
+          "halo_version": "1.3.0",
+          "local_files_only": true,
+          "model": "Qwen/Qwen3-4B-Instruct-2507",
+          "output": "/outputs/runs/dev-20261208/base-20261204.jsonl",
+          "peft_version": "0.22.0",
+          "per_example_seed": "sha256(seed:id)",
+          "predictions_sha256": "03173362a5b5371daaa070b8c39fc4d32558b2df288b8ac5d4881605c0c8826d",
+          "project": "BioHaloRa",
+          "prompts": "/devin/eval_prompts.jsonl",
+          "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+          "seed": 20261204,
+          "tokenizer_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+          "torch_version": "2.11.0+cu130",
+          "transformers_version": "5.24.1"
+        },
+        "lora_metadata": {
+          "adapter": "/outputs/runs/pipeline-007/sft/checkpoints/checkpoint-250",
+          "adapter_sha256": "b7adf8595f923d681613dc7a0dcf7a03c4695d4cf520594e6c594199915bdc93",
+          "attention": "sdpa",
+          "batched": true,
+          "checkpoint_sha256": null,
+          "code_sha256": "c3d904fffdd7f0aacfdd51cea7a8b29b22620fca59da658c5d9bbd8d223a68f1",
+          "count": 20,
+          "dataset_sha256": "632fde6bcd78c5cb86b2c3fb3f74d0fc02f8c764cf18279bd82b4acac28c29f2",
+          "dtype": "bfloat16",
+          "execution_state": "executed",
+          "exemplars": [],
+          "few_shot": 0,
+          "framework": "Halo 1.3.0",
+          "generation": {
+            "do_sample": true,
+            "max_new_tokens": 128,
+            "repetition_penalty": 1.0,
+            "temperature": 0.7,
+            "top_k": 0,
+            "top_p": 1.0
+          },
+          "gpu": "NVIDIA H200",
+          "halo_version": "1.3.0",
+          "local_files_only": true,
+          "model": "Qwen/Qwen3-4B-Instruct-2507",
+          "output": "/outputs/runs/dev-20261208/lora-20261204.jsonl",
+          "peft_version": "0.22.0",
+          "per_example_seed": "sha256(seed:id)",
+          "predictions_sha256": "e1175766036e345357d527d6ce00b86abfa6da03102edcc8335db78e41eaeb73",
+          "project": "BioHaloRa",
+          "prompts": "/devin/eval_prompts.jsonl",
+          "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+          "seed": 20261204,
+          "tokenizer_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+          "torch_version": "2.11.0+cu130",
+          "transformers_version": "5.24.1"
+        },
+        "base": {
+          "project": "BioHaloRa",
+          "overall": {
+            "count": 20,
+            "accuracy": 0.1,
+            "unit_correctness": 1.0,
+            "invalid_answer_rate": 0.0
+          },
+          "domains": {
+            "acid_base": {
+              "count": 4,
+              "accuracy": 0.0,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            },
+            "enzyme_kinetics": {
+              "count": 4,
+              "accuracy": 0.0,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            },
+            "metabolic_stoichiometry": {
+              "count": 4,
+              "accuracy": 0.5,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            },
+            "molecular_formula": {
+              "count": 4,
+              "accuracy": 0.0,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            },
+            "thermodynamics": {
+              "count": 4,
+              "accuracy": 0.0,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            }
+          },
+          "difficulties": {
+            "unclassified": {
+              "count": 20,
+              "accuracy": 0.1,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            }
+          },
+          "answer_kinds": {
+            "numeric": {
+              "count": 20,
+              "accuracy": 0.1,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            }
+          },
+          "invalid_assumptions": {
+            "count": 0,
+            "detected": 0,
+            "detection_rate": null,
+            "false_accepts": 0,
+            "reasons": {}
+          },
+          "numeric_errors": {
+            "count": 20,
+            "absolute": {
+              "count": 20,
+              "mean": 2.39314582358085,
+              "median": 0.2532366055599997,
+              "p90": 5.99870806916,
+              "max": 19.4033539276,
+              "min": 0.0
+            },
+            "relative": {
+              "count": 20,
+              "mean": 0.2715196555057807,
+              "median": 0.04578381293343839,
+              "p90": 1.0879488854398998,
+              "max": 2.0489256602485497,
+              "min": 0.0
+            }
+          },
+          "domain_difficulties": {
+            "acid_base/unclassified": {
+              "count": 4,
+              "accuracy": 0.0,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            },
+            "enzyme_kinetics/unclassified": {
+              "count": 4,
+              "accuracy": 0.0,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            },
+            "metabolic_stoichiometry/unclassified": {
+              "count": 4,
+              "accuracy": 0.5,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            },
+            "molecular_formula/unclassified": {
+              "count": 4,
+              "accuracy": 0.0,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            },
+            "thermodynamics/unclassified": {
+              "count": 4,
+              "accuracy": 0.0,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            }
+          },
+          "per_example": [
+            {
+              "id": "biohalora-dev-20261208-buffer_neutralization-007",
+              "domain": "acid_base",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": 5.78437500, \"unit\": \"pH\"}",
+              "error": {
+                "absolute": 0.2532366055599997,
+                "relative": 0.04578381293343839,
+                "signed": 0.2532366055599997
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-weak_acid_equilibrium-006",
+              "domain": "acid_base",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": 3.3874339, \"unit\": \"pH\"}",
+              "error": {
+                "absolute": 0.04289523328999989,
+                "relative": 0.012504699002121535,
+                "signed": -0.04289523328999989
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-weak_acid_equilibrium-002",
+              "domain": "acid_base",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": 3.1436728, \"unit\": \"pH\"}",
+              "error": {
+                "absolute": 0.08999914822999999,
+                "relative": 0.0278318733844546,
+                "signed": -0.08999914822999999
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-buffer_neutralization-002",
+              "domain": "acid_base",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": 5.2283786, \"unit\": \"pH\"}",
+              "error": {
+                "absolute": 0.28260188446,
+                "relative": 0.051279783199539145,
+                "signed": -0.28260188446
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-hill_cooperativity-001",
+              "domain": "enzyme_kinetics",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": 0.74403593, \"unit\": \"1\"}",
+              "error": {
+                "absolute": 0.08911921054600003,
+                "relative": 0.13607716507878767,
+                "signed": 0.08911921054600003
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-competitive_inhibition-004",
+              "domain": "enzyme_kinetics",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": 38.400000, \"unit\": \"uM/s\"}",
+              "error": {
+                "absolute": 1.7898305084999961,
+                "relative": 0.04888888888961718,
+                "signed": 1.7898305084999961
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-hill_cooperativity-005",
+              "domain": "enzyme_kinetics",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": 0.88448053, \"unit\": \"1\"}",
+              "error": {
+                "absolute": 0.460868373511,
+                "relative": 1.0879488854398998,
+                "signed": 0.460868373511
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-competitive_inhibition-008",
+              "domain": "enzyme_kinetics",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": 48.000000, \"unit\": \"uM/s\"}",
+              "error": {
+                "absolute": 19.4033539276,
+                "relative": 0.6785185185170058,
+                "signed": 19.4033539276
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-sucrose_hydrolysis-010",
+              "domain": "metabolic_stoichiometry",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": 17.1405, \"unit\": \"mmol\"}",
+              "error": {
+                "absolute": 0.0,
+                "relative": 0.0,
+                "signed": 0.0
+              },
+              "correct": true,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "correct",
+              "reward": 1.0
+            },
+            {
+              "id": "biohalora-dev-20261208-sucrose_hydrolysis-007",
+              "domain": "metabolic_stoichiometry",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": 42.537200, \"unit\": \"mmol\"}",
+              "error": {
+                "absolute": 0.04200000000000159,
+                "relative": 0.0009863971140839094,
+                "signed": -0.04200000000000159
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-sucrose_hydrolysis-009",
+              "domain": "metabolic_stoichiometry",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": 14.030000, \"unit\": \"mmol\"}",
+              "error": {
+                "absolute": 0.00039999999999906777,
+                "relative": 2.8511147858746346e-05,
+                "signed": 0.00039999999999906777
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-oxygen_limited_respiration-009",
+              "domain": "metabolic_stoichiometry",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": 22.29, \"unit\": \"mmol\"}",
+              "error": {
+                "absolute": 0.0,
+                "relative": 0.0,
+                "signed": 0.0
+              },
+              "correct": true,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "correct",
+              "reward": 1.0
+            },
+            {
+              "id": "biohalora-dev-20261208-isotope_mass_shift-009",
+              "domain": "molecular_formula",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": 6.8904305215, \"unit\": \"g/mol\"}",
+              "error": {
+                "absolute": 0.4990602220999998,
+                "relative": 0.07808344669794048,
+                "signed": 0.4990602220999998
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-isotope_mass_shift-005",
+              "domain": "molecular_formula",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": 2.61066047, \"unit\": \"g/mol\"}",
+              "error": {
+                "absolute": 0.08220628561999987,
+                "relative": 0.03251246794497785,
+                "signed": 0.08220628561999987
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-isotope_mass_shift-003",
+              "domain": "molecular_formula",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": 5.71275347, \"unit\": \"g/mol\"}",
+              "error": {
+                "absolute": 0.006369089899999736,
+                "relative": 0.001113648087323224,
+                "signed": -0.006369089899999736
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-isotope_mass_shift-002",
+              "domain": "molecular_formula",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": 1.60436593, \"unit\": \"g/mol\"}",
+              "error": {
+                "absolute": 0.011035354460000146,
+                "relative": 0.006831339411550034,
+                "signed": -0.011035354460000146
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-redox_free_energy-003",
+              "domain": "thermodynamics",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": -11.498372, \"unit\": \"kJ/mol\"}",
+              "error": {
+                "absolute": 5.99870806916,
+                "relative": 1.090740842457946,
+                "signed": -5.99870806916
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-redox_free_energy-002",
+              "domain": "thermodynamics",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": -23.828305, \"unit\": \"kJ/mol\"}",
+              "error": {
+                "absolute": 16.01299309828,
+                "relative": 2.0489256602485497,
+                "signed": -16.01299309828
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-coupled_reactions-007",
+              "domain": "thermodynamics",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": -48.250000, \"unit\": \"kJ/mol\"}",
+              "error": {
+                "absolute": 2.25,
+                "relative": 0.04891304347826087,
+                "signed": -2.25
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-redox_free_energy-007",
+              "domain": "thermodynamics",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"value\": -15.854267, \"unit\": \"kJ/mol\"}",
+              "error": {
+                "absolute": 0.5482394604000014,
+                "relative": 0.033424127082260065,
+                "signed": 0.5482394604000014
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            }
+          ]
+        },
+        "lora": {
+          "project": "BioHaloRa",
+          "overall": {
+            "count": 20,
+            "accuracy": 0.15,
+            "unit_correctness": 1.0,
+            "invalid_answer_rate": 0.0
+          },
+          "domains": {
+            "acid_base": {
+              "count": 4,
+              "accuracy": 0.0,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            },
+            "enzyme_kinetics": {
+              "count": 4,
+              "accuracy": 0.0,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            },
+            "metabolic_stoichiometry": {
+              "count": 4,
+              "accuracy": 0.75,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            },
+            "molecular_formula": {
+              "count": 4,
+              "accuracy": 0.0,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            },
+            "thermodynamics": {
+              "count": 4,
+              "accuracy": 0.0,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            }
+          },
+          "difficulties": {
+            "unclassified": {
+              "count": 20,
+              "accuracy": 0.15,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            }
+          },
+          "answer_kinds": {
+            "numeric": {
+              "count": 20,
+              "accuracy": 0.15,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            }
+          },
+          "invalid_assumptions": {
+            "count": 0,
+            "detected": 0,
+            "detection_rate": null,
+            "false_accepts": 0,
+            "reasons": {}
+          },
+          "numeric_errors": {
+            "count": 20,
+            "absolute": {
+              "count": 20,
+              "mean": 7.583492846349751,
+              "median": 0.29505213237999994,
+              "p90": 11.959780377599998,
+              "max": 96.5,
+              "min": 0.0
+            },
+            "relative": {
+              "count": 20,
+              "mean": 0.3519048426179753,
+              "median": 0.052386501600909706,
+              "p90": 0.9035492696192836,
+              "max": 2.097826086956522,
+              "min": 0.0
+            }
+          },
+          "domain_difficulties": {
+            "acid_base/unclassified": {
+              "count": 4,
+              "accuracy": 0.0,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            },
+            "enzyme_kinetics/unclassified": {
+              "count": 4,
+              "accuracy": 0.0,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            },
+            "metabolic_stoichiometry/unclassified": {
+              "count": 4,
+              "accuracy": 0.75,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            },
+            "molecular_formula/unclassified": {
+              "count": 4,
+              "accuracy": 0.0,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            },
+            "thermodynamics/unclassified": {
+              "count": 4,
+              "accuracy": 0.0,
+              "unit_correctness": 1.0,
+              "invalid_answer_rate": 0.0
+            }
+          },
+          "per_example": [
+            {
+              "id": "biohalora-dev-20261208-buffer_neutralization-007",
+              "domain": "acid_base",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"pH\", \"value\": 5.81808458932}",
+              "error": {
+                "absolute": 0.2869461948799996,
+                "relative": 0.05187832493369594,
+                "signed": 0.2869461948799996
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-weak_acid_equilibrium-006",
+              "domain": "acid_base",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"pH\", \"value\": 3.38609668593}",
+              "error": {
+                "absolute": 0.04423244735999976,
+                "relative": 0.012894519925432576,
+                "signed": -0.04423244735999976
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-weak_acid_equilibrium-002",
+              "domain": "acid_base",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"pH\", \"value\": 3.52872408061}",
+              "error": {
+                "absolute": 0.29505213237999994,
+                "relative": 0.091243681209376,
+                "signed": 0.29505213237999994
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-buffer_neutralization-002",
+              "domain": "acid_base",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"pH\", \"value\": 5.32891251072}",
+              "error": {
+                "absolute": 0.18206797373999972,
+                "relative": 0.033037310557241045,
+                "signed": -0.18206797373999972
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-hill_cooperativity-001",
+              "domain": "enzyme_kinetics",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"1\", \"value\": 0.834850751879}",
+              "error": {
+                "absolute": 0.17993403242500006,
+                "relative": 0.2747433789368058,
+                "signed": 0.17993403242500006
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-competitive_inhibition-004",
+              "domain": "enzyme_kinetics",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\":\"uM/s\",\"value\":48.5699498691}",
+              "error": {
+                "absolute": 11.959780377599998,
+                "relative": 0.3266791862402268,
+                "signed": 11.959780377599998
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-hill_cooperativity-005",
+              "domain": "enzyme_kinetics",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"1\", \"value\": 0.801062147003}",
+              "error": {
+                "absolute": 0.377449990514,
+                "relative": 0.8910272869466184,
+                "signed": 0.377449990514
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-competitive_inhibition-008",
+              "domain": "enzyme_kinetics",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"uM/s\", \"value\": 51.3020833333}",
+              "error": {
+                "absolute": 22.7054372609,
+                "relative": 0.7939895190301394,
+                "signed": 22.7054372609
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-sucrose_hydrolysis-010",
+              "domain": "metabolic_stoichiometry",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"mmol\", \"value\": 17.1405}",
+              "error": {
+                "absolute": 0.0,
+                "relative": 0.0,
+                "signed": 0.0
+              },
+              "correct": true,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "correct",
+              "reward": 1.0
+            },
+            {
+              "id": "biohalora-dev-20261208-sucrose_hydrolysis-007",
+              "domain": "metabolic_stoichiometry",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"mmol\", \"value\": 42.5792}",
+              "error": {
+                "absolute": 0.0,
+                "relative": 0.0,
+                "signed": 0.0
+              },
+              "correct": true,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "correct",
+              "reward": 1.0
+            },
+            {
+              "id": "biohalora-dev-20261208-sucrose_hydrolysis-009",
+              "domain": "metabolic_stoichiometry",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"mmol\", \"value\": 8.69916}",
+              "error": {
+                "absolute": 5.330440000000001,
+                "relative": 0.3799424074813253,
+                "signed": -5.330440000000001
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-oxygen_limited_respiration-009",
+              "domain": "metabolic_stoichiometry",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"mmol\", \"value\": 22.29}",
+              "error": {
+                "absolute": 0.0,
+                "relative": 0.0,
+                "signed": 0.0
+              },
+              "correct": true,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "correct",
+              "reward": 1.0
+            },
+            {
+              "id": "biohalora-dev-20261208-isotope_mass_shift-009",
+              "domain": "molecular_formula",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"g/mol\", \"value\": 6.60523935963}",
+              "error": {
+                "absolute": 0.21386906022999952,
+                "relative": 0.03346216072789224,
+                "signed": 0.21386906022999952
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-isotope_mass_shift-005",
+              "domain": "molecular_formula",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"g/mol\", \"value\": 2.52807709918}",
+              "error": {
+                "absolute": 0.0003770852000002378,
+                "relative": 0.00014913665524562492,
+                "signed": -0.0003770852000002378
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-isotope_mass_shift-003",
+              "domain": "molecular_formula",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"g/mol\", \"value\": 5.41951773676}",
+              "error": {
+                "absolute": 0.29960482314000014,
+                "relative": 0.052386501600909706,
+                "signed": -0.29960482314000014
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-isotope_mass_shift-002",
+              "domain": "molecular_formula",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"g/mol\", \"value\": 1.60582273704}",
+              "error": {
+                "absolute": 0.009578547420000083,
+                "relative": 0.005929515787900355,
+                "signed": -0.009578547420000083
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-redox_free_energy-003",
+              "domain": "thermodynamics",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"kJ/mol\", \"value\": -11.373510537}",
+              "error": {
+                "absolute": 5.87384660616,
+                "relative": 1.068037371014932,
+                "signed": -5.87384660616
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-redox_free_energy-002",
+              "domain": "thermodynamics",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"kJ/mol\", \"value\": -0.753792541074}",
+              "error": {
+                "absolute": 7.061519360646001,
+                "relative": 0.9035492696192836,
+                "signed": 7.061519360646001
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-coupled_reactions-007",
+              "domain": "thermodynamics",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"kJ/mol\", \"value\": 50.5}",
+              "error": {
+                "absolute": 96.5,
+                "relative": 2.097826086956522,
+                "signed": 96.5
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            },
+            {
+              "id": "biohalora-dev-20261208-redox_free_energy-007",
+              "domain": "thermodynamics",
+              "difficulty": "unclassified",
+              "answer_kind": "numeric",
+              "response": "{\"unit\": \"kJ/mol\", \"value\": -16.052785426}",
+              "error": {
+                "absolute": 0.3497210344000017,
+                "relative": 0.021321194735958247,
+                "signed": 0.3497210344000017
+              },
+              "correct": false,
+              "unit_correct": true,
+              "invalid": false,
+              "reason": "value_mismatch",
+              "reward": 0.0
+            }
+          ]
+        },
+        "accuracy_deltas": {
+          "domains": {
+            "acid_base": 0.0,
+            "enzyme_kinetics": 0.0,
+            "metabolic_stoichiometry": 0.25,
+            "molecular_formula": 0.0,
+            "thermodynamics": 0.0
+          },
+          "difficulties": {
+            "unclassified": 0.04999999999999999
+          },
+          "answer_kinds": {
+            "numeric": 0.04999999999999999
+          },
+          "domain_difficulties": {
+            "acid_base/unclassified": 0.0,
+            "enzyme_kinetics/unclassified": 0.0,
+            "metabolic_stoichiometry/unclassified": 0.25,
+            "molecular_formula/unclassified": 0.0,
+            "thermodynamics/unclassified": 0.0
+          }
+        },
+        "overall_accuracy_delta": 0.04999999999999999,
+        "paired_items": [
+          {
+            "id": "biohalora-dev-20261208-buffer_neutralization-007",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-weak_acid_equilibrium-006",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-weak_acid_equilibrium-002",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-buffer_neutralization-002",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-hill_cooperativity-001",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-competitive_inhibition-004",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-hill_cooperativity-005",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-competitive_inhibition-008",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-sucrose_hydrolysis-010",
+            "base_correct": true,
+            "lora_correct": true
+          },
+          {
+            "id": "biohalora-dev-20261208-sucrose_hydrolysis-007",
+            "base_correct": false,
+            "lora_correct": true
+          },
+          {
+            "id": "biohalora-dev-20261208-sucrose_hydrolysis-009",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-oxygen_limited_respiration-009",
+            "base_correct": true,
+            "lora_correct": true
+          },
+          {
+            "id": "biohalora-dev-20261208-isotope_mass_shift-009",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-isotope_mass_shift-005",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-isotope_mass_shift-003",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-isotope_mass_shift-002",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-redox_free_energy-003",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-redox_free_energy-002",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-coupled_reactions-007",
+            "base_correct": false,
+            "lora_correct": false
+          },
+          {
+            "id": "biohalora-dev-20261208-redox_free_energy-007",
+            "base_correct": false,
+            "lora_correct": false
+          }
+        ]
+      }
+    ]
+  },
+  "tool_evaluation": {
+    "dataset": "dev-20261208",
+    "items": 20,
+    "seeds": [
+      20261202,
+      20261203,
+      20261204
+    ],
+    "standalone_base_accuracy": 0.1,
+    "standalone_v2_accuracy": 0.11666666666666667,
+    "delta": 0.016666666666666663,
+    "deterministic_solver_accuracy": 1.0,
+    "v2_plus_tools_accuracy": 1.0,
+    "tool_parse_failures": 0,
+    "note": "Independent 20-item development sample. Standalone values from three inference seeds on one adapter; tool modes use the natural-language parser plus independent solver and do not require the model when parsing succeeds."
+  }
+}

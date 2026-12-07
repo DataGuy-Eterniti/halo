@@ -5,8 +5,8 @@
 - [x] V1/V2 adapters, predictions, telemetry and summaries preserved.
 - [x] Confirmatory set frozen; 100 items, all reference-verified, unique IDs.
 - [x] Confirmatory base-vs-V2 evaluation: 9.00% vs 10.33% (+1.33 points; SD 2.52).
-- [x] Tool-assisted evaluation: deterministic solver 100%, V2+tools 100%,
-  standalone V2 10.33% on 100 confirmatory items.
+- [x] Development-sample tool evaluation: base 10.00%, V2 11.67%, deterministic
+  solver 100%, V2+tools 100% on 20 independent development items.
 - [x] Natural-language parser and abstention paths.
 - [x] Local zero-dependency demo; GET `/`, POST `/api/solve`, GET `/api/results` tested.
 - [x] Model/dataset cards, writeup and X-post drafts, demo script.

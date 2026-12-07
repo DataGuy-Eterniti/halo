@@ -82,12 +82,13 @@ notes: Private draft. V2 was preselected before confirmatory evaluation; no mode
   was tuned or replaced using confirmatory results. V1/V2 adapters, predictions and
   summaries are preserved. The local verifier-first demo is functional; public checkpoint,
   dataset, writeup and X post are not published; no public submission was made.
-limitations: Confirmatory delta is +1.33 points (SD 2.52 across inference seeds; per-seed
-  -1.0 to +4.0), so no significant improvement claim. Standalone V2 is weak (10.33%);
-  the deterministic tool-assisted system reaches 100% on the same templated 100-item
-  set, which is a negative result for standalone LLM arithmetic. Synthetic template
-  data; uncalibrated difficulty; V2 does not improve the frozen scientific holdout.
-  Public artifacts and clean-checkout GPU reproduction are pending.
+limitations: Confirmatory model delta is +1.33 points (SD 2.52; per-seed -1.0 to +4.0),
+  so no significant improvement claim. On an independent 20-item development sample,
+  standalone base was 10.00% and V2 11.67%, while the deterministic solver and V2+tools
+  each reached 100%; this is a negative result for standalone LLM arithmetic and is
+  not a confirmatory model claim. Synthetic template data; uncalibrated difficulty;
+  V2 does not improve the frozen scientific holdout. Public artifacts and clean-checkout
+  GPU reproduction are pending.
 extra:
   model: Qwen/Qwen3-4B-Instruct-2507
   final_candidate: BioHaloRa-V2
@@ -104,3 +105,9 @@ extra:
   standalone_v2_confirmatory: '0.10333333333333333'
   demo: demo/app.py
   release_manifest: release/adapter-manifest.json
+  tool_eval_sample: dev-20261208
+  tool_eval_items: '20'
+  dev_base_accuracy: '0.1'
+  dev_v2_accuracy: '0.11666666666666667'
+  tool_system_note: deterministic parser plus independent solver on development items;
+    model not required when parsing succeeds

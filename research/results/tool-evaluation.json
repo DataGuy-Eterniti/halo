@@ -1,10 +1,16 @@
 {
-  "dataset": "confirmatory-20261207",
-  "items": 100,
-  "standalone_base_accuracy": 0.09,
-  "standalone_v2_accuracy": 0.10333333333333333,
+  "dataset": "dev-20261208",
+  "items": 20,
+  "seeds": [
+    20261202,
+    20261203,
+    20261204
+  ],
+  "standalone_base_accuracy": 0.1,
+  "standalone_v2_accuracy": 0.11666666666666667,
+  "delta": 0.016666666666666663,
   "deterministic_solver_accuracy": 1.0,
   "v2_plus_tools_accuracy": 1.0,
   "tool_parse_failures": 0,
-  "note": "Tools use the natural-language parser plus independent solver; the model is not required when parsing succeeds. Model standalone values are from the frozen three-seed paired evaluation."
+  "note": "Independent 20-item development sample. Standalone values from three inference seeds on one adapter; tool modes use the natural-language parser plus independent solver and do not require the model when parsing succeeds."
 }
