@@ -19,7 +19,7 @@ TRAIN_FILES = (
     "biohalora/conventions.py", "biohalora/training.py", "biohalora/telemetry.py",
 )
 PIPELINE_FILES = TRAIN_FILES + (
-    "biohalora/pipeline.py",
+    "biohalora/pipeline.py", "biohalora/failure_analysis.py",
     "biohalora/configs/sft_lora_v2.yaml", "biohalora/data/phase2b/train_sft_v2.jsonl",
     "biohalora/evaluate.py", "biohalora/compare.py", "biohalora/experiment.py",
     "biohalora/data/eval.jsonl", "biohalora/data/eval_prompts.jsonl",
@@ -76,7 +76,8 @@ def prepare(output, kind, source_commit=None):
             local_overlay = {"biohalora/cache.py", "biohalora/conventions.py",
                              "biohalora/runtime_check.py", "biohalora/training.py",
                              "biohalora/telemetry.py", "biohalora/pipeline.py",
-                             "biohalora/evaluate.py", "biohalora/configs/sft_lora_v2.yaml",
+                             "biohalora/evaluate.py", "biohalora/failure_analysis.py",
+                             "biohalora/configs/sft_lora_v2.yaml",
                              "biohalora/data/phase2b/train_sft_v2.jsonl"}
             original = None if name in local_overlay else pinned(name)
             content = (ROOT / name).read_bytes().replace(b"\r\n", b"\n") if name in local_overlay else original

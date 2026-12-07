@@ -65,7 +65,10 @@ artifacts:
 - research/figures
 - research/confirmatory-20261207
 - demo
+- release
 - competition/eval_confirmatory.sh
+- competition/DEMO_SCRIPT.md
+- competition/RELEASE_CHECKLIST.md
 - biohalora/MODEL_CARD.md
 - biohalora/DATASET_CARD.md
 agents:
@@ -77,13 +80,14 @@ agents:
   model: Nebius DeepSeek V4.1 Flash 1017 Fast
 notes: Private draft. V2 was preselected before confirmatory evaluation; no model
   was tuned or replaced using confirmatory results. V1/V2 adapters, predictions and
-  summaries are preserved. Public checkpoint, dataset, writeup and X post are not
-  published; no public submission was made.
+  summaries are preserved. The local verifier-first demo is functional; public checkpoint,
+  dataset, writeup and X post are not published; no public submission was made.
 limitations: Confirmatory delta is +1.33 points (SD 2.52 across inference seeds; per-seed
-  -1.0 to +4.0), so no significant improvement claim. Synthetic template data; uncalibrated
-  difficulty; V2 does not improve the frozen scientific holdout and remains weak on
-  numerical and invalid-assumption reasoning. Public artifacts and clean-checkout
-  reproduction are pending.
+  -1.0 to +4.0), so no significant improvement claim. Standalone V2 is weak (10.33%);
+  the deterministic tool-assisted system reaches 100% on the same templated 100-item
+  set, which is a negative result for standalone LLM arithmetic. Synthetic template
+  data; uncalibrated difficulty; V2 does not improve the frozen scientific holdout.
+  Public artifacts and clean-checkout GPU reproduction are pending.
 extra:
   model: Qwen/Qwen3-4B-Instruct-2507
   final_candidate: BioHaloRa-V2
@@ -95,3 +99,8 @@ extra:
   confirmatory_prompts_sha256: 254e25aff7548935bac185568450fadf1a159d2f7c190d2d0df21f4002695780
   gpu_hours_used: '3.31'
   public_release_status: pending explicit authorization
+  tool_assisted_accuracy: '1.0'
+  deterministic_solver_accuracy: '1.0'
+  standalone_v2_confirmatory: '0.10333333333333333'
+  demo: demo/app.py
+  release_manifest: release/adapter-manifest.json

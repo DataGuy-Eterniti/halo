@@ -1,0 +1,57 @@
+{
+  "project": "BioHaloRa",
+  "candidate": "V2",
+  "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+  "base_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "remote": "hf://buckets/Eterniti/biohalora-runs/runs/pipeline-007/sft/checkpoints/checkpoint-250",
+  "training": "Halo 1.3.0 SFT, 2 epochs, 250 steps, LoRA r=64 alpha=128, seed 20261202",
+  "license_status": "base model Apache-2.0 verified; adapter release pending participant authorization",
+  "persist_manifest": {
+    "project": "BioHaloRa",
+    "source": "/outputs/runs/pipeline-007/sft/checkpoints/checkpoint-250",
+    "target": "hf://buckets/Eterniti/biohalora-runs/pipeline/pipeline-007/adapter",
+    "file_count": 10,
+    "files": {
+      "README.md": {
+        "sha256": "b0261a72f17e71a27eeba421a05125441ab71203f32920386fb36a18c473f672",
+        "bytes": 5227
+      },
+      "adapter_config.json": {
+        "sha256": "25d2fb85a42761e75926ba0151ca16134bec45c0dc6a851ddb12c8ac15bbcf2b",
+        "bytes": 1246
+      },
+      "adapter_model.safetensors": {
+        "sha256": "842bbff35a8e7d8886b83a1e62b9716871732b5317780b255a18b6c812d78a34",
+        "bytes": 264309400
+      },
+      "chat_template.jinja": {
+        "sha256": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+        "bytes": 2630
+      },
+      "optimizer.pt": {
+        "sha256": "9ccd64918b7b3f73c7ac0e26ac74bb461ac69f169b21e5d2c6bd4fb74e855c29",
+        "bytes": 528822355
+      },
+      "rng_state.pth": {
+        "sha256": "1f2f0c26434b4e6664df2b0bb96565883039d18e4daf0a39f1219cc3c5b00880",
+        "bytes": 14709
+      },
+      "scheduler.pt": {
+        "sha256": "3fb4e8a4ca1a8bc5683dd2f880bda5c157dbf148267d4518b7fcfe662a459ed2",
+        "bytes": 1465
+      },
+      "tokenizer.json": {
+        "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506",
+        "bytes": 11422650
+      },
+      "tokenizer_config.json": {
+        "sha256": "ab6bf168ef9bf5117d62a45011a97b78f0f2e25af6901225508fcc55f6fcdade",
+        "bytes": 694
+      },
+      "trainer_state.json": {
+        "sha256": "9b2c5db56e314743c463c4368febfc3d3dc3b945d9ccfa6323c614aed86d60ff",
+        "bytes": 93878
+      }
+    }
+  }
+}

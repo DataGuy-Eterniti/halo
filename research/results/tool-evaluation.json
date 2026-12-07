@@ -1,0 +1,10 @@
+{
+  "dataset": "confirmatory-20261207",
+  "items": 100,
+  "standalone_base_accuracy": 0.09,
+  "standalone_v2_accuracy": 0.10333333333333333,
+  "deterministic_solver_accuracy": 1.0,
+  "v2_plus_tools_accuracy": 1.0,
+  "tool_parse_failures": 0,
+  "note": "Tools use the natural-language parser plus independent solver; the model is not required when parsing succeeds. Model standalone values are from the frozen three-seed paired evaluation."
+}

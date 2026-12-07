@@ -31,14 +31,14 @@ REQUIRED = {
 }
 
 KEYWORDS = {
-    "michaelis_menten": ("michaelis", "menten", "vmax", "km"),
+    "michaelis_menten": ("michaelis", "menten"),
     "competitive_inhibition": ("competitive", "inhibitor", "ki"),
     "hill_cooperativity": ("hill", "cooperativ"),
     "turnover_number": ("turnover", "kcat"),
     "enthalpy_entropy": ("enthalpy", "entropy", "gibbs"),
     "reaction_quotient": ("reaction quotient", "quotient"),
     "redox_free_energy": ("redox", "cell potential", "faraday"),
-    "coupled_reactions": ("coupled", "coupling"),
+    "coupled_reactions": ("coupled", "coupling", "couples"),
     "molar_mass": ("molar mass",),
     "carbon_mass_fraction": ("carbon mass fraction", "mass fraction"),
     "degree_unsaturation": ("unsaturation", "dbe"),
@@ -49,8 +49,38 @@ KEYWORDS = {
     "buffer_neutralization": ("neutralization", "strong base"),
     "alcohol_fermentation": ("alcohol fermentation", "ethanol"),
     "lactate_fermentation": ("lactic", "lactate fermentation"),
-    "oxygen_limited_respiration": ("oxygen limited", "respiration"),
+    "oxygen_limited_respiration": ("oxygen limited", "respiration", "o2 is", "maximum co2"),
     "sucrose_hydrolysis": ("sucrose", "hydrolysis"),
+}
+
+
+NUM = r"([-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)"
+PATTERNS = {
+    "competitive_inhibition": [("vmax", r"Vmax\s*=\s*" + NUM), ("km", r"Km\s*=\s*" + NUM),
+                               ("substrate", r"\bS\s*=\s*" + NUM),
+                               ("inhibitor", r"inhibitor\s*=\s*" + NUM),
+                               ("ki", r"Ki\s*=\s*" + NUM)],
+    "hill_cooperativity": [("hill_n", r"coefficient\s+" + NUM),
+                           ("half_saturation", r"half-saturation concentration\s+" + NUM),
+                           ("substrate", r"substrate\s+" + NUM)],
+    "redox_free_energy": [("electrons", r"moves\s+" + NUM + r"\s+electrons"),
+                          ("potential", r"cell potential\s+" + NUM + r"\s*V")],
+    "coupled_reactions": [("cost", r"costs\s+" + NUM + r"\s*kJ/mol"),
+                          ("count", r"couples to\s+" + NUM + r"\s+cop"),
+                          ("release", r"releasing\s+" + NUM + r"\s*kJ/mol")],
+    "isotope_mass_shift": [("sites", r"has\s+" + NUM + r"\s+carbon sites"),
+                           ("fraction", r"probability\s+" + NUM),
+                           ("increment", r"increment per replacement is\s+" + NUM)],
+    "weak_acid_equilibrium": [("concentration", r"concentration\s+" + NUM + r"\s*M"),
+                              ("ka", r"Ka\s*=\s*" + NUM)],
+    "buffer_neutralization": [("acid", r"contains\s+" + NUM + r"\s*mmol HA"),
+                              ("base", r"and\s+" + NUM + r"\s*mmol A-"),
+                              ("pka", r"pKa\s*=\s*" + NUM),
+                              ("added", r"Add\s+" + NUM + r"\s*mmol")],
+    "oxygen_limited_respiration": [("glucose", r"glucose is\s+" + NUM + r"\s*mmol"),
+                                   ("oxygen", r"O2 is\s+" + NUM + r"\s*mmol")],
+    "sucrose_hydrolysis": [("sucrose", r"Starting with\s+" + NUM + r"\s*mmol sucrose"),
+                           ("fraction", r"fraction\s+" + NUM)],
 }
 
 
@@ -59,6 +89,7 @@ class ParsedProblem:
     family: str
     parameters: dict
     domain: str | None
+    extraction: str = "explicit"
 
 
 def identify_family(text, domain=None):
@@ -66,8 +97,17 @@ def identify_family(text, domain=None):
     explicit = re.search(r"\bfamily\s*=\s*([a-z_]+)", lowered)
     if explicit and explicit.group(1) in REQUIRED:
         return explicit.group(1)
-    for family, words in KEYWORDS.items():
-        if any(word in lowered for word in words):
+    priority = (
+        "competitive_inhibition", "buffer_neutralization", "weak_acid_equilibrium",
+        "strong_acid_ph", "buffer_ph", "michaelis_menten", "hill_cooperativity",
+        "turnover_number", "enthalpy_entropy", "reaction_quotient",
+        "redox_free_energy", "coupled_reactions", "molar_mass",
+        "carbon_mass_fraction", "degree_unsaturation", "isotope_mass_shift",
+        "oxygen_limited_respiration", "alcohol_fermentation",
+        "lactate_fermentation", "sucrose_hydrolysis",
+    )
+    for family in priority:
+        if any(word in lowered for word in KEYWORDS[family]):
             return family
     raise ValueError("Could not identify the problem family; add family=<name> and key=value inputs.")
 
@@ -76,10 +116,26 @@ def parse_problem(text, domain=None):
     family = identify_family(text, domain)
     parameters = {key: float(value) for key, value in re.findall(
         r"\b([a-zA-Z_]+)\s*=\s*([-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)", text)}
+    extraction = "explicit key=value"
+    if family == "degree_unsaturation":
+        formula = re.search(r"\bC(\d+)H(\d+)(?:N(\d+))?O\d+\b", text)
+        if formula:
+            parameters.update({"carbon": float(formula.group(1)), "hydrogen": float(formula.group(2)),
+                               "nitrogen": float(formula.group(3) or 0)})
+            extraction = "molecular formula"
+    for key, pattern in PATTERNS.get(family, []):
+        if key in parameters:
+            continue
+        match = re.search(pattern, text)
+        if match:
+            parameters[key] = float(match.group(1))
+            extraction = "natural-language pattern"
+    if family == "coupled_reactions" and parameters.get("release", 0) > 0:
+        parameters["release"] = -parameters["release"]
     missing = [key for key in REQUIRED[family] if key not in parameters]
     if missing:
         raise ValueError(f"Missing explicit parameters for {family}: {', '.join(missing)}")
-    return ParsedProblem(family, parameters, domain)
+    return ParsedProblem(family, parameters, domain, extraction)
 
 
 def deterministic_answer(text, domain=None):
@@ -89,6 +145,7 @@ def deterministic_answer(text, domain=None):
     return {
         "family": problem.family,
         "parameters": problem.parameters,
+        "extraction": problem.extraction,
         "answer": reference,
         "verification": "independently computed by biohalora.reference"
         if verified else "independently computed invalid-assumption decision",
