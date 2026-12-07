@@ -1,0 +1,24 @@
+{
+  "project": "BioHaloRa",
+  "provider": "nebius",
+  "model": "Qwen/Qwen3.8-27B",
+  "status": "provider_timeout",
+  "successful_probe": {
+    "content": "{\"value\": 4, \"unit\": \"1\"}",
+    "prompt_tokens": 73,
+    "completion_tokens": 137,
+    "reasoning_tokens": 123,
+    "total_tokens": 210,
+    "valid_json": true
+  },
+  "pilot_attempts": [
+    {"limit": 100, "concurrency": 8, "timeout_s": 180, "accepted": 0, "error": "WinError 10060"},
+    {"limit": 10, "concurrency": 2, "timeout_s": 240, "accepted": 0, "error": "WinError 10060"}
+  ],
+  "accepted_trajectories": 0,
+  "rejection_reasons": {},
+  "cost_usd": null,
+  "cost_basis": "token usage recorded for the successful probe; concurrent pilot requests timed out before producing trajectories",
+  "providers_configured": {"nebius": true, "mistral": false, "baseten": false, "openrouter": false, "nvidia": false},
+  "interpretation": "Provider adapters, pilot sampling, resumability and independent validation are implemented and unit-tested. The live concurrent pilot did not complete because the provider connection timed out; no scientific acceptance rate is claimed."
+}
