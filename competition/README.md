@@ -11,7 +11,9 @@ BioHaloRa submission.
 
 Scientific code and cards live under `biohalora/`:
 `verified_supervision.py`, `reference.py`, `failure_analysis.py`,
-`MODEL_CARD.md`, `DATASET_CARD.md`.
+`assistant.py`, `MODEL_CARD.md`, `DATASET_CARD.md`.
+The Space-compatible demo is `demo/app.py`; the confirmatory evaluator is
+`competition/eval_confirmatory.sh`.
 
 The V1 and V2 adapters, predictions, telemetry and summaries are preserved in the
 private Hugging Face run bucket. Nothing in this package has been published.

@@ -3,8 +3,9 @@ track: ft-hf
 partner_tracks: []
 title: 'BioHaloRa: verifiable biochemical reasoning'
 description: BioHaloRa post-trains Qwen3-4B-Instruct-2507 with Halo 1.3.0 LoRA for
-  verifiable biochemical reasoning. V2 uses 2,000 independently reference-verified
-  targets, two epochs, and paired three-seed evaluation; it is the selected candidate.
+  verifiable biochemical reasoning. V2 was preselected before the frozen 100-item
+  confirmatory evaluation; it uses 2,000 independently reference-verified targets
+  and two epochs.
 base_commit: e4048dd7cbbfbc71dacf58281fa0f9063675af9f
 run:
   command: ''
@@ -13,23 +14,25 @@ run:
   hardware: H200
   minutes: 90
 result:
-  metric: mean accuracy across frozen scientific, scientific challenge and general
-    reasoning sets
+  metric: confirmatory scientific accuracy (base versus BioHaloRa-V2)
   unit: fraction
-  baseline: 0.06055555555555556
-  value: 0.13666666666666666
+  baseline: 0.09
+  value: 0.10333333333333333
   repeats: 3
   seed: 20261202
-  conditions: BioHaloRa-V2 adapter; three inference seeds per item; exploratory because
-    the evaluation sets were previously observed
+  conditions: 100-item frozen confirmatory set; identical prompts and decoding; three
+    inference seeds on one adapter, not independent training replicas
   points:
-  - label: frozen scientific
+  - label: confirmatory base vs V2
+    baseline: 0.09
+    value: 0.10333333333333333
+  - label: frozen scientific (exploratory)
     baseline: 0.08
     value: 0.08
-  - label: scientific challenge
+  - label: scientific challenge (exploratory)
     baseline: 0.08166666666666667
     value: 0.10333333333333333
-  - label: general reasoning
+  - label: general reasoning (exploratory)
     baseline: 0.02
     value: 0.22666666666666668
 optimization:
@@ -46,7 +49,7 @@ finetune:
   dataset: ''
   dataset_code: biohalora/verified_supervision.py
   generated_with: []
-  eval_command: ''
+  eval_command: bash competition/eval_confirmatory.sh
   eval_data: research/confirmatory-20261207/eval.jsonl
   post: ''
 partner:
@@ -61,6 +64,8 @@ artifacts:
 - research/results
 - research/figures
 - research/confirmatory-20261207
+- demo
+- competition/eval_confirmatory.sh
 - biohalora/MODEL_CARD.md
 - biohalora/DATASET_CARD.md
 agents:
@@ -70,18 +75,23 @@ agents:
   model: '5.5'
 - name: OpenCode
   model: Nebius DeepSeek V4.1 Flash 1017 Fast
-notes: Private draft. V2 is the selected candidate; V1 and V2 adapters, predictions
-  and summaries are preserved. Public checkpoint, dataset, writeup and X post are
-  not published; no public submission was made.
-limitations: Synthetic template data; uncalibrated difficulty; three inference seeds
-  are not independent training replicas; V2 does not improve the frozen scientific
-  holdout and remains weak on numerical and invalid-assumption reasoning. The confirmatory
-  set is frozen but not yet evaluated.
+notes: Private draft. V2 was preselected before confirmatory evaluation; no model
+  was tuned or replaced using confirmatory results. V1/V2 adapters, predictions and
+  summaries are preserved. Public checkpoint, dataset, writeup and X post are not
+  published; no public submission was made.
+limitations: Confirmatory delta is +1.33 points (SD 2.52 across inference seeds; per-seed
+  -1.0 to +4.0), so no significant improvement claim. Synthetic template data; uncalibrated
+  difficulty; V2 does not improve the frozen scientific holdout and remains weak on
+  numerical and invalid-assumption reasoning. Public artifacts and clean-checkout
+  reproduction are pending.
 extra:
   model: Qwen/Qwen3-4B-Instruct-2507
   final_candidate: BioHaloRa-V2
   confirmatory_items: '100'
-  confirmatory_eval_sha256: d3ee9fd3adfc1cbc86d2a0f6b85b99205209dda380ed20a74af08696156c0464
-  confirmatory_prompts_sha256: d12b86af14de9bed323d58735903027d2634ce962697938d27edfeadc988e892
-  gpu_hours_used: '3.03'
+  confirmatory_base_accuracy: '0.09'
+  confirmatory_v2_accuracy: '0.10333333333333333'
+  confirmatory_delta: '0.013333333333333336'
+  confirmatory_eval_sha256: 9baa59da73669a326d4558be075d909d470aa5d7731a964bbf6a29e33adcb78b
+  confirmatory_prompts_sha256: 254e25aff7548935bac185568450fadf1a159d2f7c190d2d0df21f4002695780
+  gpu_hours_used: '3.31'
   public_release_status: pending explicit authorization

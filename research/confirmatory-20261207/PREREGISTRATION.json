@@ -23,13 +23,14 @@
     "weak_acid_equilibrium": 10
   },
   "sha256": {
-    "eval.jsonl": "d3ee9fd3adfc1cbc86d2a0f6b85b99205209dda380ed20a74af08696156c0464",
-    "eval_prompts.jsonl": "d12b86af14de9bed323d58735903027d2634ce962697938d27edfeadc988e892"
+    "eval.jsonl": "9baa59da73669a326d4558be075d909d470aa5d7731a964bbf6a29e33adcb78b",
+    "eval_prompts.jsonl": "254e25aff7548935bac185568450fadf1a159d2f7c190d2d0df21f4002695780"
   },
   "verification": "independent reference solver; exact unit and rtol/atol agreement; all accepted rows pass",
   "overlap_check": "no exact normalized prompt match; no token-Jaccard>=0.99 match; no same-family parameter vector within 1e-9 relative tolerance",
   "template_note": "Shared template wording across synthetic families is expected; item-level parameter and exact-text separation is verified.",
   "training_isolation": "not used in V1/V2 training, teacher generation or hyperparameter selection",
   "status": "frozen before final model selection; no model evaluated on this set yet",
-  "rejected": []
+  "rejected": [],
+  "id_scheme": "domain family plus per-family index; unique"
 }

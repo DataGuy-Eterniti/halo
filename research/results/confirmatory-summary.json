@@ -1,0 +1,483 @@
+{
+  "project": "BioHaloRa",
+  "dataset": "confirmatory-20261207",
+  "items": 100,
+  "base_accuracy_mean": 0.09,
+  "lora_accuracy_mean": 0.10333333333333333,
+  "accuracy_delta": 0.013333333333333336,
+  "regression_detected": false,
+  "uncertainty": {
+    "per_seed": [
+      {
+        "seed": 20261202,
+        "count": 100,
+        "base_accuracy": 0.08,
+        "lora_accuracy": 0.12,
+        "delta": 0.04,
+        "base_wilson_95": {
+          "low": 0.04109296948581091,
+          "high": 0.14998266879403072
+        },
+        "lora_wilson_95": {
+          "low": 0.06999337365267776,
+          "high": 0.19812268002908368
+        },
+        "paired_bootstrap_95": {
+          "low": -0.03,
+          "high": 0.11
+        },
+        "mcnemar": {
+          "base_only_correct": 4,
+          "lora_only_correct": 8
+        }
+      },
+      {
+        "seed": 20261203,
+        "count": 100,
+        "base_accuracy": 0.09,
+        "lora_accuracy": 0.08,
+        "delta": -0.01,
+        "base_wilson_95": {
+          "low": 0.04807199516388488,
+          "high": 0.16226374696643667
+        },
+        "lora_wilson_95": {
+          "low": 0.04109296948581091,
+          "high": 0.14998266879403072
+        },
+        "paired_bootstrap_95": {
+          "low": -0.08,
+          "high": 0.05
+        },
+        "mcnemar": {
+          "base_only_correct": 6,
+          "lora_only_correct": 5
+        }
+      },
+      {
+        "seed": 20261204,
+        "count": 100,
+        "base_accuracy": 0.1,
+        "lora_accuracy": 0.11,
+        "delta": 0.01,
+        "base_wilson_95": {
+          "low": 0.05522854161313613,
+          "high": 0.1743673043676654
+        },
+        "lora_wilson_95": {
+          "low": 0.06254131955225126,
+          "high": 0.18631463027903022
+        },
+        "paired_bootstrap_95": {
+          "low": -0.06,
+          "high": 0.09
+        },
+        "mcnemar": {
+          "base_only_correct": 7,
+          "lora_only_correct": 8
+        }
+      }
+    ],
+    "seeds": 3,
+    "mean_delta": 0.013333333333333334,
+    "std_delta": 0.025166114784235832,
+    "min_delta": -0.01,
+    "max_delta": 0.04,
+    "interpretation": "Inference-seed variation on one adapter; not independent training replication."
+  },
+  "pairs": [
+    {
+      "seed": 20261202,
+      "base": {
+        "count": 100,
+        "accuracy": 0.08,
+        "unit_correctness": 0.97,
+        "invalid_answer_rate": 0.03
+      },
+      "lora": {
+        "count": 100,
+        "accuracy": 0.12,
+        "unit_correctness": 1.0,
+        "invalid_answer_rate": 0.0
+      },
+      "base_domains": {
+        "acid_base": {
+          "count": 20,
+          "accuracy": 0.0,
+          "unit_correctness": 1.0,
+          "invalid_answer_rate": 0.0
+        },
+        "enzyme_kinetics": {
+          "count": 20,
+          "accuracy": 0.0,
+          "unit_correctness": 1.0,
+          "invalid_answer_rate": 0.0
+        },
+        "metabolic_stoichiometry": {
+          "count": 20,
+          "accuracy": 0.35,
+          "unit_correctness": 1.0,
+          "invalid_answer_rate": 0.0
+        },
+        "molecular_formula": {
+          "count": 20,
+          "accuracy": 0.05,
+          "unit_correctness": 0.85,
+          "invalid_answer_rate": 0.15
+        },
+        "thermodynamics": {
+          "count": 20,
+          "accuracy": 0.0,
+          "unit_correctness": 1.0,
+          "invalid_answer_rate": 0.0
+        }
+      },
+      "lora_domains": {
+        "acid_base": {
+          "count": 20,
+          "accuracy": 0.0,
+          "unit_correctness": 1.0,
+          "invalid_answer_rate": 0.0
+        },
+        "enzyme_kinetics": {
+          "count": 20,
+          "accuracy": 0.0,
+          "unit_correctness": 1.0,
+          "invalid_answer_rate": 0.0
+        },
+        "metabolic_stoichiometry": {
+          "count": 20,
+          "accuracy": 0.3,
+          "unit_correctness": 1.0,
+          "invalid_answer_rate": 0.0
+        },
+        "molecular_formula": {
+          "count": 20,
+          "accuracy": 0.05,
+          "unit_correctness": 1.0,
+          "invalid_answer_rate": 0.0
+        },
+        "thermodynamics": {
+          "count": 20,
+          "accuracy": 0.25,
+          "unit_correctness": 1.0,
+          "invalid_answer_rate": 0.0
+        }
+      },
+      "base_invalid": {
+        "count": 0,
+        "detected": 0,
+        "detection_rate": null,
+        "false_accepts": 0,
+        "reasons": {}
+      },
+      "lora_invalid": {
+        "count": 0,
+        "detected": 0,
+        "detection_rate": null,
+        "false_accepts": 0,
+        "reasons": {}
+      },
+      "base_numeric": {
+        "count": 97,
+        "absolute": {
+          "count": 97,
+          "mean": 13.497569081317925,
+          "median": 0.38680963415,
+          "p90": 37.78709845224,
+          "max": 258.0943810501,
+          "min": 0.0
+        },
+        "relative": {
+          "count": 97,
+          "mean": 1.543369974281967,
+          "median": 0.1130491409544108,
+          "p90": 3.9962824275528352,
+          "max": 25.01496140253612,
+          "min": 0.0
+        }
+      },
+      "lora_numeric": {
+        "count": 100,
+        "absolute": {
+          "count": 100,
+          "mean": 5.647379603195518,
+          "median": 0.47892165279999954,
+          "p90": 13.0,
+          "max": 64.5,
+          "min": 0.0
+        },
+        "relative": {
+          "count": 100,
+          "mean": 0.856799272393098,
+          "median": 0.20464738468513427,
+          "p90": 2.0,
+          "max": 15.486981986701048,
+          "min": 0.0
+        }
+      }
+    },
+    {
+      "seed": 20261203,
+      "base": {
+        "count": 100,
+        "accuracy": 0.09,
+        "unit_correctness": 0.95,
+        "invalid_answer_rate": 0.05
+      },
+      "lora": {
+        "count": 100,
+        "accuracy": 0.08,
+        "unit_correctness": 1.0,
+        "invalid_answer_rate": 0.0
+      },
+      "base_domains": {
+        "acid_base": {
+          "count": 20,
+          "accuracy": 0.0,
+          "unit_correctness": 1.0,
+          "invalid_answer_rate": 0.0
+        },
+        "enzyme_kinetics": {
+          "count": 20,
+          "accuracy": 0.0,
+          "unit_correctness": 1.0,
+          "invalid_answer_rate": 0.0
+        },
+        "metabolic_stoichiometry": {
+          "count": 20,
+          "accuracy": 0.4,
+          "unit_correctness": 1.0,
+          "invalid_answer_rate": 0.0
+        },
+        "molecular_formula": {
+          "count": 20,
+          "accuracy": 0.05,
+          "unit_correctness": 0.75,
+          "invalid_answer_rate": 0.25
+        },
+        "thermodynamics": {
+          "count": 20,
+          "accuracy": 0.0,
+          "unit_correctness": 1.0,
+          "invalid_answer_rate": 0.0
+        }
+      },
+      "lora_domains": {
+        "acid_base": {
+          "count": 20,
+          "accuracy": 0.0,
+          "unit_correctness": 1.0,
+          "invalid_answer_rate": 0.0
+        },
+        "enzyme_kinetics": {
+          "count": 20,
+          "accuracy": 0.0,
+          "unit_correctness": 1.0,
+          "invalid_answer_rate": 0.0
+        },
+        "metabolic_stoichiometry": {
+          "count": 20,
+          "accuracy": 0.2,
+          "unit_correctness": 1.0,
+          "invalid_answer_rate": 0.0
+        },
+        "molecular_formula": {
+          "count": 20,
+          "accuracy": 0.0,
+          "unit_correctness": 1.0,
+          "invalid_answer_rate": 0.0
+        },
+        "thermodynamics": {
+          "count": 20,
+          "accuracy": 0.2,
+          "unit_correctness": 1.0,
+          "invalid_answer_rate": 0.0
+        }
+      },
+      "base_invalid": {
+        "count": 0,
+        "detected": 0,
+        "detection_rate": null,
+        "false_accepts": 0,
+        "reasons": {}
+      },
+      "lora_invalid": {
+        "count": 0,
+        "detected": 0,
+        "detection_rate": null,
+        "false_accepts": 0,
+        "reasons": {}
+      },
+      "base_numeric": {
+        "count": 95,
+        "absolute": {
+          "count": 95,
+          "mean": 13.681725822518723,
+          "median": 0.34533596660099997,
+          "p90": 44.0,
+          "max": 281.9980040501,
+          "min": 0.0
+        },
+        "relative": {
+          "count": 95,
+          "mean": 1.4865814734645542,
+          "median": 0.13278333061002284,
+          "p90": 3.9742865918794443,
+          "max": 24.0,
+          "min": 0.0
+        }
+      },
+      "lora_numeric": {
+        "count": 100,
+        "absolute": {
+          "count": 100,
+          "mean": 7.992857106872629,
+          "median": 0.6000000000000001,
+          "p90": 16.748657667499998,
+          "max": 227.471,
+          "min": 0.0
+        },
+        "relative": {
+          "count": 100,
+          "mean": 0.8456150712031113,
+          "median": 0.2139848532862516,
+          "p90": 2.048,
+          "max": 13.767696706083685,
+          "min": 0.0
+        }
+      }
+    },
+    {
+      "seed": 20261204,
+      "base": {
+        "count": 100,
+        "accuracy": 0.1,
+        "unit_correctness": 0.98,
+        "invalid_answer_rate": 0.02
+      },
+      "lora": {
+        "count": 100,
+        "accuracy": 0.11,
+        "unit_correctness": 1.0,
+        "invalid_answer_rate": 0.0
+      },
+      "base_domains": {
+        "acid_base": {
+          "count": 20,
+          "accuracy": 0.0,
+          "unit_correctness": 1.0,
+          "invalid_answer_rate": 0.0
+        },
+        "enzyme_kinetics": {
+          "count": 20,
+          "accuracy": 0.0,
+          "unit_correctness": 1.0,
+          "invalid_answer_rate": 0.0
+        },
+        "metabolic_stoichiometry": {
+          "count": 20,
+          "accuracy": 0.4,
+          "unit_correctness": 1.0,
+          "invalid_answer_rate": 0.0
+        },
+        "molecular_formula": {
+          "count": 20,
+          "accuracy": 0.05,
+          "unit_correctness": 0.9,
+          "invalid_answer_rate": 0.1
+        },
+        "thermodynamics": {
+          "count": 20,
+          "accuracy": 0.05,
+          "unit_correctness": 1.0,
+          "invalid_answer_rate": 0.0
+        }
+      },
+      "lora_domains": {
+        "acid_base": {
+          "count": 20,
+          "accuracy": 0.0,
+          "unit_correctness": 1.0,
+          "invalid_answer_rate": 0.0
+        },
+        "enzyme_kinetics": {
+          "count": 20,
+          "accuracy": 0.0,
+          "unit_correctness": 1.0,
+          "invalid_answer_rate": 0.0
+        },
+        "metabolic_stoichiometry": {
+          "count": 20,
+          "accuracy": 0.2,
+          "unit_correctness": 1.0,
+          "invalid_answer_rate": 0.0
+        },
+        "molecular_formula": {
+          "count": 20,
+          "accuracy": 0.05,
+          "unit_correctness": 1.0,
+          "invalid_answer_rate": 0.0
+        },
+        "thermodynamics": {
+          "count": 20,
+          "accuracy": 0.3,
+          "unit_correctness": 1.0,
+          "invalid_answer_rate": 0.0
+        }
+      },
+      "base_invalid": {
+        "count": 0,
+        "detected": 0,
+        "detection_rate": null,
+        "false_accepts": 0,
+        "reasons": {}
+      },
+      "lora_invalid": {
+        "count": 0,
+        "detected": 0,
+        "detection_rate": null,
+        "false_accepts": 0,
+        "reasons": {}
+      },
+      "base_numeric": {
+        "count": 98,
+        "absolute": {
+          "count": 98,
+          "mean": 24.776059144205906,
+          "median": 0.339078126601,
+          "p90": 50.5,
+          "max": 1027.3538081274,
+          "min": 0.0
+        },
+        "relative": {
+          "count": 98,
+          "mean": 2.487324197315233,
+          "median": 0.14283359802245144,
+          "p90": 4.127230910678315,
+          "max": 101.40735143033795,
+          "min": 0.0
+        }
+      },
+      "lora_numeric": {
+        "count": 100,
+        "absolute": {
+          "count": 100,
+          "mean": 4.998195809691498,
+          "median": 0.47892245276,
+          "p90": 12.0,
+          "max": 64.0,
+          "min": 0.0
+        },
+        "relative": {
+          "count": 100,
+          "mean": 0.8310288835515359,
+          "median": 0.17366290341098015,
+          "p90": 2.048,
+          "max": 15.571530612273875,
+          "min": 0.0
+        }
+      }
+    }
+  ]
+}

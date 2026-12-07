@@ -7,7 +7,7 @@ Post-training small language models for verifiable biochemical reasoning.
 - Track: `ft-hf`.
 - Model: `Qwen/Qwen3-4B-Instruct-2507`.
 - Team lead: @DataGuy-Eterniti.
-- Final candidate: BioHaloRa-V2.
+- Final candidate: BioHaloRa-V2, selected before the confirmatory evaluation.
 - Intended final public-fork branch: `work`; nothing has been published publicly.
 
 ## What changed and why
@@ -19,9 +19,19 @@ and `rtol`/`atol` agreement. Halo core is unchanged; training uses Halo 1.3.0.
 
 ## Result
 
-Three inference seeds on one adapter per model; these are not independent
-training replicas. The evaluation sets were previously observed, so these are
-exploratory comparisons.
+Frozen 100-item confirmatory set, three inference seeds on one adapter per model:
+
+| Model | Accuracy |
+|---|---:|
+| Base Qwen3-4B | 9.00% |
+| BioHaloRa-V2 | 10.33% |
+
+Paired delta **+1.33 points** (SD 2.52 across inference seeds; per-seed range
+-1.0 to +4.0). This is not a significant improvement claim. V2 domain accuracy:
+acid-base 0%, enzyme kinetics 0%, metabolic stoichiometry 30%, molecular formula
+5%, thermodynamics 25%.
+
+Previously observed exploratory sets:
 
 | Dataset | Base | V1 | V2 |
 |---|---:|---:|---:|
@@ -29,29 +39,27 @@ exploratory comparisons.
 | Scientific challenge | 8.17% | 11.33% | 10.33% |
 | General reasoning | 2.00% | 12.67% | 22.67% |
 
-V2 improves the challenge set by 2.17 points and general reasoning by 20.67
-points, but does not improve the frozen scientific holdout. Numerical reasoning
-and invalid-assumption detection remain weak (V2 challenge detection 19/50).
+Three seeds are inference seeds, not independent training replicas. Numerical
+reasoning and invalid-assumption detection remain weak.
 
 ## How to reproduce
 
-Training and evaluation are implemented in `biohalora/` and were run through
-Hugging Face Jobs on one H200. The private pipeline command is:
+The confirmatory evaluator is `competition/eval_confirmatory.sh`:
 
-    BIOHALORA_RUN=pipeline-007 BIOHALORA_CONFIG=/inputs/source/biohalora/configs/sft_lora_v2.yaml \
-    BIOHALORA_HUMAN_APPROVAL=confirmed BIOHALORA_EXECUTION_APPROVAL=confirmed \
-    bash biohalora/hf_jobs_commands.sh pipeline --detach
+    BIOHALORA_ADAPTER=/path/to/checkpoint-250 bash competition/eval_confirmatory.sh
 
-It reproduces the training and paired evaluation but takes about 90 minutes and
-requires the private input/run buckets. A public, clean-checkout command is not
-yet published, so `run.command` remains empty.
+It runs the base model and adapter on the frozen prompts with identical decoding,
+then writes predictions and a paired comparison. It requires the public base
+model, a public/local adapter and the committed confirmatory data. A clean-checkout
+competition run has not been demonstrated because the adapter and dataset are not
+yet public; `run.command` remains empty.
 
 ## What it builds on
 
 The recipe adapts Halo's Qwen3-4B LoRA example. The base model is
 `Qwen/Qwen3-4B-Instruct-2507` at revision `cdbee75f17c01a7cc42f958dc650907174af0554`.
-Scientific equations and provenance are recorded with generated examples.
-The participant's complete reused-work statement remains pending.
+Scientific equations and provenance are recorded with generated examples. The
+participant's complete reused-work statement remains pending.
 
 Codex (GPT-6), Claude Sonnet 5.5, OpenCode and Nebius DeepSeek V4.1 Flash 1017
 Fast assisted development, including delegated agents. GitHub authorship remains
@@ -60,10 +68,10 @@ human; agents are tools and are not commit co-authors.
 ## Limits
 
 Synthetic educational calculations do not establish broad biochemical expertise.
-The frozen sets were already observed; the 100-item confirmatory set
-(`research/confirmatory-20261207`, SHA-256 `d3ee9fd3...`) is frozen but not yet
-evaluated. Three inference seeds are not independent training runs. Public model,
-dataset, writeup and X post are not published; no public submission was made.
+The confirmatory set tests new parameterizations from the same generator families,
+not unseen scientific families. Public model, dataset, writeup and X post are not
+published; no public submission was made. Live demo inference requires a local or
+public adapter; the verifier-only workspace is functional without it.
 
 ## Acknowledgment
 
