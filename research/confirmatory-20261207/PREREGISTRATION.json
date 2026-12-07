@@ -1,0 +1,35 @@
+{
+  "project": "BioHaloRa",
+  "seed": 20261207,
+  "split": "family-held-out evaluation split of the v1 generator",
+  "items": 100,
+  "domains": {
+    "acid_base": 20,
+    "enzyme_kinetics": 20,
+    "metabolic_stoichiometry": 20,
+    "molecular_formula": 20,
+    "thermodynamics": 20
+  },
+  "families": {
+    "buffer_neutralization": 10,
+    "competitive_inhibition": 10,
+    "coupled_reactions": 10,
+    "degree_unsaturation": 10,
+    "hill_cooperativity": 10,
+    "isotope_mass_shift": 10,
+    "oxygen_limited_respiration": 10,
+    "redox_free_energy": 10,
+    "sucrose_hydrolysis": 10,
+    "weak_acid_equilibrium": 10
+  },
+  "sha256": {
+    "eval.jsonl": "d3ee9fd3adfc1cbc86d2a0f6b85b99205209dda380ed20a74af08696156c0464",
+    "eval_prompts.jsonl": "d12b86af14de9bed323d58735903027d2634ce962697938d27edfeadc988e892"
+  },
+  "verification": "independent reference solver; exact unit and rtol/atol agreement; all accepted rows pass",
+  "overlap_check": "no exact normalized prompt match; no token-Jaccard>=0.99 match; no same-family parameter vector within 1e-9 relative tolerance",
+  "template_note": "Shared template wording across synthetic families is expected; item-level parameter and exact-text separation is verified.",
+  "training_isolation": "not used in V1/V2 training, teacher generation or hyperparameter selection",
+  "status": "frozen before final model selection; no model evaluated on this set yet",
+  "rejected": []
+}

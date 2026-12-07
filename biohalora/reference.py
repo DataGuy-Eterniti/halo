@@ -159,6 +159,51 @@ def _numeric_reference(family, parameters):
         incoming_electrons = 4 * p["glucose_mmol"] + 2 * p["extra_nadh_mmol"]
         lactate_electrons = 2 * p["lactate_mmol"]
         return (incoming_electrons - lactate_electrons) / 4, "mmol"
+    if family == "michaelis_menten":
+        return p["vmax"] * p["substrate"] / (p["km"] + p["substrate"]), "uM/s"
+    if family == "turnover_number":
+        return p["vmax"] / p["enzyme"], "1/s"
+    if family == "competitive_inhibition":
+        return p["vmax"] * p["substrate"] / (
+            p["km"] * (1 + p["inhibitor"] / p["ki"]) + p["substrate"]), "uM/s"
+    if family == "hill_cooperativity":
+        exponent = int(p["hill_n"])
+        substrate = p["substrate"] ** exponent
+        half = p["half_saturation"] ** exponent
+        return substrate / (half + substrate), "1"
+    if family == "enthalpy_entropy":
+        return p["enthalpy"] - p["temperature"] * p["entropy"] / 1000, "kJ/mol"
+    if family == "reaction_quotient":
+        return p["standard"] + gas * p["temperature"] * p["quotient"].ln() / 1000, "kJ/mol"
+    if family == "redox_free_energy":
+        return -p["electrons"] * faraday * p["potential"] / 1000, "kJ/mol"
+    if family == "coupled_reactions":
+        return p["cost"] + p["count"] * p["release"], "kJ/mol"
+    if family in {"molar_mass", "carbon_mass_fraction"}:
+        mass = p["carbon"] * Decimal("12.011") + p["hydrogen"] * Decimal("1.008") + p["oxygen"] * Decimal("15.999")
+        if family == "molar_mass":
+            return mass, "g/mol"
+        return p["carbon"] * Decimal("12.011") / mass, "1"
+    if family == "degree_unsaturation":
+        return (2 * p["carbon"] + 2 + p["nitrogen"] - p["hydrogen"]) / 2, "1"
+    if family == "isotope_mass_shift":
+        return p["sites"] * p["fraction"] * p["increment"], "g/mol"
+    if family == "buffer_ph":
+        return p["pka"] + (p["base"] / p["acid"]).log10(), "pH"
+    if family == "strong_acid_ph":
+        return -p["concentration"].log10(), "pH"
+    if family == "weak_acid_equilibrium":
+        ka, concentration = p["ka"], p["concentration"]
+        hydrogen = (-ka + (ka * ka + 4 * ka * concentration).sqrt()) / 2
+        return -hydrogen.log10(), "pH"
+    if family == "buffer_neutralization":
+        return p["pka"] + ((p["base"] + p["added"]) / (p["acid"] - p["added"])).log10(), "pH"
+    if family in {"alcohol_fermentation", "lactate_fermentation"}:
+        return 2 * p["glucose"], "mmol"
+    if family == "oxygen_limited_respiration":
+        return 6 * min(p["glucose"], p["oxygen"] / 6), "mmol"
+    if family == "sucrose_hydrolysis":
+        return p["sucrose"] * p["fraction"], "mmol"
     raise ValueError(f"No independent BioHaloRa reference for family: {family}")
 
 

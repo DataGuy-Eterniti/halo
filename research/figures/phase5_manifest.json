@@ -1,6 +1,7 @@
 {
   "project": "BioHaloRa",
   "generated_from": {
+    "comparison.json": "e8dff4f79d0bd14f945ee6fd20881adb51b2a4fdeac6c1a1f28783ba3c5d7b0a",
     "failure-summary.json": "f355623c1e850d108ba84e03b6cfabc66e416d9cbc570c2a3e9ea2d4c4dfecf7",
     "failures-base-challenge.json": "6fe49f01601974ae47321e0bbc01ac499dc0f2b7911cbc1ce3d5b848ebdc5912",
     "failures-base-frozen.json": "6c24a842e114370219668602a964b26157d0cde177b01f7cbede50313cba2ee6",

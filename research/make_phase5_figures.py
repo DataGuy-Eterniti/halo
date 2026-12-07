@@ -29,6 +29,36 @@ def save(fig, stem):
     plt.close(fig)
 
 
+def write_comparison(v1, v2):
+    """Export headline and full Base/V1/V2 metrics directly from persisted summaries."""
+    rows = ["dataset,base,v1,v2,v1_delta,v2_delta,v1_unc_mean,v1_unc_sd,v2_unc_mean,v2_unc_sd"]
+    full = {}
+    for dataset in DATASETS:
+        a, b = v1["evaluation"][dataset], v2["evaluation"][dataset]
+        u1, u2 = a["uncertainty"], b["uncertainty"]
+        rows.append(",".join(str(x) for x in (
+            dataset, b["base_accuracy"], a["lora_accuracy"], b["lora_accuracy"],
+            a["accuracy_delta"], b["accuracy_delta"], u1["mean_delta"], u1["std_delta"],
+            u2["mean_delta"], u2["std_delta"])))
+        full[dataset] = {
+            "base_accuracy": b["base_accuracy"], "v1_accuracy": a["lora_accuracy"],
+            "v2_accuracy": b["lora_accuracy"], "v1_delta": a["accuracy_delta"],
+            "v2_delta": b["accuracy_delta"], "v1_uncertainty": u1, "v2_uncertainty": u2,
+            "v1_domain_accuracy": a["domain_accuracy"], "v1_domain_delta": a["domain_delta"],
+            "v2_domain_accuracy": b["domain_accuracy"], "v2_domain_delta": b["domain_delta"],
+            "base_domain_accuracy": {k: v - b["domain_delta"][k]
+                                     for k, v in b["domain_accuracy"].items()},
+            "base_numeric_errors": b.get("base_numeric_errors"),
+            "v1_numeric_errors": a.get("numeric_errors"), "v2_numeric_errors": b.get("numeric_errors"),
+            "v1_invalid_assumptions": a.get("invalid_assumptions"),
+            "v2_invalid_assumptions": b.get("invalid_assumptions"),
+        }
+    (RESULTS / "comparison-table.csv").write_text("\n".join(rows) + "\n", encoding="utf-8")
+    (RESULTS / "comparison.json").write_text(json.dumps(
+        {"project": "BioHaloRa", "source": "pipeline-006-summary.json and pipeline-007-summary.json",
+         "datasets": full}, indent=2) + "\n", encoding="utf-8")
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     v1, v2 = load("pipeline-006-summary.json"), load("pipeline-007-summary.json")
@@ -88,7 +118,8 @@ def main():
 
     fig, ax = plt.subplots(figsize=(8, 4.5))
     for offset, (name, summary) in zip((-width, 0, width), (("Base", v2), ("V1", v1), ("V2", v2)), strict=True):
-        values = [((summary["evaluation"][d].get("numeric_errors") or {}).get("absolute") or {}).get("mean", 0)
+        key = "base_numeric_errors" if name == "Base" else "numeric_errors"
+        values = [((summary["evaluation"][d].get(key) or {}).get("absolute") or {}).get("mean", 0)
                   for d in DATASETS]
         ax.bar(x + offset, values, width, label=name)
     ax.set_yscale("symlog")
@@ -110,6 +141,7 @@ def main():
     ax.legend()
     save(fig, "phase5_gpu_efficiency")
 
+    write_comparison(v1, v2)
     sources = {}
     for path in sorted(RESULTS.glob("*.json")):
         sources[path.name] = hashlib.sha256(path.read_bytes()).hexdigest()

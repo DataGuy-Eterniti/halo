@@ -3,8 +3,10 @@
 import copy
 import json
 import math
+import random
 import unittest
 
+from biohalora.generate import _exercise
 from biohalora.reference import solve_reference
 from biohalora.science import generate_science
 from biohalora.verify import verify_answer
@@ -25,6 +27,23 @@ class IndependentReferenceTests(unittest.TestCase):
                 answer = solve_reference(reference_input)
                 self.assertTrue(verify_answer(row, json.dumps(answer))["correct"])
         self.assertEqual(len(families), 35)
+
+    def test_v1_generator_families_have_independent_references(self):
+        families = (
+            "michaelis_menten", "turnover_number", "competitive_inhibition",
+            "hill_cooperativity", "enthalpy_entropy", "reaction_quotient",
+            "redox_free_energy", "coupled_reactions", "molar_mass",
+            "carbon_mass_fraction", "degree_unsaturation", "isotope_mass_shift",
+            "buffer_ph", "strong_acid_ph", "weak_acid_equilibrium",
+            "buffer_neutralization", "alcohol_fermentation", "lactate_fermentation",
+            "oxygen_limited_respiration", "sucrose_hydrolysis",
+        )
+        for family in families:
+            with self.subTest(family=family):
+                _, value, unit, parameters, _, _ = _exercise(family, random.Random(f"reference:{family}"))
+                answer = solve_reference({"family": family, "parameters": parameters})
+                self.assertEqual(answer["unit"], unit)
+                self.assertTrue(math.isclose(answer["value"], value, rel_tol=1e-9, abs_tol=1e-12))
 
     def test_gold_and_solution_cannot_influence_reference(self):
         row = generate_science()[0][0]
