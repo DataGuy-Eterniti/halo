@@ -114,8 +114,13 @@ def identify_family(text, domain=None):
 
 def parse_problem(text, domain=None):
     family = identify_family(text, domain)
-    parameters = {key: float(value) for key, value in re.findall(
-        r"\b([a-zA-Z_]+)\s*=\s*([-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)", text)}
+    aliases = {"s": "substrate", "vmax": "vmax", "km": "km", "ki": "ki",
+               "ka": "ka", "pka": "pka", "o2": "oxygen"}
+    parameters = {}
+    for key, value in re.findall(
+            r"\b([a-zA-Z_]+)\s*=\s*([-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)", text):
+        key = aliases.get(key.lower(), key.lower())
+        parameters[key] = float(value)
     extraction = "explicit key=value"
     if family == "degree_unsaturation":
         formula = re.search(r"\bC(\d+)H(\d+)(?:N(\d+))?O\d+\b", text)
