@@ -1,4 +1,4 @@
-﻿schema: 1
+schema: 1
 track: ft-hf
 partner_tracks: []
 title: 'BioHaloRa: verifiable biochemical reasoning'
@@ -8,7 +8,7 @@ description: BioHaloRa post-trains Qwen3-4B-Instruct-2507 with Halo 1.3.0 LoRA f
   and two epochs.
 base_commit: e4048dd7cbbfbc71dacf58281fa0f9063675af9f
 run:
-  command: ''
+  command: bash competition/reproduce.sh
   config: biohalora/configs/sft_lora_v2.yaml
   gpus: 1
   hardware: H200
@@ -42,11 +42,11 @@ optimization:
   dataset_reason: ''
   post: ''
 finetune:
-  checkpoint: hf://buckets/Eterniti/biohalora-runs/pipeline/pipeline-007/adapter
+  checkpoint: Eterniti/BioHaloRa-V2
   recipe: biohalora/configs/sft_lora_v2.yaml
   command: halo launch sft biohalora/configs/sft_lora_v2.yaml -n 1 --report_to=none
     --push_to_hub=false --seed=20261202 --output_dir=/outputs/runs/pipeline-007/sft/checkpoints
-  dataset: biohalora/data
+  dataset: Eterniti/BioHaloRa-training
   dataset_code: biohalora/verified_supervision.py
   generated_with: []
   eval_command: bash competition/eval_confirmatory.sh
@@ -59,7 +59,7 @@ partner:
 final_review: false
 trajectories: []
 builds_on: []
-writeup: ''
+writeup: https://huggingface.co/spaces/Eterniti/BioHaloRa-demo
 artifacts:
 - research/results
 - research/figures
@@ -104,7 +104,8 @@ extra:
   confirmatory_eval_sha256: 9baa59da73669a326d4558be075d909d470aa5d7731a964bbf6a29e33adcb78b
   confirmatory_prompts_sha256: 254e25aff7548935bac185568450fadf1a159d2f7c190d2d0df21f4002695780
   gpu_hours_used: '3.31'
-  public_release_status: pending explicit authorization
+  public_release_status: published; trajectories withheld after scan; reproduction
+    not GPU-validated
   tool_assisted_accuracy: '1.0'
   deterministic_solver_accuracy: '1.0'
   standalone_v2_confirmatory: '0.10333333333333333'
@@ -118,3 +119,7 @@ extra:
     model not required when parsing succeeds
   phase10_status: not_completed_no_measured_result
   v3_status: configs_and_teacher_samples_only_no_checkpoint
+  public_model: https://huggingface.co/Eterniti/BioHaloRa-V2
+  public_training: https://huggingface.co/datasets/Eterniti/BioHaloRa-training
+  public_confirmatory: https://huggingface.co/datasets/Eterniti/BioHaloRa-confirmatory
+  public_demo: https://huggingface.co/spaces/Eterniti/BioHaloRa-demo
