@@ -1,4 +1,4 @@
-schema: 1
+﻿schema: 1
 track: ft-hf
 partner_tracks: []
 title: 'BioHaloRa: verifiable biochemical reasoning'
@@ -42,19 +42,19 @@ optimization:
   dataset_reason: ''
   post: ''
 finetune:
-  checkpoint: ''
+  checkpoint: hf://buckets/Eterniti/biohalora-runs/pipeline/pipeline-007/adapter
   recipe: biohalora/configs/sft_lora_v2.yaml
   command: halo launch sft biohalora/configs/sft_lora_v2.yaml -n 1 --report_to=none
     --push_to_hub=false --seed=20261202 --output_dir=/outputs/runs/pipeline-007/sft/checkpoints
-  dataset: ''
+  dataset: biohalora/data
   dataset_code: biohalora/verified_supervision.py
   generated_with: []
   eval_command: bash competition/eval_confirmatory.sh
   eval_data: research/confirmatory-20261207/eval.jsonl
   post: ''
 partner:
-  used: ''
-  url: ''
+  used: Hugging Face
+  url: https://huggingface.co/Eterniti
   video: ''
 final_review: false
 trajectories: []
@@ -69,8 +69,10 @@ artifacts:
 - competition/eval_confirmatory.sh
 - competition/DEMO_SCRIPT.md
 - competition/RELEASE_CHECKLIST.md
+- competition/export_trajectories.py
 - biohalora/MODEL_CARD.md
 - biohalora/DATASET_CARD.md
+- biohalora/CITATION.cff
 agents:
 - name: Codex
   model: GPT-6
@@ -80,8 +82,11 @@ agents:
   model: Nebius DeepSeek V4.1 Flash 1017 Fast
 notes: Private draft. V2 was preselected before confirmatory evaluation; no model
   was tuned or replaced using confirmatory results. V1/V2 adapters, predictions and
-  summaries are preserved. The local verifier-first demo is functional; public checkpoint,
-  dataset, writeup and X post are not published; no public submission was made.
+  summaries are preserved. Phase 10 and the V3/V3-large configurations and phase-10
+  teacher samples exist in the working tree, but no V3 training run, checkpoint or
+  measured evaluation exists, so V3 is not a candidate and nothing about it is claimed.
+  The local verifier-first demo is functional; public checkpoint, dataset, writeup
+  and X post are not published; no public submission was made.
 limitations: Confirmatory model delta is +1.33 points (SD 2.52; per-seed -1.0 to +4.0),
   so no significant improvement claim. On an independent 20-item development sample,
   standalone base was 10.00% and V2 11.67%, while the deterministic solver and V2+tools
@@ -111,3 +116,5 @@ extra:
   dev_v2_accuracy: '0.11666666666666667'
   tool_system_note: deterministic parser plus independent solver on development items;
     model not required when parsing succeeds
+  phase10_status: not_completed_no_measured_result
+  v3_status: configs_and_teacher_samples_only_no_checkpoint

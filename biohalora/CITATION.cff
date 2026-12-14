@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use BioHaloRa, please cite this work and the base model below."
+title: "BioHaloRa: verified supervision for biochemical reasoning"
+abstract: >-
+  BioHaloRa post-trains Qwen3-4B-Instruct-2507 with Halo 1.3.0 BF16 LoRA on
+  deterministic biochemical problems whose targets are recomputed by an
+  independent reference solver. V2 used two epochs on 2,000 verified targets.
+authors:
+  - alias: "DataGuy-Eterniti"
+    name: "BioHaloRa team lead"
+type: software
+license: Apache-2.0
+repository-code: "https://github.com/DataGuy-Eterniti/halo-private"
+references:
+  - type: software
+    title: "Qwen3-4B-Instruct-2507"
+    authors:
+      - name: "Qwen Team"
+    url: "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507"
+    notes: "Base model, revision cdbee75f17c01a7cc42f958dc650907174af0554, Apache-2.0"
+  - type: software
+    title: "Halo"
+    authors:
+      - name: "White Circle"
+    url: "https://github.com/whitecircle/halo"
+    notes: "Training framework, Halo 1.3.0"
