@@ -80,11 +80,11 @@ agents:
   model: '5.5'
 - name: OpenCode
   model: Nebius DeepSeek V4.1 Flash 1017 Fast
-notes: Private submission draft. V2 was preselected before the frozen confirmatory
-  evaluation. Public adapter, training and confirmatory datasets, and the free-tier
-  demo Space are published. The Space serves deterministic verification only; no live
+notes: Final submission. V2 was preselected before the frozen confirmatory evaluation.
+  Public adapter, training and confirmatory datasets, the free-tier demo Space and
+  the X post are published. The Space serves deterministic verification only; no live
   model inference. Phase 10 and V3 are configs and teacher samples only, with no checkpoint
-  or measured result. X post URL and final_review await participant input.
+  or measured result.
 limitations: Confirmatory delta is +1.33 points (SD 2.52; per-seed -1.0 to +4.0),
   so no significant improvement claim. The deterministic solver and V2+tools reached
   100% on 20 development items, not 100, and that is not model accuracy. V2 does not
