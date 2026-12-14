@@ -7,7 +7,10 @@ Post-training small language models for verifiable biochemical reasoning.
 - Track: `ft-hf`. Model: `Qwen/Qwen3-4B-Instruct-2507` (revision `cdbee75f17c01a7cc42f958dc650907174af0554`).
 - Team lead: @DataGuy-Eterniti.
 - Final candidate: BioHaloRa-V2, selected before the confirmatory evaluation.
-- Intended final public-fork branch: `work`; nothing has been published publicly.
+- Final code: branch `work` of the public fork `DataGuy-Eterniti/halo`.
+- Public artifacts: adapter `Eterniti/BioHaloRa-V2`, datasets
+  `Eterniti/BioHaloRa-training` and `Eterniti/BioHaloRa-confirmatory`, and the
+  demo/writeup Space `Eterniti/BioHaloRa-demo` (revision `173f4eae`).
 
 ## What changed and why
 
@@ -43,20 +46,25 @@ Previously observed exploratory sets:
 | General reasoning | 2.00% | 12.67% | 22.67% |
 
 Three seeds are inference seeds, not independent training replicas. Numerical
-reasoning and invalid-assumption detection remain weak.
+reasoning and invalid-assumption detection remain weak. The 100% tool-assisted
+result refers to the deterministic parser and solver on 20 development items; it
+is not model accuracy.
 
 ## How to reproduce
 
 The confirmatory evaluator is `competition/eval_confirmatory.sh`:
 
-    BIOHALORA_ADAPTER=/path/to/checkpoint-250 bash competition/eval_confirmatory.sh
+    BIOHALORA_ADAPTER=path/to/adapter bash competition/eval_confirmatory.sh
 
-It runs the base model and adapter on the frozen prompts with identical decoding,
-then writes predictions and a paired comparison. It requires the public base
-model, a public/local adapter and the committed confirmatory data. The adapter is
-persisted at `hf://buckets/Eterniti/biohalora-runs/pipeline/pipeline-007/adapter`.
-A clean-checkout competition run has not been demonstrated because the adapter and
-dataset are not yet public; `run.command` remains empty pending that release.
+The public clean-checkout entry point is `competition/reproduce.sh`, recorded as
+`run.command`:
+
+    bash competition/reproduce.sh
+
+It downloads the public adapter `Eterniti/BioHaloRa-V2` and the public
+confirmatory dataset, then runs the base model and adapter on the frozen prompts
+with identical decoding and writes a paired comparison. The full GPU rerun has
+not been validated end-to-end, and that is not claimed.
 
 ## What it builds on
 
@@ -70,6 +78,7 @@ third-party method or code is reused beyond Halo and the base model.
 - Hugging Face Jobs: one H200 for V2 training, paired evaluation and confirmatory
   base-versus-V2 evaluation.
 - Hugging Face Buckets: private payloads and run artifacts.
+- Hugging Face Spaces: free-tier public demo and writeup (deterministic verifier).
 - Halo 1.3.0 immutable competition image.
 - No Nebius, Mistral or other partner service produced results in the final
   candidate; the Nebius teacher pilot timed out and is reported as a negative
@@ -92,12 +101,14 @@ remain weak; the deterministic verifier is the reliable component.
 ## Release status
 
 - Model, training data, confirmatory data and the demo Space are public.
-- Space revision `173f4eae4adb4d66110d30db637742b2bee54da6` serves the verifier only.
+- Space revision `173f4eae4adb4d66110d30db637742b2bee54da6` serves the verifier
+  only; no live model inference is available there.
 - The full GPU reproduction command is implemented but has not been validated
   end-to-end; no paid job was launched. This is not claimed as validated.
-- Trajectories are withheld after a credential scan found unresolved matches; they
-  are not published.
-- X post URL is pending; `final_review` remains false until participant approval.
+- Trajectories are withheld after a credential scan found unresolved matches; no
+  session archive is published.
+- X post: https://x.com/AdenijiEt90931/status/2132366014872539464
+- Final review approved by the participant; `final_review` is true.
 
 ## Acknowledgment
 

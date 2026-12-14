@@ -51,12 +51,12 @@ finetune:
   generated_with: []
   eval_command: bash competition/eval_confirmatory.sh
   eval_data: research/confirmatory-20261207/eval.jsonl
-  post: ''
+  post: https://x.com/AdenijiEt90931/status/2132366014872539464
 partner:
   used: Hugging Face
   url: https://huggingface.co/Eterniti
   video: ''
-final_review: false
+final_review: true
 trajectories: []
 builds_on: []
 writeup: https://huggingface.co/spaces/Eterniti/BioHaloRa-demo
@@ -101,8 +101,8 @@ extra:
   confirmatory_eval_sha256: 9baa59da73669a326d4558be075d909d470aa5d7731a964bbf6a29e33adcb78b
   confirmatory_prompts_sha256: 254e25aff7548935bac185568450fadf1a159d2f7c190d2d0df21f4002695780
   gpu_hours_used: '3.31'
-  public_release_status: model, datasets and demo published; X post URL pending; final
-    review pending approval
+  public_release_status: model, datasets, demo and X post published; final review
+    approved
   tool_assisted_accuracy: '1.0'
   deterministic_solver_accuracy: '1.0'
   standalone_v2_confirmatory: '0.10333333333333333'
