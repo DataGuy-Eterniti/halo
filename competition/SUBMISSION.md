@@ -86,9 +86,18 @@ The wording and claims of this submission are the participant's responsibility.
 
 Synthetic educational calculations do not establish broad biochemical expertise.
 The confirmatory set tests new parameterizations from the same generator families,
-not unseen scientific families. Public model, dataset, writeup and X post are not
-published; no public submission was made. Live demo inference requires a local or
-public adapter; the verifier-only workspace is functional without it.
+not unseen scientific families. Model arithmetic and invalid-assumption detection
+remain weak; the deterministic verifier is the reliable component.
+
+## Release status
+
+- Model, training data, confirmatory data and the demo Space are public.
+- Space revision `173f4eae4adb4d66110d30db637742b2bee54da6` serves the verifier only.
+- The full GPU reproduction command is implemented but has not been validated
+  end-to-end; no paid job was launched. This is not claimed as validated.
+- Trajectories are withheld after a credential scan found unresolved matches; they
+  are not published.
+- X post URL is pending; `final_review` remains false until participant approval.
 
 ## Acknowledgment
 

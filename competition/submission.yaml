@@ -80,20 +80,17 @@ agents:
   model: '5.5'
 - name: OpenCode
   model: Nebius DeepSeek V4.1 Flash 1017 Fast
-notes: Private draft. V2 was preselected before confirmatory evaluation; no model
-  was tuned or replaced using confirmatory results. V1/V2 adapters, predictions and
-  summaries are preserved. Phase 10 and the V3/V3-large configurations and phase-10
-  teacher samples exist in the working tree, but no V3 training run, checkpoint or
-  measured evaluation exists, so V3 is not a candidate and nothing about it is claimed.
-  The local verifier-first demo is functional; public checkpoint, dataset, writeup
-  and X post are not published; no public submission was made.
-limitations: Confirmatory model delta is +1.33 points (SD 2.52; per-seed -1.0 to +4.0),
-  so no significant improvement claim. On an independent 20-item development sample,
-  standalone base was 10.00% and V2 11.67%, while the deterministic solver and V2+tools
-  each reached 100%; this is a negative result for standalone LLM arithmetic and is
-  not a confirmatory model claim. Synthetic template data; uncalibrated difficulty;
-  V2 does not improve the frozen scientific holdout. Public artifacts and clean-checkout
-  GPU reproduction are pending.
+notes: Private submission draft. V2 was preselected before the frozen confirmatory
+  evaluation. Public adapter, training and confirmatory datasets, and the free-tier
+  demo Space are published. The Space serves deterministic verification only; no live
+  model inference. Phase 10 and V3 are configs and teacher samples only, with no checkpoint
+  or measured result. X post URL and final_review await participant input.
+limitations: Confirmatory delta is +1.33 points (SD 2.52; per-seed -1.0 to +4.0),
+  so no significant improvement claim. The deterministic solver and V2+tools reached
+  100% on 20 development items, not 100, and that is not model accuracy. V2 does not
+  improve the frozen scientific holdout. Synthetic template data with uncalibrated
+  difficulty. The full GPU reproduction command has not been validated end-to-end,
+  and trajectories are withheld after a credential scan; neither is claimed as released.
 extra:
   model: Qwen/Qwen3-4B-Instruct-2507
   final_candidate: BioHaloRa-V2
@@ -104,8 +101,8 @@ extra:
   confirmatory_eval_sha256: 9baa59da73669a326d4558be075d909d470aa5d7731a964bbf6a29e33adcb78b
   confirmatory_prompts_sha256: 254e25aff7548935bac185568450fadf1a159d2f7c190d2d0df21f4002695780
   gpu_hours_used: '3.31'
-  public_release_status: published; trajectories withheld after scan; reproduction
-    not GPU-validated
+  public_release_status: model, datasets and demo published; X post URL pending; final
+    review pending approval
   tool_assisted_accuracy: '1.0'
   deterministic_solver_accuracy: '1.0'
   standalone_v2_confirmatory: '0.10333333333333333'
@@ -123,3 +120,7 @@ extra:
   public_training: https://huggingface.co/datasets/Eterniti/BioHaloRa-training
   public_confirmatory: https://huggingface.co/datasets/Eterniti/BioHaloRa-confirmatory
   public_demo: https://huggingface.co/spaces/Eterniti/BioHaloRa-demo
+  public_demo_commit: 173f4eae4adb4d66110d30db637742b2bee54da6
+  reproduction_status: reproduce.sh present; full GPU rerun not validated; no paid
+    job launched
+  trajectories_status: withheld after credential scan; not published
